@@ -1,0 +1,2 @@
+2026-12-09T22:52:21.695Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/state_r1_v2/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-09T22:52:28.594Z 寫出 彩排結果_不作結論.json

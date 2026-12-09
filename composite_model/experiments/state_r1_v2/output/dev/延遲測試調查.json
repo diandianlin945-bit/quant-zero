@@ -1,0 +1,65 @@
+{
+ "alignment_check": {
+  "n": 500,
+  "mismatch": 0
+ },
+ "sharpe_by_delay": {
+  "trend": {
+   "0": {
+    "net": 0.23194262795431886,
+    "gross": 1.2887816021486287,
+    "flips": 2280
+   },
+   "1": {
+    "net": -0.06831671937237004,
+    "gross": 0.9871522814729821,
+    "flips": 2279
+   },
+   "2": {
+    "net": -0.09822829111658815,
+    "gross": 0.9589096317356817,
+    "flips": 2279
+   },
+   "3": {
+    "net": -0.13900727073325933,
+    "gross": 0.9202983863528649,
+    "flips": 2280
+   }
+  },
+  "rev": {
+   "0": {
+    "net": -1.937911883971537,
+    "gross": -0.0960631525085049,
+    "flips": 4440
+   },
+   "1": {
+    "net": -1.476213993746487,
+    "gross": 0.3584947787356944,
+    "flips": 4441
+   },
+   "2": {
+    "net": -1.7689840188540071,
+    "gross": 0.06475202414056508,
+    "flips": 4440
+   },
+   "3": {
+    "net": -2.0703358077459413,
+    "gross": -0.23514924813427004,
+    "flips": 4440
+   }
+  }
+ },
+ "where_difference_comes_from": {
+  "hours_positions_differ": 4440,
+  "of_which_are_flip_hours": 4440,
+  "rev_first_hour_after_flip_mean_pct": -0.016798644322776446,
+  "rev_n_flips": 4440,
+  "rev_first_hour_tstat": -1.711433791836264,
+  "rev_gross_total_pct": -31.582800539873023,
+  "rev_gross_from_first_hours_pct": -74.58598079312742,
+  "trend_first_hour_after_flip_mean_pct": 0.021734673716257518,
+  "trend_n_flips": 2280,
+  "all_hours_mean_abs_return_pct": 0.4195964640849575
+ },
+ "logic": "偷看未來的特徵延後 1 小時會大幅變差（見地基驗收的假特徵：+59 → −9）。這裡是變好，方向相反。"
+}

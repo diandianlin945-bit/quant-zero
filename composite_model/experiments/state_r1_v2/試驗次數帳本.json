@@ -1,0 +1,78 @@
+{
+ "gmm3|T72|R24": {
+  "note": "方法 gmm3；追趨勢 72 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "gmm5|T72|R24": {
+  "note": "方法 gmm5；追趨勢 72 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "hmm2|T72|R24": {
+  "note": "方法 hmm2；追趨勢 72 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "hmm4|T72|R24": {
+  "note": "方法 hmm4；追趨勢 72 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt1|T168|R24": {
+  "note": "方法 opt1；追趨勢 168 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt1|T24|R24": {
+  "note": "方法 opt1；追趨勢 24 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt1|T72|R24": {
+  "note": "方法 opt1；追趨勢 72 小時；逆勢 24 小時",
+  "role": "main"
+ },
+ "opt1|T72|R6": {
+  "note": "方法 opt1；追趨勢 72 小時；逆勢 6 小時",
+  "role": "robust"
+ },
+ "opt1|T72|R72": {
+  "note": "方法 opt1；追趨勢 72 小時；逆勢 72 小時",
+  "role": "robust"
+ },
+ "opt2|T168|R24": {
+  "note": "方法 opt2；追趨勢 168 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt2|T24|R24": {
+  "note": "方法 opt2；追趨勢 24 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt2|T72|R24": {
+  "note": "方法 opt2；追趨勢 72 小時；逆勢 24 小時",
+  "role": "main"
+ },
+ "opt2|T72|R6": {
+  "note": "方法 opt2；追趨勢 72 小時；逆勢 6 小時",
+  "role": "robust"
+ },
+ "opt2|T72|R72": {
+  "note": "方法 opt2；追趨勢 72 小時；逆勢 72 小時",
+  "role": "robust"
+ },
+ "opt3|T168|R24": {
+  "note": "方法 opt3；追趨勢 168 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt3|T24|R24": {
+  "note": "方法 opt3；追趨勢 24 小時；逆勢 24 小時",
+  "role": "robust"
+ },
+ "opt3|T72|R24": {
+  "note": "方法 opt3；追趨勢 72 小時；逆勢 24 小時",
+  "role": "main"
+ },
+ "opt3|T72|R6": {
+  "note": "方法 opt3；追趨勢 72 小時；逆勢 6 小時",
+  "role": "robust"
+ },
+ "opt3|T72|R72": {
+  "note": "方法 opt3；追趨勢 72 小時；逆勢 72 小時",
+  "role": "robust"
+ }
+}
