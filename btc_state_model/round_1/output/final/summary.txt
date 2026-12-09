@@ -1,0 +1,170 @@
+== 對手（期末考）==
+trend  sharpe -1.79  total -81.7%  mdd -84.2%
+rev    sharpe -1.94  total -83.9%  mdd -88.3%
+half   sharpe -3.34  total -78.6%  mdd -81.1%
+bh     sharpe -0.41  total -41.3%  mdd -57.5%
+
+== 選項1 人工規則（k=4）  對照表 {'0': 'flat', '1': 'trend', '2': 'rev', '3': 'trend'}
+持續時間中位數 test 4.0h / dev 4.0h  ok=False
+  狀態0: 佔比 28.4% 天數 407  後24h波動 0.0169  追趨勢 -0.330%  逆勢 -0.329%
+  狀態1: 佔比 25.6% 天數 421  後24h波動 0.0175  追趨勢 -0.038%  逆勢 -0.310%
+  狀態2: 佔比 23.1% 天數 334  後24h波動 0.0220  追趨勢 -0.308%  逆勢 -0.062%
+  狀態3: 佔比 23.0% 天數 352  後24h波動 0.0262  追趨勢 -0.179%  逆勢 -0.219%
+  pair 0-1 trend diff +0.00292 ci [+0.00055,+0.00537] sig=True bonf=False elig=True
+  pair 0-1 rev   diff +0.00019 ci [-0.00213,+0.00249] sig=False bonf=False elig=True
+  pair 0-2 vol   diff +0.00512 ci [+0.00374,+0.00658] sig=True bonf=True elig=True
+  pair 0-2 trend diff +0.00022 ci [-0.00300,+0.00343] sig=False bonf=False elig=True
+  pair 0-2 rev   diff +0.00267 ci [-0.00029,+0.00558] sig=False bonf=False elig=True
+  pair 0-3 vol   diff +0.00927 ci [+0.00742,+0.01112] sig=True bonf=True elig=True
+  pair 0-3 trend diff +0.00151 ci [-0.00203,+0.00499] sig=False bonf=False elig=True
+  pair 0-3 rev   diff +0.00110 ci [-0.00208,+0.00427] sig=False bonf=False elig=True
+  pair 1-2 vol   diff +0.00450 ci [+0.00300,+0.00602] sig=True bonf=True elig=True
+  pair 1-2 trend diff -0.00270 ci [-0.00631,+0.00081] sig=False bonf=False elig=True
+  pair 1-2 rev   diff +0.00248 ci [-0.00063,+0.00558] sig=False bonf=False elig=True
+  pair 1-3 vol   diff +0.00864 ci [+0.00680,+0.01048] sig=True bonf=True elig=True
+  pair 1-3 trend diff -0.00141 ci [-0.00490,+0.00204] sig=False bonf=False elig=True
+  pair 1-3 rev   diff +0.00091 ci [-0.00217,+0.00396] sig=False bonf=False elig=True
+  pair 2-3 vol   diff +0.00415 ci [+0.00224,+0.00604] sig=True bonf=True elig=True
+  pair 2-3 trend diff +0.00129 ci [-0.00236,+0.00496] sig=False bonf=False elig=True
+  pair 2-3 rev   diff -0.00156 ci [-0.00472,+0.00154] sig=False bonf=False elig=True
+  尺A: pass=True (顯著對數 1/12)  波動可分=True  [參考] 校正後=False  7天區塊=True
+  尺B: sharpe -2.37 vs 最佳對手 bh -0.41  diff -1.95 ci [-4.12,+0.28] pass=False  total -86.3% mdd -88.6%  [參考 7天區塊 pass=False]
+
+== 選項2 隱藏狀態（k=3）  對照表 {'0': 'trend', '1': 'flat', '2': 'trend'}
+持續時間中位數 test 47.0h / dev 29.5h  ok=True
+  狀態0: 佔比 39.9% 天數 357  後24h波動 0.0191  追趨勢 -0.168%  逆勢 -0.032%
+  狀態1: 佔比 32.6% 天數 264  後24h波動 0.0232  追趨勢 -0.355%  逆勢 -0.381%
+  狀態2: 佔比 27.5% 天數 226  後24h波動 0.0188  追趨勢 -0.118%  逆勢 -0.363%
+  pair 0-1 vol   diff +0.00407 ci [+0.00238,+0.00582] sig=True bonf=True elig=True
+  pair 0-1 trend diff -0.00187 ci [-0.00517,+0.00148] sig=False bonf=False elig=True
+  pair 0-1 rev   diff -0.00349 ci [-0.00644,-0.00053] sig=True bonf=False elig=True
+  pair 0-2 trend diff +0.00050 ci [-0.00258,+0.00367] sig=False bonf=False elig=True
+  pair 0-2 rev   diff -0.00331 ci [-0.00629,-0.00044] sig=True bonf=False elig=True
+  pair 1-2 vol   diff -0.00435 ci [-0.00622,-0.00248] sig=True bonf=True elig=True
+  pair 1-2 trend diff +0.00237 ci [-0.00146,+0.00617] sig=False bonf=False elig=True
+  pair 1-2 rev   diff +0.00018 ci [-0.00299,+0.00336] sig=False bonf=False elig=True
+  尺A: pass=True (顯著對數 2/6)  波動可分=True  [參考] 校正後=False  7天區塊=True
+  尺B: sharpe -1.07 vs 最佳對手 bh -0.41  diff -0.66 ci [-2.63,+1.38] pass=False  total -54.9% mdd -67.1%  [參考 7天區塊 pass=False]
+  對選項1: diff +1.30 ci [-0.28,+2.87] 明顯贏=False
+
+== 選項3 高斯混合（k=4）  對照表 {'0': 'flat', '1': 'trend', '2': 'trend', '3': 'trend'}
+持續時間中位數 test 11.0h / dev 9.0h  ok=True
+  狀態0: 佔比 21.5% 天數 262  後24h波動 0.0167  追趨勢 -0.020%  逆勢 -0.402%
+  狀態1: 佔比 47.4% 天數 428  後24h波動 0.0214  追趨勢 -0.319%  逆勢 -0.100%
+  狀態2: 佔比 19.8% 天數 200  後24h波動 0.0179  追趨勢 -0.307%  逆勢 -0.387%
+  狀態3: 佔比 11.3% 天數 163  後24h波動 0.0273  追趨勢 +0.008%  逆勢 -0.239%
+  pair 0-1 vol   diff +0.00475 ci [+0.00343,+0.00610] sig=True bonf=True elig=True
+  pair 0-1 trend diff -0.00299 ci [-0.00586,-0.00016] sig=True bonf=False elig=True
+  pair 0-1 rev   diff +0.00302 ci [+0.00021,+0.00589] sig=True bonf=False elig=True
+  pair 0-2 trend diff -0.00287 ci [-0.00645,+0.00072] sig=False bonf=False elig=True
+  pair 0-2 rev   diff +0.00015 ci [-0.00321,+0.00356] sig=False bonf=False elig=True
+  pair 0-3 vol   diff +0.01069 ci [+0.00781,+0.01355] sig=True bonf=True elig=True
+  pair 0-3 trend diff +0.00029 ci [-0.00475,+0.00525] sig=False bonf=False elig=True
+  pair 0-3 rev   diff +0.00163 ci [-0.00283,+0.00609] sig=False bonf=False elig=True
+  pair 1-2 vol   diff -0.00352 ci [-0.00496,-0.00204] sig=True bonf=True elig=True
+  pair 1-2 trend diff +0.00012 ci [-0.00334,+0.00373] sig=False bonf=False elig=True
+  pair 1-2 rev   diff -0.00287 ci [-0.00599,+0.00014] sig=False bonf=False elig=True
+  pair 1-3 vol   diff +0.00595 ci [+0.00316,+0.00876] sig=True bonf=True elig=True
+  pair 1-3 trend diff +0.00328 ci [-0.00146,+0.00788] sig=False bonf=False elig=True
+  pair 1-3 rev   diff -0.00139 ci [-0.00549,+0.00267] sig=False bonf=False elig=True
+  pair 2-3 vol   diff +0.00946 ci [+0.00656,+0.01237] sig=True bonf=True elig=True
+  pair 2-3 trend diff +0.00315 ci [-0.00212,+0.00848] sig=False bonf=False elig=True
+  pair 2-3 rev   diff +0.00148 ci [-0.00310,+0.00600] sig=False bonf=False elig=True
+  尺A: pass=True (顯著對數 2/12)  波動可分=True  [參考] 校正後=False  7天區塊=True
+  尺B: sharpe -1.96 vs 最佳對手 bh -0.41  diff -1.54 ci [-3.72,+0.65] pass=False  total -82.4% mdd -84.4%  [參考 7天區塊 pass=False]
+  對選項1: diff +0.41 ci [-1.01,+1.82] 明顯贏=False
+
+== hmm2（k=2）  對照表 {'0': 'trend', '1': 'trend'}
+持續時間中位數 test 33.0h / dev 31.5h  ok=True
+  狀態0: 佔比 57.4% 天數 515  後24h波動 0.0171  追趨勢 -0.170%  逆勢 -0.302%
+  狀態1: 佔比 42.6% 天數 393  後24h波動 0.0247  追趨勢 -0.277%  逆勢 -0.150%
+  pair 0-1 vol   diff +0.00760 ci [+0.00630,+0.00895] sig=True bonf=True elig=True
+  pair 0-1 trend diff -0.00107 ci [-0.00383,+0.00167] sig=False bonf=False elig=True
+  pair 0-1 rev   diff +0.00151 ci [-0.00101,+0.00399] sig=False bonf=False elig=True
+  尺A: pass=False (顯著對數 0/2)  波動可分=True  [參考] 校正後=False  7天區塊=False
+  尺B: sharpe -1.79 vs 最佳對手 bh -0.41  diff -1.38 ci [-3.50,+0.80] pass=False  total -81.7% mdd -84.2%  [參考 7天區塊 pass=False]
+  對選項1: diff +0.58 ci [-0.82,+1.97] 明顯贏=False
+
+== hmm4（k=4）  對照表 {'0': 'flat', '1': 'flat', '2': 'trend', '3': 'trend'}
+持續時間中位數 test 25.0h / dev 28.0h  ok=True
+  狀態0: 佔比 19.6% 天數 252  後24h波動 0.0166  追趨勢 -0.170%  逆勢 -0.353%
+  狀態1: 佔比 38.5% 天數 375  後24h波動 0.0214  追趨勢 -0.312%  逆勢 -0.224%
+  狀態2: 佔比 25.0% 天數 241  後24h波動 0.0173  追趨勢 -0.169%  逆勢 -0.246%
+  狀態3: 佔比 16.8% 天數 199  後24h波動 0.0268  追趨勢 -0.117%  逆勢 -0.120%
+  pair 0-1 vol   diff +0.00486 ci [+0.00360,+0.00614] sig=True bonf=True elig=True
+  pair 0-1 trend diff -0.00143 ci [-0.00449,+0.00162] sig=False bonf=False elig=True
+  pair 0-1 rev   diff +0.00130 ci [-0.00161,+0.00417] sig=False bonf=False elig=True
+  pair 0-2 trend diff +0.00000 ci [-0.00321,+0.00319] sig=False bonf=False elig=True
+  pair 0-2 rev   diff +0.00108 ci [-0.00201,+0.00414] sig=False bonf=False elig=True
+  pair 0-3 vol   diff +0.01028 ci [+0.00787,+0.01277] sig=True bonf=True elig=True
+  pair 0-3 trend diff +0.00053 ci [-0.00423,+0.00531] sig=False bonf=False elig=True
+  pair 0-3 rev   diff +0.00233 ci [-0.00223,+0.00684] sig=False bonf=False elig=True
+  pair 1-2 vol   diff -0.00411 ci [-0.00547,-0.00282] sig=True bonf=True elig=True
+  pair 1-2 trend diff +0.00143 ci [-0.00184,+0.00471] sig=False bonf=False elig=True
+  pair 1-2 rev   diff -0.00022 ci [-0.00307,+0.00254] sig=False bonf=False elig=True
+  pair 1-3 vol   diff +0.00542 ci [+0.00305,+0.00790] sig=True bonf=True elig=True
+  pair 1-3 trend diff +0.00195 ci [-0.00275,+0.00663] sig=False bonf=False elig=True
+  pair 1-3 rev   diff +0.00104 ci [-0.00322,+0.00530] sig=False bonf=False elig=True
+  pair 2-3 vol   diff +0.00953 ci [+0.00719,+0.01197] sig=True bonf=True elig=True
+  pair 2-3 trend diff +0.00053 ci [-0.00416,+0.00515] sig=False bonf=False elig=True
+  pair 2-3 rev   diff +0.00125 ci [-0.00302,+0.00559] sig=False bonf=False elig=True
+  尺A: pass=False (顯著對數 0/12)  波動可分=True  [參考] 校正後=False  7天區塊=False
+  尺B: sharpe -1.40 vs 最佳對手 bh -0.41  diff -0.99 ci [-3.18,+1.26] pass=False  total -60.7% mdd -66.2%  [參考 7天區塊 pass=False]
+  對選項1: diff +0.96 ci [-0.47,+2.42] 明顯贏=False
+
+== gmm3（k=3）  對照表 {'0': 'flat', '1': 'trend', '2': 'trend'}
+持續時間中位數 test 18.0h / dev 12.0h  ok=True
+  狀態0: 佔比 37.1% 天數 352  後24h波動 0.0191  追趨勢 -0.190%  逆勢 -0.292%
+  狀態1: 佔比 45.8% 天數 391  後24h波動 0.0208  追趨勢 -0.430%  逆勢 -0.115%
+  狀態2: 佔比 17.1% 天數 193  後24h波動 0.0219  追趨勢 +0.303%  逆勢 -0.444%
+  pair 0-1 vol   diff +0.00178 ci [+0.00042,+0.00316] sig=True bonf=False elig=True
+  pair 0-1 trend diff -0.00240 ci [-0.00523,+0.00041] sig=False bonf=False elig=True
+  pair 0-1 rev   diff +0.00176 ci [-0.00069,+0.00430] sig=False bonf=False elig=True
+  pair 0-2 vol   diff +0.00286 ci [+0.00069,+0.00520] sig=True bonf=False elig=True
+  pair 0-2 trend diff +0.00493 ci [+0.00082,+0.00904] sig=True bonf=False elig=True
+  pair 0-2 rev   diff -0.00153 ci [-0.00575,+0.00271] sig=False bonf=False elig=True
+  pair 1-2 trend diff +0.00733 ci [+0.00331,+0.01145] sig=True bonf=True elig=True
+  pair 1-2 rev   diff -0.00329 ci [-0.00742,+0.00087] sig=False bonf=False elig=True
+  尺A: pass=True (顯著對數 2/6)  波動可分=True  [參考] 校正後=True  7天區塊=True
+  尺B: sharpe -1.59 vs 最佳對手 bh -0.41  diff -1.18 ci [-3.33,+1.03] pass=False  total -72.2% mdd -73.3%  [參考 7天區塊 pass=False]
+  對選項1: diff +0.78 ci [-0.64,+2.20] 明顯贏=False
+
+== gmm5（k=5）  對照表 {'0': 'trend', '1': 'rev', '2': 'trend', '3': 'trend', '4': 'trend'}
+持續時間中位數 test 9.0h / dev 8.0h  ok=True
+  狀態0: 佔比 14.1% 天數 207  後24h波動 0.0158  追趨勢 -0.086%  逆勢 -0.396%
+  狀態1: 佔比 31.7% 天數 322  後24h波動 0.0189  追趨勢 -0.360%  逆勢 -0.202%
+  狀態2: 佔比 36.0% 天數 332  後24h波動 0.0207  追趨勢 -0.225%  逆勢 -0.247%
+  狀態3: 佔比 10.0% 天數 144  後24h波動 0.0262  追趨勢 -0.160%  逆勢 +0.001%
+  狀態4: 佔比 8.2% 天數 126  後24h波動 0.0252  追趨勢 +0.094%  逆勢 -0.348%
+  pair 0-1 vol   diff +0.00311 ci [+0.00170,+0.00448] sig=True bonf=True elig=True
+  pair 0-1 trend diff -0.00274 ci [-0.00594,+0.00056] sig=False bonf=False elig=True
+  pair 0-1 rev   diff +0.00194 ci [-0.00128,+0.00523] sig=False bonf=False elig=True
+  pair 0-2 vol   diff +0.00484 ci [+0.00340,+0.00626] sig=True bonf=True elig=True
+  pair 0-2 trend diff -0.00139 ci [-0.00456,+0.00182] sig=False bonf=False elig=True
+  pair 0-2 rev   diff +0.00149 ci [-0.00178,+0.00475] sig=False bonf=False elig=True
+  pair 0-3 vol   diff +0.01041 ci [+0.00749,+0.01331] sig=True bonf=True elig=True
+  pair 0-3 trend diff -0.00074 ci [-0.00639,+0.00495] sig=False bonf=False elig=True
+  pair 0-3 rev   diff +0.00397 ci [-0.00144,+0.00934] sig=False bonf=False elig=True
+  pair 0-4 vol   diff +0.00939 ci [+0.00623,+0.01250] sig=True bonf=True elig=True
+  pair 0-4 trend diff +0.00179 ci [-0.00372,+0.00750] sig=False bonf=False elig=True
+  pair 0-4 rev   diff +0.00048 ci [-0.00494,+0.00572] sig=False bonf=False elig=True
+  pair 1-2 vol   diff +0.00172 ci [+0.00032,+0.00315] sig=True bonf=False elig=True
+  pair 1-2 trend diff +0.00134 ci [-0.00177,+0.00448] sig=False bonf=False elig=True
+  pair 1-2 rev   diff -0.00045 ci [-0.00308,+0.00222] sig=False bonf=False elig=True
+  pair 1-3 vol   diff +0.00730 ci [+0.00451,+0.01012] sig=True bonf=True elig=True
+  pair 1-3 trend diff +0.00200 ci [-0.00335,+0.00729] sig=False bonf=False elig=True
+  pair 1-3 rev   diff +0.00202 ci [-0.00289,+0.00687] sig=False bonf=False elig=True
+  pair 1-4 vol   diff +0.00628 ci [+0.00326,+0.00936] sig=True bonf=True elig=True
+  pair 1-4 trend diff +0.00453 ci [-0.00075,+0.00996] sig=False bonf=False elig=True
+  pair 1-4 rev   diff -0.00146 ci [-0.00629,+0.00326] sig=False bonf=False elig=True
+  pair 2-3 vol   diff +0.00557 ci [+0.00268,+0.00840] sig=True bonf=True elig=True
+  pair 2-3 trend diff +0.00065 ci [-0.00486,+0.00622] sig=False bonf=False elig=True
+  pair 2-3 rev   diff +0.00247 ci [-0.00255,+0.00747] sig=False bonf=False elig=True
+  pair 2-4 vol   diff +0.00456 ci [+0.00149,+0.00771] sig=True bonf=False elig=True
+  pair 2-4 trend diff +0.00319 ci [-0.00208,+0.00867] sig=False bonf=False elig=True
+  pair 2-4 rev   diff -0.00101 ci [-0.00599,+0.00382] sig=False bonf=False elig=True
+  pair 3-4 trend diff +0.00253 ci [-0.00403,+0.00937] sig=False bonf=False elig=True
+  pair 3-4 rev   diff -0.00349 ci [-0.00947,+0.00242] sig=False bonf=False elig=True
+  尺A: pass=False (顯著對數 0/20)  波動可分=True  [參考] 校正後=False  7天區塊=False
+  尺B: sharpe -1.86 vs 最佳對手 bh -0.41  diff -1.44 ci [-3.55,+0.75] pass=False  total -82.7% mdd -84.9%  [參考 7天區塊 pass=False]
+  對選項1: diff +0.51 ci [-1.05,+2.08] 明顯贏=False
