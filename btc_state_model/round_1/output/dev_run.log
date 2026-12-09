@@ -1,0 +1,100 @@
+  done opt2
+  done opt3
+  done hmm2
+  done hmm4
+  done gmm3
+  done gmm5
+{
+ "data": {
+  "first": "2020-01-01 01:00:00",
+  "last": "2025-01-01 00:00:00",
+  "rows": 43848,
+  "missing_bars": 0,
+  "funding_prints": 5481
+ },
+ "eval_start": "2021-02-01 00:00:00",
+ "tables": {
+  "opt1": {
+   "0": "flat",
+   "1": "trend",
+   "2": "rev",
+   "3": "trend"
+  },
+  "opt2": {
+   "0": "trend",
+   "1": "flat",
+   "2": "trend"
+  },
+  "opt3": {
+   "0": "flat",
+   "1": "trend",
+   "2": "trend",
+   "3": "trend"
+  },
+  "hmm2": {
+   "0": "trend",
+   "1": "trend"
+  },
+  "hmm4": {
+   "0": "flat",
+   "1": "flat",
+   "2": "trend",
+   "3": "trend"
+  },
+  "gmm3": {
+   "0": "flat",
+   "1": "trend",
+   "2": "trend"
+  },
+  "gmm5": {
+   "0": "trend",
+   "1": "rev",
+   "2": "trend",
+   "3": "trend",
+   "4": "trend"
+  }
+ },
+ "duration_dev": {
+  "opt1": {
+   "median": 4.0,
+   "mean": 9.323553382233088,
+   "n_runs": 3681
+  },
+  "opt2": {
+   "median": 29.5,
+   "mean": 69.7560975609756,
+   "n_runs": 492
+  },
+  "opt3": {
+   "median": 9.0,
+   "mean": 26.218487394957982,
+   "n_runs": 1309
+  },
+  "hmm2": {
+   "median": 31.5,
+   "mean": 61.505376344086024,
+   "n_runs": 558
+  },
+  "hmm4": {
+   "median": 28.0,
+   "mean": 53.126934984520126,
+   "n_runs": 646
+  },
+  "gmm3": {
+   "median": 12.0,
+   "mean": 36.16438356164384,
+   "n_runs": 949
+  },
+  "gmm5": {
+   "median": 8.0,
+   "mean": 21.84595798854233,
+   "n_runs": 1571
+  }
+ },
+ "causality_check": {
+  "opt1": true,
+  "opt2": true,
+  "opt3": true
+ }
+}
+elapsed 246s

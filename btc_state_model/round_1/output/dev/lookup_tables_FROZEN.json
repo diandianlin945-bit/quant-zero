@@ -1,0 +1,44 @@
+{
+ "eval_start": "2021-02-01 00:00:00",
+ "tables": {
+  "opt1": {
+   "0": "flat",
+   "1": "trend",
+   "2": "rev",
+   "3": "trend"
+  },
+  "opt2": {
+   "0": "trend",
+   "1": "flat",
+   "2": "trend"
+  },
+  "opt3": {
+   "0": "flat",
+   "1": "trend",
+   "2": "trend",
+   "3": "trend"
+  },
+  "hmm2": {
+   "0": "trend",
+   "1": "trend"
+  },
+  "hmm4": {
+   "0": "flat",
+   "1": "flat",
+   "2": "trend",
+   "3": "trend"
+  },
+  "gmm3": {
+   "0": "flat",
+   "1": "trend",
+   "2": "trend"
+  },
+  "gmm5": {
+   "0": "trend",
+   "1": "rev",
+   "2": "trend",
+   "3": "trend",
+   "4": "trend"
+  }
+ }
+}
