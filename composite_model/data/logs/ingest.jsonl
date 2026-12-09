@@ -1,0 +1,4 @@
+{"logged_at_utc": "2026-12-09T22:35:48.609Z", "action": "download", "source": "data.binance.vision", "kind": "klines_1h", "symbol": "BTCUSDT", "months": ["2020-01", "2026-11"], "files": {"new": 83}}
+{"logged_at_utc": "2026-12-09T22:36:36.646Z", "action": "download", "source": "data.binance.vision", "kind": "funding", "symbol": "BTCUSDT", "months": ["2020-01", "2026-11"], "files": {"new": 83}}
+{"logged_at_utc": "2026-12-09T22:36:38.531Z", "action": "build_clean", "symbol": "BTCUSDT", "rows": {"klines_1h": 60624, "funding": 7578}}
+{"logged_at_utc": "2026-12-09T22:37:28.898Z", "action": "build_clean", "kind": "second_source", "symbol": "BTCUSDT", "rows": 361}

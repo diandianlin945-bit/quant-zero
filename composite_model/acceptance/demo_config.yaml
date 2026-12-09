@@ -1,0 +1,9 @@
+# 地基驗收用的示範設定檔（不碰真正的期末考：資料終點設在 2023-01-01）
+spec_id: demo-foundation
+symbol: BTCUSDT
+data_end: "2023-01-01"
+holdout_start: "2023-01-01"
+window: ["2020-02-01", "2022-12-24"]   # 示範用的評估區間（與資料終點之間留 7 天空檔）
+seed: 20261210
+n_shuffles: 20
+n_truncation_points: 200

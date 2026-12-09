@@ -1,0 +1,9 @@
+{"logged_at_utc": "2026-12-09T22:38:46.349Z", "spec_id": "demo-lock-1796855926", "granted": false, "reason": "指令不符"}
+{"logged_at_utc": "2026-12-09T22:38:46.349Z", "spec_id": "demo-lock-1796855926", "granted": true, "read_no": 1, "holdout_start": "2023-01-01 00:00:00", "argv": ["/home/user/quant-zero/composite_model/acceptance/run_acceptance.py"]}
+{"logged_at_utc": "2026-12-09T22:38:46.551Z", "spec_id": "demo-lock-1796855926", "granted": false, "reason": "已讀過 1 次，超過上限 1"}
+{"logged_at_utc": "2026-12-09T22:39:12.381Z", "spec_id": "demo-lock-1796855952", "granted": false, "reason": "指令不符"}
+{"logged_at_utc": "2026-12-09T22:39:12.381Z", "spec_id": "demo-lock-1796855952", "granted": true, "read_no": 1, "holdout_start": "2023-01-01 00:00:00", "argv": ["/home/user/quant-zero/composite_model/acceptance/run_acceptance.py"]}
+{"logged_at_utc": "2026-12-09T22:39:12.552Z", "spec_id": "demo-lock-1796855952", "granted": false, "reason": "已讀過 1 次，超過上限 1"}
+{"logged_at_utc": "2026-12-09T22:39:30.041Z", "spec_id": "demo-lock-1796855969", "granted": false, "reason": "指令不符"}
+{"logged_at_utc": "2026-12-09T22:39:30.041Z", "spec_id": "demo-lock-1796855969", "granted": true, "read_no": 1, "holdout_start": "2023-01-01 00:00:00", "argv": ["/home/user/quant-zero/composite_model/acceptance/run_acceptance.py"]}
+{"logged_at_utc": "2026-12-09T22:39:30.231Z", "spec_id": "demo-lock-1796855969", "granted": false, "reason": "已讀過 1 次，超過上限 1"}
