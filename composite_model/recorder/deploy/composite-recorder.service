@@ -1,0 +1,52 @@
+# composite_model data recorder - the always-on process.
+# Record only: no trading, no API keys with trading permission.
+[Unit]
+Description=composite_model data recorder (record only)
+Documentation=file:///opt/composite-recorder/README.md
+After=network-online.target time-sync.target
+Wants=network-online.target
+# keep restarting forever, never give up after N failures
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=qzrecorder
+Group=qzrecorder
+WorkingDirectory=/opt/composite-recorder
+EnvironmentFile=-/etc/composite-recorder/recorder.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/composite-recorder/venv/bin/python -m qz_recorder run --config /etc/composite-recorder/config.yaml
+
+# --- crash => automatic restart -------------------------------------------
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+# --- resource limits: must never disturb the other services on this VPS ----
+MemoryHigh=200M
+MemoryMax=300M
+CPUQuota=25%
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+IOWeight=10
+TasksMax=64
+LimitNOFILE=4096
+
+# --- sandbox: may only write inside its own data directory -----------------
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/composite-recorder
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

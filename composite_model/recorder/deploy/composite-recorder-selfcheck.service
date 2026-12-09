@@ -1,0 +1,25 @@
+# Hourly self-check: time since last record per data type (> 5x frequency => notify), disk (> 70 % => notify).
+# Separate process on purpose: it still raises the alarm when the recorder itself is dead.
+[Unit]
+Description=composite_model recorder - hourly self-check
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=qzrecorder
+Group=qzrecorder
+WorkingDirectory=/opt/composite-recorder
+EnvironmentFile=-/etc/composite-recorder/recorder.env
+ExecStart=/opt/composite-recorder/venv/bin/python -m qz_recorder selfcheck --config /etc/composite-recorder/config.yaml
+TimeoutStartSec=120
+MemoryMax=150M
+CPUQuota=25%
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/composite-recorder
+UMask=0027

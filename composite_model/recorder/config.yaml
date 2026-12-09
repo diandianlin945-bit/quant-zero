@@ -1,0 +1,104 @@
+# ============================================================================
+# composite_model 錄製器設定檔（唯一的設定檔）
+# 沒寫到的項目會使用程式內建的預設值（qz_recorder/config.py 的 DEFAULTS）。
+# 所有時間都是 UTC；間隔單位是秒。金鑰一律不寫在這裡，寫在 recorder.env。
+# ============================================================================
+
+# 專用資料夾：所有錄到的資料、日誌、狀態都只會寫在這裡。
+data_dir: /var/lib/composite-recorder
+
+# 要錄的合約（幣安 USDT 永續合約代號）
+symbols: [BTCUSDT, ETHUSDT]
+
+storage:
+  fsync_interval_s: 10      # 每隔幾秒強制把資料寫進硬碟（防斷電）
+  zstd_level: 10            # 每日壓縮 raw 的壓縮等級
+  parquet_zstd_level: 9     # clean Parquet 的壓縮等級
+
+monitor:
+  stale_multiplier: 5       # 規格：超過「頻率的 5 倍」沒資料就通知
+  disk_warn_percent: 70     # 規格：磁碟使用率超過 70% 就通知
+  disk_critical_percent: 90
+  status_write_interval_s: 15
+  run_log_interval_s: 300
+
+notify:
+  notify_on_start: true     # 程式每次啟動（含當機後自動重啟）都通知一次
+
+collectors:
+  # ---- 1. 掛單簿：幣安合約公開 WebSocket，每 10 秒存一張前 20 檔快照 ----
+  binance_orderbook:
+    enabled: true
+    ws_base: wss://fstream.binance.com/public     # 2026-04-23 起舊網址停用，深度資料走 /public
+    stream_suffix: "@depth20@500ms"
+    snapshot_interval_s: 10
+    max_book_age_s: 3          # 快照時手上最新的掛單簿若比這更舊，就不存（不捏造資料）
+    no_data_timeout_s: 15      # 連線還在但這麼久沒資料 → 視為異常並重連
+
+  # ---- 4. 強平：幣安合約公開 WebSocket，即時 ----
+  binance_liquidations:
+    enabled: true
+    ws_base: wss://fstream.binance.com/market     # 強平資料走 /market
+    stream_suffix: "@forceOrder"
+    alive_interval_s: 60       # 自我檢查用：連線心跳超過 5×60 秒沒回應就通知
+    max_quiet_s: 86400         # 連線正常但超過這麼久沒有任何強平 → 提醒確認
+
+  # ---- 2. 未平倉量：幣安合約公開 REST，每 1 分鐘 ----
+  binance_open_interest:
+    enabled: true
+    rest_base: https://fapi.binance.com
+    interval_s: 60
+
+  # ---- 3. 多空比：幣安合約公開 REST，每 5 分鐘（大戶帳戶、大戶持倉、全體帳戶）----
+  binance_long_short_ratio:
+    enabled: true
+    rest_base: https://fapi.binance.com
+    interval_s: 300
+    offset_s: 30               # 整 5 分鐘後 30 秒再抓，讓新的一根先出來
+    period: 5m
+    limit: 12                  # 每次抓最近 12 根（1 小時），短暫中斷可自動補回
+
+  # ---- 5. 第二家交易所未平倉量：OKX 公開 REST，每 1 分鐘 ----
+  okx_open_interest:
+    enabled: true
+    rest_base: https://www.okx.com
+    interval_s: 60
+    inst_ids: {BTCUSDT: BTC-USDT-SWAP, ETHUSDT: ETH-USDT-SWAP}
+
+  # ---- 6. 交易所公告：每 1 分鐘 ----
+  okx_announcements:           # OKX 有官方公開 API（只給標題與連結；內文另外抓網頁）
+    enabled: true
+    rest_base: https://www.okx.com
+    interval_s: 60
+    fetch_body: true
+  binance_announcements:       # 幣安沒有官方免帳號 API；這是「非官方」網頁端點，可能被擋（見 查證報告.md）
+    enabled: true
+    rest_base: https://www.binance.com
+    interval_s: 60
+    fetch_body: true
+
+  # ---- 7. 穩定幣供給：DefiLlama 公開 API，每天 ----
+  defillama_stablecoins:
+    enabled: true
+    rest_base: https://stablecoins.llama.fi
+    interval_s: 86400
+    offset_s: 600              # 每天 UTC 00:10 抓
+
+  # ---- 8. 鏈上永續市場概況：Hyperliquid 公開 API，每 1 小時 ----
+  hyperliquid_overview:
+    enabled: true
+    rest_base: https://api.hyperliquid.xyz
+    interval_s: 3600
+    offset_s: 5
+
+  # ==========================================================================
+  # B 階段（需要你之後提供金鑰；目前只有接口，全部關閉，A 階段不受影響）
+  # 金鑰寫在 /etc/composite-recorder/recorder.env，不要寫在這個檔案。
+  # ==========================================================================
+  news_aggregator: {enabled: false, api_key_env: NEWS_API_KEY}
+  fred_macro: {enabled: false, api_key_env: FRED_API_KEY}
+  x_grok: {enabled: false, api_key_env: XAI_API_KEY, monthly_budget_usd: 0, accounts: []}
+  binance_announcements_official_ws:
+    enabled: false
+    api_key_env: BINANCE_READONLY_API_KEY
+    api_secret_env: BINANCE_READONLY_API_SECRET
