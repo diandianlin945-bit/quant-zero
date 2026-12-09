@@ -7,6 +7,8 @@ import numpy as np
 
 from . import config
 
+MAX_POSTPONE = 5   # core.fwd(hd, delay=5)
+
 # (upper bound exclusive, tick)
 _TICKS = [(10, 0.01), (50, 0.05), (100, 0.1), (500, 0.5), (1000, 1.0), (math.inf, 5.0)]
 
@@ -40,13 +42,17 @@ def skip_entry(open_: float, ref: float) -> bool:
     return open_ / ref - 1 >= config.SKIP_OPEN_GAP - 1e-9   # tolerance: 109.5/100-1 is 0.0949999...
 
 
-def exit_blocked(open_: float, ref: float) -> bool:
-    """F1: if the exit-day open is limit-down (or there is no trade), postpone a day."""
+def exit_blocked(open_: float, ref: float, postponed: int = 0) -> bool:
+    """F1 (core.fwd): sell at the exit-day open unless the open gap is <= -9.5%
+    (treated as limit-down) or there is no trade; then try the next day, up to
+    MAX_POSTPONE times; after that sell at the next traded open whatever it is."""
     if not (open_ > 0) or np.isnan(open_):
         return True
+    if postponed >= MAX_POSTPONE:
+        return False
     if not (ref > 0):
         return False
-    return open_ <= limit_down(ref) + 1e-9
+    return open_ / ref - 1 <= -config.SKIP_OPEN_GAP + 1e-9
 
 
 def odd_lot_shares(close: float, notional: float = config.NOTIONAL_PER_NAME) -> int:

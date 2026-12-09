@@ -6,8 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from twstk import config, creds, daily_official, finmind, guard, sim, sj_recorder, stats
-from conftest import make_panel
+from twstk import config, creds, daily_official, finmind, guard, paper, sj_recorder, stats
 
 PKG = Path(__file__).resolve().parents[1] / "twstk"
 
@@ -105,30 +104,28 @@ def test_recorder_summary(tmp_path):
     assert abs(s["odd_pre_spread_bps"] - 10 / 1045 * 1e4) < 1e-6
 
 
-def test_simulator_and_stats_consistency():
-    from twstk import corpactions
-    panel = make_panel(n_stocks=60, n_days=40)
-    adj = corpactions.adjust(panel, pd.DataFrame(columns=corpactions.EVENT_COLS))
-    days = sorted(adj["date"].unique())[20:30]
-    rng = np.random.default_rng(1)
-    sc = pd.DataFrame([{"date": d, "stock_id": s, "score": rng.random()}
-                       for d in days for s in adj["stock_id"].unique()])
-    tr = sim.simulate(adj, sc)
-    closed = tr[tr["status"] == "closed"]
-    assert len(closed) == 5 * len(days)
-    assert (closed.groupby("signal_date").size() == 5).all()
-    st = stats.period_stats(tr, None, None)
-    assert st["trades"] == len(closed)
-    assert np.isfinite(st["t_trade"]) and np.isfinite(st["max_drawdown"])
-    assert stats.t_newey_west(pd.Series([0.01, 0.02, 0.0, 0.01, 0.03, 0.02, 0.01, 0.0, 0.02, 0.01])) > 0
-    v = stats.compare_to_reference({"research": {"net_bps": 90.0, "t_trade": 4.0},
-                                    "holdout": {"net_bps": 70.0, "t_trade": 1.8}})
-    assert not v["ok"]                                   # no reference file -> never auto-continue
+def test_reference_verdict():
+    res = {"research": {"net_bps": 90.0, "t_net": 4.0}, "holdout": {"net_bps": 70.0, "t_net": 1.8}}
+    assert not stats.compare_to_reference(res)["ok"]       # no reference file -> never auto-continue
     (config.PRIVATE / "reference.json").write_text(json.dumps(
         {"research": {"net_bps": 100.0, "t": 4.0}, "holdout": {"net_bps": 80.0, "t": 2.0}}))
-    assert stats.compare_to_reference({"research": {"net_bps": 90.0, "t_trade": 4.0},
-                                       "holdout": {"net_bps": 70.0, "t_trade": 1.8}})["ok"]
-    assert not stats.compare_to_reference({"research": {"net_bps": 40.0, "t_trade": 4.0},
-                                           "holdout": {"net_bps": 70.0, "t_trade": 1.8}})["ok"]
-    assert not stats.compare_to_reference({"research": {"net_bps": 90.0, "t_trade": 4.0},
-                                           "holdout": {"net_bps": -1.0, "t_trade": -0.1}})["ok"]
+    assert stats.compare_to_reference(res)["ok"]
+    assert not stats.compare_to_reference({**res, "research": {"net_bps": 40.0, "t_net": 4.0}})["ok"]
+    assert not stats.compare_to_reference({**res, "research": {"net_bps": 90.0, "t_net": 1.5}})["ok"]
+    assert not stats.compare_to_reference({**res, "holdout": {"net_bps": -1.0, "t_net": -0.1}})["ok"]
+
+
+def test_reports_render():
+    from twstk import report
+    L = paper.load()
+    picks = pd.DataFrame({"stock_id": ["2330"], "name": ["x"], "score": [1.0], "close": [1000.0]})
+    msg = report.daily_message(pd.Timestamp("2026-12-09"), picks, L, {}, {"days": 3, "candidates": 4,
+                                                                      "can_short_first_ratio": 0.5})
+    assert "2330" in msg and "→ 10 股" in msg and "50%" in msg
+    md = report.milestone_report(L, {"days": 0, "candidates": 0}, 60)
+    assert "真錢門檻" in md
+    r = {"trades": 10, "gross_bps": 160.0, "net_bps": 93.0, "t_net": 4.1, "ex_bps": 70.0, "t_ex": 3.9,
+         "pos_years": "7/8", "yearly_net_bps": {2017: 99.0}, "max_drawdown_sum": -0.4}
+    md = report.step2_markdown({"research": r, "holdout": {**r, "yearly_net_bps": {2025: 30.0}}},
+                               {"ok": False, "issues": ["x"]}, {"code": "abc"})
+    assert "停止並回報" in md and "2025" in md

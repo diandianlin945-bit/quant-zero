@@ -10,8 +10,7 @@ import pandas as pd
 from . import config
 from .finmind import FinMind
 
-CODE_RE = re.compile(r"^[1-9]\d{3}$")   # 4 digits, not starting with 0 (00xx = ETFs)
-NON_COMMON = ("ETF", "ETN", "受益", "存託憑證", "指數", "權證", "特別股", "Index")
+CODE_RE = re.compile(r"^[1-9]\d{3}$")   # same rule as the research's get_list.py: [1-9]\d{3}
 
 
 def is_common_code(code: str) -> bool:
@@ -22,9 +21,6 @@ def listed(fm: FinMind) -> pd.DataFrame:
     info = fm.get("TaiwanStockInfo")
     info = info[info["type"].isin(["twse", "tpex"])]
     info = info[info["stock_id"].astype(str).map(is_common_code)]
-    cat = info["industry_category"].astype(str)
-    bad = cat.apply(lambda c: any(k in c for k in NON_COMMON))
-    info = info[~bad]
     info = (info.sort_values("date").groupby("stock_id", as_index=False)
                 .agg(name=("stock_name", "last"), market=("type", "last"),
                      industry=("industry_category", "last")))

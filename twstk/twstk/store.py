@@ -69,12 +69,14 @@ def save_daily(day: pd.Timestamp, df: pd.DataFrame) -> None:
     tmp.replace(p)
 
 
-def load_history(stock_ids: Optional[Iterable[str]] = None) -> pd.DataFrame:
+def load_history(stock_ids: Optional[Iterable[str]] = None, since: Optional[pd.Timestamp] = None) -> pd.DataFrame:
     files = sorted(config.PRICE_DIR.glob("*.parquet"))
     if stock_ids is not None:
         want = set(stock_ids)
         files = [f for f in files if f.stem in want]
     parts = [pd.read_parquet(f) for f in files]
+    if since is not None:
+        parts = [p[pd.to_datetime(p["date"]) >= since] for p in parts]
     parts = [p for p in parts if not p.empty]
     if not parts:
         return pd.DataFrame(columns=COLS)
@@ -92,10 +94,10 @@ def load_dailies(after: Optional[pd.Timestamp] = None) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
-def load_raw_panel() -> pd.DataFrame:
+def load_raw_panel(since: Optional[pd.Timestamp] = None) -> pd.DataFrame:
     """FinMind history + official daily files (official wins on overlapping days)."""
-    hist = load_history()
-    daily = load_dailies()
+    hist = load_history(since=since)
+    daily = load_dailies(after=since - pd.Timedelta(days=1) if since is not None else None)
     if daily.empty:
         panel = hist
     else:

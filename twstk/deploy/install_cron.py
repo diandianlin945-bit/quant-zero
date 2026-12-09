@@ -24,7 +24,7 @@ JOBS = [
     ("08:50", True, "record"),
     ("15:30", True, "daily"),
 ]
-HOURLY = "history"   # every hour at :05 until finished (exits immediately afterwards)
+HOURLY = "hourly"   # every hour at :05 until finished (exits immediately afterwards)
 
 
 def local_zone():

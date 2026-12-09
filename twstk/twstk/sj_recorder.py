@@ -80,9 +80,6 @@ def record(codes: Iterable[str], day: pd.Timestamp, until: str = config.RECORD_U
         guard.halt("SJ_MODE 不是 simulation；正式環境登入需先經使用者同意")
     codes = sorted(set(str(c) for c in codes))
     out_path = config.QUOTES / f"{pd.Timestamp(day):%Y%m%d}.jsonl"
-    if not codes:
-        log.info("recorder: nothing to watch today")
-        return str(out_path)
     api_key, secret = creds.sinopac_keys()
     if not (api_key and secret):
         guard.halt("找不到永豐金鑰（~/.sj.env），不在聊天中索取金鑰")
@@ -103,6 +100,20 @@ def record(codes: Iterable[str], day: pd.Timestamp, until: str = config.RECORD_U
                 api.fetch_contracts()
     except Exception as e:
         log.info("fetch_contracts: %s", type(e).__name__)
+
+    # step 5: every stock's day-trade (sell-first) status, before the open
+    try:
+        from . import daytrade
+        daytrade.dump_contracts(api, day)
+    except Exception as e:
+        log.warning("contract dump failed: %s", type(e).__name__)
+    if not codes:
+        log.info("recorder: no positions to watch today")
+        try:
+            api.logout()
+        except Exception:
+            pass
+        return str(out_path)
 
     config.QUOTES.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()

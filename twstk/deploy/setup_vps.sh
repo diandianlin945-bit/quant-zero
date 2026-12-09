@@ -34,6 +34,10 @@ if [ ! -f "$TWSTK_HOME/tg.env" ]; then
     if [ -f "$f" ]; then ln -s "$f" "$TWSTK_HOME/tg.env"; echo "telegram: linked $f"; break; fi
   done
 fi
+if [ ! -f "$TWSTK_HOME/tg.env" ]; then
+  # read-only scan of /opt/quant9 and ~/twf; copies into ~/twstk/tg.env (chmod 600), never writes there
+  python3 "$TWSTK_HOME/app/twstk/deploy/find_telegram.py" || echo "telegram: not set up yet (see message above)"
+fi
 
 cd "$TWSTK_HOME/app/twstk"
 "$TWSTK_HOME/.venv/bin/python" -m twstk check

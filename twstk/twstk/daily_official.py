@@ -25,7 +25,8 @@ log = logging.getLogger("twstk")
 TWSE_URL = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX"
 TPEX_URL_NEW = "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes"
 TPEX_URL_OLD = "https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php"
-UA = {"User-Agent": "Mozilla/5.0 (twstk daily close fetch)"}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+      "Referer": "https://www.twse.com.tw/zh/trading/historical/mi-index.html"}
 TAG = re.compile(r"<[^>]+>")
 
 
@@ -137,7 +138,7 @@ def parse_tpex(j: dict, day: pd.Timestamp) -> pd.DataFrame:
 
 def fetch_tpex(day: pd.Timestamp, s: requests.Session) -> Optional[pd.DataFrame]:
     try:
-        r = s.get(TPEX_URL_NEW, params={"date": f"{day:%Y/%m/%d}", "id": "", "response": "json"},
+        r = s.get(TPEX_URL_NEW, params={"date": f"{day:%Y/%m/%d}", "type": "EW", "response": "json"},
                   headers=UA, timeout=60)
         if r.status_code == 200:
             df = parse_tpex(r.json(), day)

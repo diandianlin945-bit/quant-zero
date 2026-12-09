@@ -8,8 +8,9 @@ Timeline for a signal made after the close of day T:
   The F1 skip rule (open >= +9.5% over reference) is decided at E's open and
   applies to all three variants (rows are still filled for analysis).
   X = 5 trading days after E. Exit with the same convention as the entry
-  (open->open, odd->odd, close->close). If X opens limit-down or does not
-  trade, the exit moves to the next trading day (all variants together).
+  (open->open, odd->odd, close->close). As in core.fwd: if X's open gap is
+  <= -9.5% or the stock does not trade, the exit moves to the next trading
+  day (all variants together), at most 5 times; then the next traded open.
 Dividends/rights during the hold are included through the adjustment factor
 of events dated in (E, X]. Net = gross - 0.67% round trip.
 """
@@ -165,7 +166,7 @@ def settle_day(ledger: pd.DataFrame, day: pd.Timestamp, tdays: pd.DatetimeIndex,
                 continue
             o = _f(rows.at[sid, "open"]) if sid in rows.index else np.nan
             r = _f(ref.get(sid, np.nan))
-            if rules.exit_blocked(o, r):
+            if rules.exit_blocked(o, r, int(_f(L.at[i, "postponed"]) or 0)):
                 L.at[i, "postponed"] = int(_f(L.at[i, "postponed"]) or 0) + 1
                 continue
             L.at[i, "exit_date"] = ds

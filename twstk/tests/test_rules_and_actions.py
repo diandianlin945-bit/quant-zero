@@ -2,7 +2,6 @@ import numpy as np
 import pandas as pd
 
 from twstk import corpactions, rules
-from conftest import make_panel
 
 
 def test_ticks_and_limits():
@@ -17,9 +16,11 @@ def test_ticks_and_limits():
 def test_skip_and_exit_rules():
     assert rules.skip_entry(109.5, 100) is True
     assert rules.skip_entry(109.4, 100) is False
-    assert rules.exit_blocked(90.0, 100) is True        # opens at limit-down
-    assert rules.exit_blocked(90.1, 100) is False
-    assert rules.exit_blocked(np.nan, 100) is True      # no trade -> postpone
+    assert rules.exit_blocked(90.0, 100) is True        # gap <= -9.5% -> postpone (core.fwd)
+    assert rules.exit_blocked(90.5, 100) is True
+    assert rules.exit_blocked(90.6, 100) is False
+    assert rules.exit_blocked(90.0, 100, postponed=5) is False   # after 5 postpones: sell anyway
+    assert rules.exit_blocked(np.nan, 100, postponed=5) is True  # still no trade
     assert rules.odd_lot_shares(1050) == 9
 
 
