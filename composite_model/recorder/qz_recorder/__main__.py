@@ -34,8 +34,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--date", default=None, help="UTC date YYYY-MM-DD (daily-job / rebuild-clean)")
     ap.add_argument("--data-type", default=None, help="limit rebuild-clean to one data type")
     ap.add_argument("--duration", type=float, default=None, help="run: stop after N seconds (testing)")
+    ap.add_argument("--env-file", default=None, help="load NAME=value lines (e.g. recorder.env) before running")
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args(argv)
+
+    if args.env_file:
+        import os
+        with open(args.env_file, "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ[k.strip()] = v.strip()
 
     config = Config.load(args.config)
     paths = Paths(config.data_dir)

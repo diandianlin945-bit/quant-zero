@@ -171,7 +171,13 @@ class Collector:
         async with self.ctx.session.request(method, url, params=params, json=json_body, headers=hdrs,
                                             timeout=timeout) as resp:
             if max_bytes:
-                body = await resp.content.read(max_bytes)
+                chunks, size = [], 0
+                async for chunk in resp.content.iter_chunked(65536):     # read to EOF, but never more than max_bytes
+                    chunks.append(chunk)
+                    size += len(chunk)
+                    if size >= max_bytes:
+                        break
+                body = b"".join(chunks)[:max_bytes]
             else:
                 body = await resp.read()
             recv_ms = now_ms()

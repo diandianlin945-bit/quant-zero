@@ -460,12 +460,19 @@ def build_clean(raw_root: Path, clean_root: Path, data_type: str, date: str,
     files = raw_files_for(raw_root, data_type, date)
     if not files:
         return {"data_type": data_type, "date": date, "status": "no_raw"}
-    records = list(iter_raw_records(raw_root, data_type, date))
-    prev = list(iter_raw_records(raw_root, data_type, add_days(date, -1))) if needs_prev else []
-    rows, errors = transform(records, prev)
+    n_lines = 0
+
+    def counted():                      # stream the raw lines: never hold a whole day of raw text in memory
+        nonlocal n_lines
+        for rec in iter_raw_records(raw_root, data_type, date):
+            n_lines += 1
+            yield rec
+
+    prev = iter_raw_records(raw_root, data_type, add_days(date, -1)) if needs_prev else ()
+    rows, errors = transform(counted(), prev)
     table = pa.Table.from_pylist(rows, schema=schema).replace_schema_metadata({
         "data_type": data_type, "date": date, "recorder_version": __version__,
-        "raw_lines": str(len(records)), "parse_errors": str(errors),
+        "raw_lines": str(n_lines), "parse_errors": str(errors),
         "time_rule": "all times are UTC epoch milliseconds (int64)",
     })
     out = clean_path(clean_root, data_type, date)
@@ -473,5 +480,5 @@ def build_clean(raw_root: Path, clean_root: Path, data_type: str, date: str,
     tmp = out.with_name(out.name + f".tmp{os.getpid()}")
     pq.write_table(table, tmp, compression="zstd", compression_level=compression_level)
     os.replace(tmp, out)
-    return {"data_type": data_type, "date": date, "status": "ok", "rows": len(rows), "raw_lines": len(records),
+    return {"data_type": data_type, "date": date, "status": "ok", "rows": len(rows), "raw_lines": n_lines,
             "parse_errors": errors, "path": str(out), "bytes": out.stat().st_size}

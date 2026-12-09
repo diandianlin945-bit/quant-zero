@@ -43,6 +43,9 @@ class MockExchange:
         self.outages: list[tuple[int, int]] = []
         self.http_fail: set[str] = set()
         self.binance_waf = False
+        self.blackhole_market = False   # new /market connections never answer pings (dead network path)
+        self.minute_range: dict = {}
+        self.candle_bias = 1.0          # != 1 makes the candle endpoints disagree with the stream (negative tests)
         self.mute_public = False        # connection stays open but depth messages stop (silent stream)
         self.requests: Counter = Counter()
         self.ws_connections = 0
@@ -75,6 +78,7 @@ class MockExchange:
         for p in ("topLongShortAccountRatio", "topLongShortPositionRatio", "globalLongShortAccountRatio"):
             r.add_get(f"/futures/data/{p}", self.h_ls_ratio)
         r.add_get("/fapi/v1/depth", self.h_depth)
+        r.add_get("/fapi/v1/time", self.h_time)
         r.add_get("/fapi/v1/klines", self.h_klines)
         r.add_get("/api/v5/public/open-interest", self.h_okx_oi)
         r.add_get("/api/v5/support/announcements", self.h_okx_ann)
@@ -128,7 +132,15 @@ class MockExchange:
     def _walk(self, symbol: str) -> float:
         base, tick, _ = PRICES[symbol]
         self.price[symbol] = max(base * 0.5, self.price[symbol] + self.rng.gauss(0, base * 0.0002))
-        return round(self.price[symbol] / tick) * tick
+        px = round(self.price[symbol] / tick) * tick
+        minute = (now_ms() // 60_000) * 60_000
+        lo, hi = self.minute_range.get((symbol, minute), (px, px))
+        self.minute_range[(symbol, minute)] = (min(lo, px - tick), max(hi, px + tick))   # true 1-minute range
+        return px
+
+    def _candle(self, symbol: str, minute: int, factor: float = 1.0) -> tuple[float, float]:
+        lo, hi = self.minute_range.get((symbol, minute), (self.price[symbol], self.price[symbol]))
+        return lo * factor * self.candle_bias, hi * factor * self.candle_bias
 
     def depth_payload(self, symbol: str, levels: int = 20) -> dict:
         _, tick, dec = PRICES[symbol]
@@ -153,15 +165,16 @@ class MockExchange:
     # -- websocket -------------------------------------------------------------
     async def h_ws(self, request: web.Request):
         streams = [s for s in request.query.get("streams", "").split("/") if s]
-        ws = web.WebSocketResponse(heartbeat=None, autoping=True)
+        is_public = request.path.startswith("/public")
+        blackhole = self.blackhole_market and not is_public     # accepts the connection, then total silence:
+        ws = web.WebSocketResponse(heartbeat=None, autoping=not blackhole)   # no data and no pong either
         await ws.prepare(request)
         self._ws.add(ws)
         self.ws_connections += 1
-        is_public = request.path.startswith("/public")
 
         async def pump():
             while not ws.closed:
-                for st in ([] if (self.mute_public and is_public) else streams):
+                for st in ([] if ((self.mute_public and is_public) or blackhole) else streams):
                     symbol = st.split("@")[0].upper()
                     if symbol not in PRICES:
                         continue
@@ -208,6 +221,9 @@ class MockExchange:
                         "shortAccount": f"{1 - la:.4f}", "timestamp": str(ts)})
         return self._json(out)
 
+    async def h_time(self, request):
+        return self._json({"serverTime": now_ms()})
+
     async def h_depth(self, request):
         symbol = request.query["symbol"]
         d = self.depth_payload(symbol, int(request.query.get("limit", 20)))
@@ -217,8 +233,8 @@ class MockExchange:
         symbol = request.query["symbol"]
         start = int(request.query.get("startTime", now_ms()))
         o = (start // 60_000) * 60_000
-        p = self.price[symbol]
-        return self._json([[o, f"{p:.2f}", f"{p * 1.002:.2f}", f"{p * 0.998:.2f}", f"{p:.2f}", "123.456",
+        lo, hi = self._candle(symbol, o)
+        return self._json([[o, f"{lo:.2f}", f"{hi:.2f}", f"{lo:.2f}", f"{hi:.2f}", "123.456",
                             o + 59_999, "12345678.9", 1000, "60.1", "6000000.1", "0"]])
 
     # -- OKX -------------------------------------------------------------------
@@ -257,11 +273,11 @@ class MockExchange:
     async def h_okx_candles(self, request):
         inst = request.query["instId"]
         symbol = inst.replace("-USDT-SWAP", "USDT").replace("-", "")
-        p = self.price.get(symbol, 1.0) * 1.0001
         after = int(request.query.get("after", now_ms()))
         o = ((after - 1) // 60_000) * 60_000
-        return self._json({"code": "0", "msg": "", "data": [[str(o), f"{p:.2f}", f"{p * 1.002:.2f}",
-                                                             f"{p * 0.998:.2f}", f"{p:.2f}", "10", "1", "1000", "1"]]})
+        lo, hi = self._candle(symbol, o, 1.0001)       # another venue: tiny basis
+        return self._json({"code": "0", "msg": "", "data": [[str(o), f"{lo:.2f}", f"{hi:.2f}", f"{lo:.2f}",
+                                                             f"{hi:.2f}", "10", "1", "1000", "1"]]})
 
     # -- Binance announcements (unofficial web endpoint) -------------------------
     def add_binance_article(self, title: str, publish_ms: int | None = None) -> dict:

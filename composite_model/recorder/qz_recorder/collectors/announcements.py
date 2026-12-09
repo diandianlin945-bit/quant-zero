@@ -58,11 +58,13 @@ class AnnouncementCollector(PollingCollector):
         raise NotImplementedError
 
     def _detail_host_ok(self, url: str) -> bool:
+        """Only follow links that stay on the exchange's own site (same scheme, same domain)."""
         parts = urlsplit(url)
-        allowed = self.cfg.get("detail_host_suffixes") or [urlsplit(self.cfg["rest_base"]).hostname or ""]
+        base = urlsplit(self.cfg["rest_base"])
+        base_host = (base.hostname or "").removeprefix("www.")
+        allowed = self.cfg.get("detail_host_suffixes") or [base_host]
         host = parts.hostname or ""
-        base_scheme = urlsplit(self.cfg["rest_base"]).scheme
-        return parts.scheme == base_scheme and any(host == a or host.endswith("." + a.lstrip(".")) for a in allowed)
+        return parts.scheme == base.scheme and any(host == a or host.endswith("." + a.lstrip(".")) for a in allowed)
 
     # -- poll ---------------------------------------------------------------
     def _save_state(self) -> None:

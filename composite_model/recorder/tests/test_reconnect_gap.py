@@ -118,3 +118,29 @@ def test_gap_left_open_by_a_crash_is_closed_by_the_next_run(tmp_path):
     assert gaps[0]["start_ms"] == t0 and gaps[0]["end_ms"] >= run.started_ms
     lines = [json.loads(x) for x in paths.gaps.read_text().splitlines()]
     assert lines[0]["event"] == "open", "the original open event is still there (append-only)"
+
+
+def test_dead_connection_without_any_traffic_is_detected_by_heartbeat(tmp_path):
+    """Liquidations can be silent for hours, so a dead link must be caught by ping/pong alone."""
+    async def during(mock, app):
+        await asyncio.sleep(1.0)
+        mock.blackhole_market = True
+        t_dead = now_ms()
+        for ws in list(mock._ws):                   # drop current connections; the next one is a black hole
+            if ws._req.path.startswith("/market"):
+                ws._req.transport.abort()
+        await asyncio.sleep(2.0)                    # heartbeat_s = 0.5 in the test config
+        mock.blackhole_market = False
+        return t_dead
+
+    run = run_recorder(tmp_path, duration_s=5.5, during=during)
+    t_dead = run.extra
+    gaps = _gaps(run, "binance_liquidations", "BTCUSDT")
+    assert len(gaps) >= 2, "first the drop, then the black-hole connection that never answered a ping"
+    assert gaps[0]["start_ms"] <= t_dead + 100
+    assert any("websocket error" in g["reason"] or "closed" in g["reason"] for g in gaps[1:])
+    assert all(g["end_ms"] for g in gaps), "recovered once a healthy connection was available again"
+    assert run.status["collectors"]["binance_liquidations"]["connects"] >= 3
+    assert _gaps(run, "binance_orderbook") == [], "the other stream was not affected"
+    after = [t for t in _recv_times(run, "binance_liquidations", "BTCUSDT") if t > gaps[-1]["end_ms"]]
+    assert after, "liquidations are recorded again after recovery"
