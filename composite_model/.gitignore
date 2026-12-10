@@ -5,3 +5,7 @@ __pycache__/
 data/cache/
 data/raw_large/
 data/clean/um_panel_1h/
+data/clean/um_klines_1h_multi/
+data/clean/lsr_5m/
+data/clean/funding_multi/
+data/clean/spot_klines_1h_multi/

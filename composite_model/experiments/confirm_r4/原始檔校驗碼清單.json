@@ -1,0 +1,1212 @@
+{
+ "funding_multi": {
+  "files": 1182,
+  "per_symbol": {
+   "1000BONKUSDT": {
+    "files": 7,
+    "sha256_of_checksums": "8d39050f521876e319f408defc75020ad00216503ab5bf1e5214156a681dd822"
+   },
+   "1000FLOKIUSDT": {
+    "files": 6,
+    "sha256_of_checksums": "086cfc0388c49f212131deb84091f74caad2cf5bedbd7bcd60d8a0d6c134c5c2"
+   },
+   "1000LUNCUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "e219d8f29948c3d019d06dac07d25e4036ad90ff1592f2ea923fd49c36376772"
+   },
+   "1000PEPEUSDT": {
+    "files": 15,
+    "sha256_of_checksums": "37751b6cc335ec0d0ef511f14e3d3ca7a75f2532c0a30afa856d30e18ce33351"
+   },
+   "1000RATSUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "2f3baff7bb17a1e671982a40582bc4c554044ea80d90a0e9454af11b88ccd367"
+   },
+   "1000SATSUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "999f47b831b4a4232ff1835d518b6b73c67491cf08bf5dc891a8691a76a27a22"
+   },
+   "1000SHIBUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "cd69023e0560db9e3b8e1e5be8559020e241441109f06cb07356e38e68b3dc1d"
+   },
+   "1INCHUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "92f418a302116e70852306a8e73a3660ccce62db2a4064c6f392248cd48c3361"
+   },
+   "AAVEUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "f5ec79558d53e1d91fc429c13e59ad73ee68614973065893cff66b22f000591c"
+   },
+   "ADAUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "d9e96ff6dbb5573a2146ae42664a7500984187081b24539eb2b04249f6b688a0"
+   },
+   "AGIXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "273ceb1bda7c55b53e0eaf834511d68a09c556566656c461d108194fbb387fc1"
+   },
+   "ALGOUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "993961ef74afc5861850d8a7a04635f5b5519a18b7ef75aaeb4bcba549a3e7ba"
+   },
+   "ALICEUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "508e3b96dd6c53df186a60ed671a62ccf4cb8bd40fe8d06119072b118b237a85"
+   },
+   "ANKRUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "bb62cbb73526265bc5163eeca6a0212250b821aa0251534eab02e2f05a967ccc"
+   },
+   "APEUSDT": {
+    "files": 16,
+    "sha256_of_checksums": "c30fce3263a31aef80e0038564ddac4818489319f036b441c184469532adb629"
+   },
+   "API3USDT": {
+    "files": 3,
+    "sha256_of_checksums": "d0ea21f3242255504c2b8f1a3db8b5f970dfa66ddc83b50b520419d37b8f08be"
+   },
+   "APTUSDT": {
+    "files": 15,
+    "sha256_of_checksums": "6584797e0a758bca35270d28b4bb0706dad8dbfdacd62ab44744daaba108d0c0"
+   },
+   "ARBUSDT": {
+    "files": 12,
+    "sha256_of_checksums": "266fbb94a8ec0e0c15bc2387c352e207dba9e67e1e9583b561972087e5788bda"
+   },
+   "ARPAUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "8be4e69a53a1f3875c9f2fbee122368912fb9dce0ddb69885e1fc77094fed175"
+   },
+   "ATOMUSDT": {
+    "files": 14,
+    "sha256_of_checksums": "2bbc5517d6ca1f3aa39fa0fb54e4d43f64d3e234a76abb055023943e9ad07cb8"
+   },
+   "AVAXUSDT": {
+    "files": 33,
+    "sha256_of_checksums": "2b9e1bf9317c433f99063356d9897b9c700225143ae4bcfe7d7ab4eb88d0b7e2"
+   },
+   "AXSUSDT": {
+    "files": 13,
+    "sha256_of_checksums": "442c67b667dfc0a4c3c5148d4cdb7aa3c9c3c4a640bc0282c477cb209487cf85"
+   },
+   "BAKEUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "7541a5c937c7a627dfe1ed8266e14e911dc3e95f837ba953885e4fd305b99481"
+   },
+   "BANDUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "301f46e99850199ffe640653ddde67197f3e318d7c54ed86264b864a0aa5d73f"
+   },
+   "BCHUSDT": {
+    "files": 14,
+    "sha256_of_checksums": "812bd590cbdd729a09aa2254b1f975127c995f33f97af8c42cf4f12ba7c12ac7"
+   },
+   "BELUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "0526a36c21c8d304cb7510f5655d45711019307ee8ac7b1c18cf49a6fa94e84f"
+   },
+   "BIGTIMEUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "e69f52e605b9a44b1a58e582c11ea727ce3ea33bcdb9e29baf54bfe31fae1d99"
+   },
+   "BLURUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "ad63002d4841febdf628fb813c2dfdf5ee759f626354a3d4b2188a55b8dd3f91"
+   },
+   "BLZUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "42e7339a45437fdcfde3f36285b2565731d01c10a3f72ab574f2fa8163713a8f"
+   },
+   "BNBUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "b23bef6f2a9b4ff148945778b6718a2fef5aba2f384a07ac4d6134a34eef2dd4"
+   },
+   "BNXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "f581ecf87da8f771d2ef2222ad5468291d1826acc8b0ff6920a6ed342a93207c"
+   },
+   "BOMEUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "febbb03de541b2501e746a0b1ab906c424311bf676651bf95beabd9c98d58aa0"
+   },
+   "BTCUSDT": {
+    "files": 36,
+    "sha256_of_checksums": "ce435a3f167099ef09e8cc91d4fcfbd54c719111cfcf6f64bdbaf2bec3f64132"
+   },
+   "C98USDT": {
+    "files": 1,
+    "sha256_of_checksums": "96979cfd340c199b15584543ea17e73a50159b5a61d46236f263fe40d36a2f1d"
+   },
+   "CFXUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "51d5d73c019be0e7873c7198f05d10c1f8d3192125950b344d85ddbc0f657888"
+   },
+   "CHZUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "1317b64b5fa1308688c68e85e5bb3bca6b23454152e78524e739b035f7fcb7c6"
+   },
+   "CKBUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "f997ee643ee48b1def6d4ea8bbea98cb83657378574b559296d8595ddc9d03d9"
+   },
+   "COMPUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "5c3d55234aee29dbef01c5d7df3662b83a841486d758e7681a15fd324487336e"
+   },
+   "COTIUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "739d3e4361fc2be60396edb7cf4e71984e6fb187bfa9b724c5db13157be7701b"
+   },
+   "CRVUSDT": {
+    "files": 13,
+    "sha256_of_checksums": "b373ec5ef0be2ad948dc3a6953dabb911d6291c74c21d7c98663377a18ce438d"
+   },
+   "CTSIUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "276bfb160f2a71b62598d87b6b8e49bcd8184510fdfa405a4d9a6dbd148b5a91"
+   },
+   "DOGEUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "f11cf194e44fe5d951743c5ed73c6b6018ca2c257ac6cc4cec106b3062ee8e77"
+   },
+   "DOTUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "b76d8185e6cc676127cb7dee88046405092996274fefa554f1f138997aa87507"
+   },
+   "DYDXUSDT": {
+    "files": 13,
+    "sha256_of_checksums": "2fb6a03169dee9562fde8807e922e2774a8125719ce1de40369b000abbf3b38d"
+   },
+   "EGLDUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "0ed51238e69086da9c2b6d54290c7bcce50d6277af49ee2d77692191801808e1"
+   },
+   "ENAUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "9d0e4f139c05f2f11e446f16a51e1f50f8da126d53480eb792ed2545a4a77bf4"
+   },
+   "ENSUSDT": {
+    "files": 6,
+    "sha256_of_checksums": "753cd49e5583dd8df9065e4f8a926083842d2075072f4fea6c6d0267fd908497"
+   },
+   "EOSUSDT": {
+    "files": 12,
+    "sha256_of_checksums": "6734d03923bed2765d404bc97fd781c927f6d9fa92a72a74f6f85909303bf8fb"
+   },
+   "ETCUSDT": {
+    "files": 24,
+    "sha256_of_checksums": "79c4187497a0838663c374d91abfb6e47d2722855aa1c37e2e80dcdce2956be3"
+   },
+   "ETHFIUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "f1d1114d61f1265d5e33513516bfe7b9b169b3aeb387337b586daf8065bb7f4f"
+   },
+   "ETHUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "911777c0480324605f0068e3efcabd7b2966a49da9bd04fecc2137112dd868da"
+   },
+   "FETUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "a1129b47e0ea8baf46d10832036481fa78d81f3bc2b4fca53b70a7b6df614f49"
+   },
+   "FILUSDT": {
+    "files": 25,
+    "sha256_of_checksums": "beadefb9c55ba2257d89af6e04a0e747dea33122d51b1d1daa748fe7e22fc8fc"
+   },
+   "FLMUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "3d6932da4ffc6d38477fe06343ec59c2880c9901d1a826d12e538523cf569846"
+   },
+   "FLOWUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "ef5f2255e7f427ad2831a652cc14a65c950a00efa88c17e10ae40320740ffb31"
+   },
+   "FRONTUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "f4acf95c78b9aa68692b147919d3904b81e46487d11f5b840934bdd83c780555"
+   },
+   "FTMUSDT": {
+    "files": 24,
+    "sha256_of_checksums": "3281614296195aa3e602dc560471b7a3c0b5aead4433f353a760d87a47295255"
+   },
+   "FTTUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "a984d462a531b55e2cfc15ab2a87569a0ed421708bb2ac86114533e66a27402f"
+   },
+   "GALAUSDT": {
+    "files": 16,
+    "sha256_of_checksums": "76db48541f6a126967d996cc6a309174be05399f41e4cfe19ce7a8818f972d9e"
+   },
+   "GMTUSDT": {
+    "files": 11,
+    "sha256_of_checksums": "1c70ed0b0eb6acc38fe70b77f5c2da4bfc0ce73eedadd5d6ac959c4c259119a7"
+   },
+   "GRTUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "f528f3c944e6cc612bd44cc342ffbd439335255b6be24a008b4bcece63c57747"
+   },
+   "HBARUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "2eb89568142c9ab740dd62bda3414b972efcce0344a870458467922b3484ae63"
+   },
+   "HIGHUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "bdb0744c69e24d01ef605df061b15df56de733cf797149425f6aad4c8ac087a5"
+   },
+   "HNTUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "3724ff2a3b7fdc683d234685b8a20830caf7073fd8cfd8aff95ea96b26f52346"
+   },
+   "ICPUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "08b45af8ebf71f14a42fa2c7322a3c9a1335404d880e3ca950df24ead47cad06"
+   },
+   "ICXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "d137c051f13dc2884c79416ed64ab24178068b14138af51c2f3e60211833ab31"
+   },
+   "IMXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "03bcfa0f68b425bf2717b49c3e90706cadd05fca8e1d49dff5523f9c2fd988bf"
+   },
+   "INJUSDT": {
+    "files": 10,
+    "sha256_of_checksums": "511eaba0717632931846f14f439cee803ae9ee0355f10ae8aeb644a77360817f"
+   },
+   "JASMYUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "fe2d6653e17786e1130808577db28a3e3174912380234810934e5c1482e12573"
+   },
+   "JTOUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "a743f84b893b264329f95d335b042549120fa8fa2723ac60a491e889a719548c"
+   },
+   "KAVAUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "b3056117739f30f4540c20f616dffeb81290a7028eddcfcc5a636068a87c576c"
+   },
+   "KLAYUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "e80e67450479bf48113095a48f99981c220563dfd1b6b849aec32c4e650c5255"
+   },
+   "KNCUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "4db74abf903cecf90a046cfd794d8c02df50de3b0835faddfa635ad05ec5fcff"
+   },
+   "LDOUSDT": {
+    "files": 6,
+    "sha256_of_checksums": "a9320ec797940fe5f9131f20bff29ded72238d2aa4ea020053240d1136f14ca1"
+   },
+   "LEVERUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "6dd1c5dbc22617233dabb830cec659ef3e5f50f2e1f6b3cef9f19e93fc232fbd"
+   },
+   "LINAUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "49ae45ffd2eee2fd05f45a036da7abeb4d33ad746c5f5c2e7e990d0a1326d31f"
+   },
+   "LINKUSDT": {
+    "files": 33,
+    "sha256_of_checksums": "2c9372fd53695947718e13ca75c7982854e166f721fa4f0a614b39bb85c185b6"
+   },
+   "LITUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "2f3711234b02ad89fbfdf0819bc8e493a16e8666eac13493d865f5492e623028"
+   },
+   "LPTUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "5a5afa831b976ca666a99a9ea34acb778ef9635d4896559da74312900ef9e769"
+   },
+   "LQTYUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "6669f21372f5d3ef6dd363b64288cc9121763a21720b4bb3539976b7652887e0"
+   },
+   "LRCUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "d164f5cc6aacab644bd37742e07798ba61c6bbdd6aa66f7c8a3b7ff97e619b36"
+   },
+   "LTCUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "7f6a5827b635906590d8a6d09f923cac5a610bd5dded44967fab2f2ef487b4be"
+   },
+   "LUNAUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "913c3c0f49b677178425d92ee8d31abfad48290566c2b8b714848b479325b39d"
+   },
+   "MANAUSDT": {
+    "files": 7,
+    "sha256_of_checksums": "b2371a698b36364d3d29c337e9b2de2a80be1f3393af3107f1a91161585af690"
+   },
+   "MASKUSDT": {
+    "files": 10,
+    "sha256_of_checksums": "675ca35ded18bbbdd531b7385d4af1f1697918cee35caf3995ce6bef850266be"
+   },
+   "MATICUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "523ee2f3f284d5662c883d7bba7af4d56c18596d26c3098a36b0dafc4daf798f"
+   },
+   "MEWUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "7d2fdd8ec18a290085571a1afff8d8f3a968a3c118c0f3ce8d04bd0086fbcafb"
+   },
+   "MINAUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "57de759544e58f5e3427b582bb9061e5077522ae4e01a14bd11c940f08cff77b"
+   },
+   "MKRUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "4f95503da9f698a77ab537a52255114b3e9868c2819e820cc9114abf283665f2"
+   },
+   "MTLUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "b7382a27248f7f4522d1c4c2689d809251f35366ba3d61da459dcaa1614862ab"
+   },
+   "NEARUSDT": {
+    "files": 25,
+    "sha256_of_checksums": "b3ca4a7936e995b8cc2b2a4bea29806eaf6ce41ea1fca0eb7e1bb4fc6e09319b"
+   },
+   "NEOUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "e2512271342c4627eb00d0aff11e03e57ff9cb910dd9dcb7b7271d82ace7421d"
+   },
+   "NMRUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "1f30dbcc0a08e2652c2ba5b98a08d181bb5393ae009bdb1ebc28df0e6d2c945c"
+   },
+   "NOTUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "cb5473031e3e6b944de2df6130dd87991cd8f01ae495188a0578185f30d46014"
+   },
+   "OCEANUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "7f33e49b3147a2718da4badc80803f5cd33e8896ba7ac526ed93131c32f7c1ac"
+   },
+   "OGNUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "072d45c6f5b180c63ac3c5c7ba6c78fc0b2c3415425dc20665c384068fb4dc4e"
+   },
+   "ONDOUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "5d5cb86138cb0efc4bb182565cd14bb429f903fdf8991be30352305ba88bc092"
+   },
+   "ONEUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "f4f6288faf3b392a2e1fe7bf1965a6a1833e366ad04a493dfe7b4bd00716f160"
+   },
+   "ONGUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "49e651d4182948a4117bcc5446d1fe7f9c5eabdad3190759101a721f4905ff2d"
+   },
+   "OPUSDT": {
+    "files": 21,
+    "sha256_of_checksums": "c5d674b0f50e6637ed1eb533855f5d5020b17fe2c7864a5e82c774faefb2a073"
+   },
+   "ORDIUSDT": {
+    "files": 10,
+    "sha256_of_checksums": "5f584a71cc82dfb431a3b9962fddad1babd13304835b109b0cf912e13fc49274"
+   },
+   "PEOPLEUSDT": {
+    "files": 11,
+    "sha256_of_checksums": "2c4b7d93d55f5cb00cefac18b3fd8e3e92f8c51682c9e38fe4ead9bc35d250c7"
+   },
+   "PERPUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "ce167d84c67165997e8bee09f8f6a5c029e1e3b750f9b13cbbcd5713059f1013"
+   },
+   "POLYXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "20d7aea451888d56a422141d1289f4095906b31eece1fb48e25dc7f61eaaffe9"
+   },
+   "POWRUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "63b285be3a1acfc926a2fa4c0880330df009078d5d31a21082ec94f86671b825"
+   },
+   "REEFUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "34910a0384670e0cca5f45919ecad8c719be03f56b401bb33ea6cf37e198e85f"
+   },
+   "RENUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "38f32c7460bcae77689aafb502f469a3863ae675233bcac4f826590c614c48ef"
+   },
+   "RLCUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "235cc3b0de6ea67458d64e76cb630d43fa088091bb4908de80971f6a4634bda6"
+   },
+   "RNDRUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "a79d08812e60bbea629440d902e60872474ae3d7202317124930fa71c15d1588"
+   },
+   "RSRUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "b40f56d637b86be11624ea8050bc0167dae0cd63775a28a9ca267507b1f25495"
+   },
+   "RUNEUSDT": {
+    "files": 6,
+    "sha256_of_checksums": "56e78de0706614452da2017acf5c89890ace4a1a5375f797b6315ae4b7f9198c"
+   },
+   "RVNUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "4a043ca3d5113b8df239b8d04d30ad8ac10611cdfc38941c9ea754115a63cdc4"
+   },
+   "SAGAUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "9736cdd9d7745b16c9b5e6eb438ed462a55f7d513effb63cd8e3b44e6496f768"
+   },
+   "SANDUSDT": {
+    "files": 14,
+    "sha256_of_checksums": "40f891079e73b83a96b7caef648bc4a5170e46d6e9b9912da6af5bbd902b6a6d"
+   },
+   "SEIUSDT": {
+    "files": 6,
+    "sha256_of_checksums": "d9727259e92b3a77c3dd5aaafb18463e2617b801401de14e30068db8985ddb13"
+   },
+   "SFPUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "ac60bb4a0085998c6d25b30d228b108a19187a6bbcab317411fcae9f3b38e151"
+   },
+   "SNXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "a974d014de8a53a9d4d077411c6941c7dc01641febeb09fe1caba926cdff9411"
+   },
+   "SOLUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "ec08b1cc7d33eefeeb842d9946f8111f50dfde6ccc0b6be28e9b42f05aaea9ad"
+   },
+   "STMXUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "361019d63fdb6eb897bd6b76f7a37898b414c15f279e832fce4679cdd5e6ba68"
+   },
+   "STORJUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "7fad282b04f51e82fd0af4b7143f13a9a2761030ef2db95b4eeaa5a8c088190f"
+   },
+   "STXUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "dd8bd558b13dc865a56ea04011a60bbc2bec7781fcad5770c7e47342fa561ed6"
+   },
+   "SUIUSDT": {
+    "files": 11,
+    "sha256_of_checksums": "4c9bb0f5ffdd9c781f0abd7b277aa4456434f3243c3249077838c072fd6ee422"
+   },
+   "SUSHIUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "6e3e47cd5d30845a054ac0258d51b987de5a5197f7a596eb0e15114d5d304a91"
+   },
+   "SXPUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "e557e9d93cc5cca296eb5344d888a3951d98f0ca5a1ad87e69954cf64b4fd255"
+   },
+   "TAOUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "659b4f02dd408bb0784962dcc8584da0735ab806e07b2ce1312972eb7ef3003b"
+   },
+   "THETAUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "d858d5efc45abaee6c2c5a3cdda692f4f02953871794f3b80bb476966deb08dc"
+   },
+   "TIAUSDT": {
+    "files": 7,
+    "sha256_of_checksums": "d7ed51fe5400c820892428a7252e58551cb69a5d2e2785383334c4f38c6cf496"
+   },
+   "TOMOUSDT": {
+    "files": 4,
+    "sha256_of_checksums": "cb6d81da0be311cc9a2e584aa5e10d41b4e69f3790a99e9f5a8a2239e340469c"
+   },
+   "TONUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "f8080e59bc21b5a0836aca573a7e2a6c094c766df5bd1bb405f3191385ebafc9"
+   },
+   "TRBUSDT": {
+    "files": 10,
+    "sha256_of_checksums": "b322b5e00690f9fcc1e5758471c66be2052902c4bcaa5d474b6aa302080cd460"
+   },
+   "TRXUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "f4f6dd561a907cf4f2a13391e95a0264e2435021d292d2743fbcc9b74f106f76"
+   },
+   "TURBOUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "930c10550b5fca6114ffdd48c3b0c018c9a4035f8322d741a6ab9d5f98b05fb2"
+   },
+   "UMAUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "7d43497078591985ae5d2e6253669d828a1affb2711f6cb0784bbf4104e6e929"
+   },
+   "UNFIUSDT": {
+    "files": 5,
+    "sha256_of_checksums": "8359a17725d04c3ffc95d75b559369a2b88e73009bc51510166d9020cb3bb7a4"
+   },
+   "UNIUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "67f6c9ff7407d8b5389004f926ec473c602db0b7cb9a7164111cc53444b72f48"
+   },
+   "WAVESUSDT": {
+    "files": 9,
+    "sha256_of_checksums": "1b91e55338998f0a5eed5ff7c07bc4a0d4019052c568f030c428fdd38d65497e"
+   },
+   "WIFUSDT": {
+    "files": 8,
+    "sha256_of_checksums": "6689893f5ba92a0b60f2ceebf8ebaff9028252f16674ac65a9783a30e0dbe6a2"
+   },
+   "WLDUSDT": {
+    "files": 13,
+    "sha256_of_checksums": "7292f96827d6080fa1bf43114a1df5b4806b1d7cf034ee69547234f320618879"
+   },
+   "XLMUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "187d0b45d673755b86c9b03d115ff105815cd58d1fb958c4804cd181225d777f"
+   },
+   "XRPUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "b2f145b652d44f5707b9db3196b22883ff3c7d56396f7a91b1a655c5dca00f65"
+   },
+   "XTZUSDT": {
+    "files": 2,
+    "sha256_of_checksums": "b5583371696cceb24db3a276640a28f938f8242cb72acb29a9d771d4592cb655"
+   },
+   "ZECUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "a53b9ec89a7386bbce33d64b5566ed6735b3a586ac9827f06ae48c9b68d8d0de"
+   },
+   "ZILUSDT": {
+    "files": 3,
+    "sha256_of_checksums": "c27627a08150fbbef1f9f9a48957a5baf1de2f3bb93d1bbea8d3d606ce5b647f"
+   },
+   "ZRXUSDT": {
+    "files": 1,
+    "sha256_of_checksums": "75f77cccc1e7a74e1323aeffee7f180a6875d8b62807b1c74e650e8f5dce6734"
+   }
+  },
+  "sha256": "951c16fa11f73e25e5659b5b6a8462bc1eb8caae919c51d99b44258939563105"
+ },
+ "metrics_multi": {
+  "files": 34340,
+  "per_symbol": {
+   "1000BONKUSDT": {
+    "files": 216,
+    "sha256_of_checksums": "0d1b1be352d94d68cb4c41cfc6edd0026506cedf56517cead90f8aec998c16aa"
+   },
+   "1000FLOKIUSDT": {
+    "files": 186,
+    "sha256_of_checksums": "f12f1029536f64c0741f9097b79dc723e4da7eb0605a3059e59b8e57aa96c533"
+   },
+   "1000LUNCUSDT": {
+    "files": 127,
+    "sha256_of_checksums": "d6e42dc573dc0687dd03190e201f476a14c0dff4d5c212acb6d33a5adf76f6e8"
+   },
+   "1000PEPEUSDT": {
+    "files": 461,
+    "sha256_of_checksums": "1edaa99b43b96637901beb3c2e8bf1949cf82571a8b2dab07811946386e2d3a5"
+   },
+   "1000RATSUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "364a07aafdedd8197c65018c8eaa23cdb84672b042c8908f9edab79d0d74b12f"
+   },
+   "1000SATSUSDT": {
+    "files": 123,
+    "sha256_of_checksums": "dd9815b23333d7034556f64e9090d5a3ee44ba50d77136c07ebd95c11a33d988"
+   },
+   "1000SHIBUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "9f83001c563158b8a5a90b2c6b6043a7ecd425914c9f13a1c6214e66978ddea9"
+   },
+   "1INCHUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "b6b8fe110d74b62fa59ae62db672f916ae117ea86f27983f55df8ffed8cbf70c"
+   },
+   "AAVEUSDT": {
+    "files": 155,
+    "sha256_of_checksums": "558e9ea49ca2d6e6d0502e05745a660b1746c015ca4ffe55db72f1409cbe43ef"
+   },
+   "ADAUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "d03816be57cc56489dd75ea74fb7aa1bb0f74682c1a851be88e9c39bcef8bf75"
+   },
+   "AGIXUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "44787bf8a1240788973caff67496f6ab7605669e5df613aba17eeeb578171979"
+   },
+   "ALGOUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "c99b4010c68f312a2a1d4036c49fc785f6080945a1da3ff3a6b9695bed2dec1e"
+   },
+   "ALICEUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "77933308c9607018fb6b813c95fc2cee4d4c4191233aabf3f200c75ee356170e"
+   },
+   "ANKRUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "b335fbf719ac40c1311cae54df46799c5651cebf23506f8c353cf1c3fc5c367a"
+   },
+   "APEUSDT": {
+    "files": 491,
+    "sha256_of_checksums": "dcba3f697d7ae307065c32bfc861343019e5f32af0bce4868e366ecad721372f"
+   },
+   "API3USDT": {
+    "files": 92,
+    "sha256_of_checksums": "04446c390c55cd994af0cdcf0412cbe5e54acb43324b7c08877999efeb30e7ac"
+   },
+   "APTUSDT": {
+    "files": 458,
+    "sha256_of_checksums": "f98f2611d9fd3c43187314974d7fc00029416a7f9994264531ea3b468d75b52c"
+   },
+   "ARBUSDT": {
+    "files": 367,
+    "sha256_of_checksums": "6d97d2c2d16caaadef4b45e83bcdebb3a9cb56e72c9d85c2cee12843b48893d7"
+   },
+   "ARPAUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "f3a29c4bf76257686bb31ab8a0fd5450e287121b665e3e12205b227319582c51"
+   },
+   "ATOMUSDT": {
+    "files": 429,
+    "sha256_of_checksums": "b916929cf97b0274e6931109395b1d7f113b29e8b32052bed8619f82008e52c7"
+   },
+   "AVAXUSDT": {
+    "files": 1007,
+    "sha256_of_checksums": "f1751eb5c1c4445a52cb951465a085961e199f2cbe132d11c9550de19a63853a"
+   },
+   "AXSUSDT": {
+    "files": 396,
+    "sha256_of_checksums": "8adafaa378453418b3b7e25fe458547e101cdc79b7d6609469dc2557f3dbce7a"
+   },
+   "BAKEUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "7ec78ceb020908e0e654d0ef8806ee265f152708f0121a168add631e8cec4596"
+   },
+   "BANDUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "a8363ef5049280510cf60b3732b8e308dcedef1fbf3c8adf266b3350af10b5f0"
+   },
+   "BCHUSDT": {
+    "files": 435,
+    "sha256_of_checksums": "4855593b2d8e03a0f43559aa12c6797e66a47b08c2fa03526170faa918005a5f"
+   },
+   "BELUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "5dbc8029bdaefab8dd8ca1c37c00556655037405ad5044d03239ff4c8047e72b"
+   },
+   "BIGTIMEUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "ae13f7dfd33b17461b30f5aff76599c1699387faef6bbdd23e9279de861a279e"
+   },
+   "BLURUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "9ede5d82525b84f5d9cc1f669e7cb4cebe6858af4a7243cb4b8460025000593b"
+   },
+   "BLZUSDT": {
+    "files": 92,
+    "sha256_of_checksums": "b0427d184f8996a9a7f2b67940ae14044d06f8db406fd94aba8fd05565acb905"
+   },
+   "BNBUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "4a811f552aab905fc34ec49f400c35532c841e0dedc961dfb6dc06a27a4413ce"
+   },
+   "BNXUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "c8ac424a822cdbceed5ed1c0adb46663947437e1764e7ed744fd8cca283fce3c"
+   },
+   "BOMEUSDT": {
+    "files": 155,
+    "sha256_of_checksums": "9231045ea607a461fef3bd9f83690c44485da3511b74f0a604891a6bc3e7215b"
+   },
+   "BTCUSDT": {
+    "files": 1097,
+    "sha256_of_checksums": "6c06d1407b1dece25d2abb35fbe5cdf07f9f3ee2d42c67cce2073db0a6db869a"
+   },
+   "C98USDT": {
+    "files": 31,
+    "sha256_of_checksums": "3893b0eee1b466ff87dd1362965c2507ccbe7a46cc2a5062af64300abc594248"
+   },
+   "CFXUSDT": {
+    "files": 154,
+    "sha256_of_checksums": "99911cc8d73c23fcca38606c00c4b40b0335c65c427c5ea5fb057d8ed8b4dae8"
+   },
+   "CHZUSDT": {
+    "files": 154,
+    "sha256_of_checksums": "dfe282cccc4c3f9d88d12a5341a58763d7f5aea2055aac4d2aefd167cc01daf5"
+   },
+   "CKBUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "a4bfc75ab73d34a2cbc1b6a431726345c8f663ed693f19de449500c5334bc455"
+   },
+   "COMPUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "8b1b44ce9da68988eeba9e2c6151159e4335e2763302a098ea239141911dfa8c"
+   },
+   "COTIUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "a8b39fbdfdf8c931656c6c2def7eaf9906a0b4c0187dcf1e8bdfaaf5272505c8"
+   },
+   "CRVUSDT": {
+    "files": 401,
+    "sha256_of_checksums": "9d87f3fb0f05382c77b47ed74991111087c2446e6ba3ccc846c0559636197136"
+   },
+   "CTSIUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "7baa9eb3900bbb61fdf4c90b4d0a004a1f7bfaa5e779d25ed479df9e30610a15"
+   },
+   "DOGEUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "4dcb5e3f6da04c83cdf981a7590c75c2c46bbbb52f2eaa452965e989ae195a57"
+   },
+   "DOTUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "39c2404fe1b1eb98d2a7de050a206799a9218a8bca1c0605c74a3b79392f41a9"
+   },
+   "DYDXUSDT": {
+    "files": 399,
+    "sha256_of_checksums": "bab3a30474d0d91c9d75b1490ccb6ea467a1b0d93998af6d568344170a54aa51"
+   },
+   "EGLDUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "91af6942cc092519f767704b367cb2a271b0d74812bcdfb9f42c3367993327d0"
+   },
+   "ENAUSDT": {
+    "files": 125,
+    "sha256_of_checksums": "3a745fb073a1ca136e98103189d3fdb9ba93c5ffa210d30584235652a73ec0f0"
+   },
+   "ENSUSDT": {
+    "files": 187,
+    "sha256_of_checksums": "e6d93289097d72c37721a3dd6cfede0880d6e32a1293fe5f6a771f9636dec988"
+   },
+   "EOSUSDT": {
+    "files": 372,
+    "sha256_of_checksums": "4cde9451551c921b779a16555e04526f18dad628357f2515975acab720f0c817"
+   },
+   "ETCUSDT": {
+    "files": 734,
+    "sha256_of_checksums": "41f761817ea91dc2db45ff228c297fe5a05a12f2b15026013beef47ff51e1494"
+   },
+   "ETHFIUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "0540190836276b958990241cebd362915da7e41dcd242672d92c4a718eaca0fb"
+   },
+   "ETHUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "5af3b2790740d19b51083026b7fb9fc4bd5d15a4668a57a23444ad3b38662fb2"
+   },
+   "FETUSDT": {
+    "files": 155,
+    "sha256_of_checksums": "86198fcd8cc2c1b0b227fb45e47853a1d513ddb6b2e513e4b21bcbc376ed52b3"
+   },
+   "FILUSDT": {
+    "files": 765,
+    "sha256_of_checksums": "0b42c82d96cceacb7039fd675ad3a4155923d7e5634b03fb7e1cffe7488730b3"
+   },
+   "FLMUSDT": {
+    "files": 95,
+    "sha256_of_checksums": "c754d36d217019b666c61f7822295bd95f3d5fa4721779f879df474a36db0577"
+   },
+   "FLOWUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "cbad95c801e61c2385c76d1770737af2f35026ea3e4ae0f9070c5739e98cfb03"
+   },
+   "FRONTUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "73d303548290ad98eae6e8a87844ca494c3cab3fe6607ad729da44eb22eead30"
+   },
+   "FTMUSDT": {
+    "files": 733,
+    "sha256_of_checksums": "ea4ac013d31f5d4d632bb8a65738bdfd3cabf779ec7afc2c5f3f031b05d904ec"
+   },
+   "FTTUSDT": {
+    "files": 28,
+    "sha256_of_checksums": "ec4f38e01afacf6f4b4c504b783cc9d1535a6a64e1c51558d6f27135660e1368"
+   },
+   "GALAUSDT": {
+    "files": 488,
+    "sha256_of_checksums": "4039db72fbfd68c72253ace86d3c9e03c1c2e27303ab7ec4a3c6ea04eff7ad85"
+   },
+   "GMTUSDT": {
+    "files": 337,
+    "sha256_of_checksums": "c021cbd8eae33574586ee6defec31231fe8ab9c371c69cb28ba0ea2854257dc2"
+   },
+   "GRTUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "d5857db6461243d78dd25cd170026e8a77eb4bc58da1a7389c9a31069e130504"
+   },
+   "HBARUSDT": {
+    "files": 95,
+    "sha256_of_checksums": "acec2778c44c1d23287ef83fc242e9433191ad05756c14462ac29855111cfc66"
+   },
+   "HIGHUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "907c29a417a3d0654f45645e9ddf83f22b927a455629f7aa2311331741072d7b"
+   },
+   "HNTUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "736c63e313b5ef0ef791c943a34506d1b6a394156f0b9f7215ce067bd158d6cb"
+   },
+   "ICPUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "b81310012a722bc303e5c52894c327246bb18accecd6fbd2751ba8908ce976ea"
+   },
+   "ICXUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "ce43e7d47f5d205dc06dce22c22ff565e87fc0cbadb96049f098cae0fbb9aead"
+   },
+   "IMXUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "5e13c40961f3d4bbea959464cc4ddce3e5078ead8cd597ebcefc1cfd71c0fab3"
+   },
+   "INJUSDT": {
+    "files": 309,
+    "sha256_of_checksums": "281671c43a40422f9ac4141079bead8e55692d4816ffc791468c1bd296e8580e"
+   },
+   "JASMYUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "e75ebef50cfb398703133b4c1724a5a2d11ebbd9860f1e865c5142934f2fb258"
+   },
+   "JTOUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "be93038fb2e9f552a29761962fe1bbfccb464dd528e44c92ca417b96dbc0398d"
+   },
+   "KAVAUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "41190ffa2495e64dc7d6200ed3aa068c71c66df85c7abe5d7435f6c5c45d039c"
+   },
+   "KLAYUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "b0640e9af97ca9a02810b1e8027a3447f54d630f32ebc3335e8878f3055416f7"
+   },
+   "KNCUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "21841282ec5cf9659d9503101054df338bf204638a57c6de45145357e74e59de"
+   },
+   "LDOUSDT": {
+    "files": 183,
+    "sha256_of_checksums": "d24dfb43fc9196f4c4440d48abceea7a4dede2571db0ba0710cf64ca88c2f3c9"
+   },
+   "LEVERUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "88506042d44b44b8609991f70979db8a575f443c61f4505ab51466863c92ae90"
+   },
+   "LINAUSDT": {
+    "files": 93,
+    "sha256_of_checksums": "38c4210455ed99c99a342a9d542f9cc2b0746506b13346cca50a2f1513e519d1"
+   },
+   "LINKUSDT": {
+    "files": 1007,
+    "sha256_of_checksums": "4f9adfc466667a2772e2f23f98def5d76bc7c3cabc0b68ba69e4a6d8fd36f36e"
+   },
+   "LITUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "6fa179020e8d21b0468dda095eaf8c42feb69b9e74299fe1a98a89cb1692fb9c"
+   },
+   "LPTUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "db2432abce367b5417de922afeb36ac5582b730994b20f41606726ad37884e6e"
+   },
+   "LQTYUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "d2ee48809ed694e00878d8892460cc5313efb2122ae7c9a4410e18009a344ea3"
+   },
+   "LRCUSDT": {
+    "files": 121,
+    "sha256_of_checksums": "d95a9aa76d38e8f0cca8f3b0fdbefbfe973857060ee934bb7d4f64dfd21df0f4"
+   },
+   "LTCUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "7419768791122a730950e8d36defbb417a22caa7465b80aacf86ba3a2cbdd270"
+   },
+   "LUNAUSDT": {
+    "files": 137,
+    "sha256_of_checksums": "e4fc80cc8b1bb668462ee74c34a0f1d9b9272c7d9453d2ef1685737920a1c116"
+   },
+   "MANAUSDT": {
+    "files": 212,
+    "sha256_of_checksums": "f70b07d2b64240df3575c1040dcc7291419e92f4b7dbd2b545ee6c587e5fc0ee"
+   },
+   "MASKUSDT": {
+    "files": 305,
+    "sha256_of_checksums": "2c09ffed31a07ac74ac25db0cf60d5c6dccc488a8d1a74ca06528c8fe0a245e2"
+   },
+   "MATICUSDT": {
+    "files": 1030,
+    "sha256_of_checksums": "d74f6b1977cbb327543145e894a224a74686a92ffd2205ba28691a1b56609972"
+   },
+   "MEWUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "b6fead1809f790e4206f7997bfc94ceb1a4306ea0fb2ac78221aa5c3a0e616cb"
+   },
+   "MINAUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "7fe0e4211b8d218727b1ef50529bf28b28acf7107774d357c8fa7b4691e18e8f"
+   },
+   "MKRUSDT": {
+    "files": 93,
+    "sha256_of_checksums": "d7dcd8127b593a249d473520b81056330104e60fadc426b98906c86255ae3b24"
+   },
+   "MTLUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "33dcf9fbe6461591bf93624be6210f7231777b0b15ecb0d14d990ec3f26c6414"
+   },
+   "NEARUSDT": {
+    "files": 765,
+    "sha256_of_checksums": "89681d5180f6fe9f13044ed09adb8f88c98c955c15f43461c3b89883d62c166b"
+   },
+   "NEOUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "cf9c5a582af48168a1b5f43027803f211588becc5abb807c04b6afe6353465a8"
+   },
+   "NMRUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "6670f644f6e77c5bf393bab5849f542f3cb1ce90318464189c3fc5ef502bd319"
+   },
+   "NOTUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "2de90991631bdf655e90cd4e7d821b139ba78aa81ccb2e22d6228cb668e547c9"
+   },
+   "OCEANUSDT": {
+    "files": 60,
+    "sha256_of_checksums": "1c50c59aad9ec420c689bfcf211af3e1784321d7c8d2dec6ff4adc6f46c6afef"
+   },
+   "OGNUSDT": {
+    "files": 126,
+    "sha256_of_checksums": "6271387cb91b6be61d956a939c3cf8632bfedbd62dc0c940e3eec3bb749b3bf3"
+   },
+   "ONDOUSDT": {
+    "files": 93,
+    "sha256_of_checksums": "41e4070cf4776bb28f35e1b7cff70c7a405090baae121a8d07b3cfb78ee99bbb"
+   },
+   "ONEUSDT": {
+    "files": 60,
+    "sha256_of_checksums": "6748309e78e71436f224f97fed386d26a616538e6ca746a3e1666f955a8be401"
+   },
+   "ONGUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "a5273d5dd9955ab09f72b7ad37e3b8adeb7ded63e363ad701884229c492f9fd3"
+   },
+   "OPUSDT": {
+    "files": 640,
+    "sha256_of_checksums": "aa710fc78e0089469ec56363bd277cd2c4b944e15c5a5482e0ec11792f1c6193"
+   },
+   "ORDIUSDT": {
+    "files": 307,
+    "sha256_of_checksums": "b9ef5737017afa951411a452194e9237fbd9a9a37483c5ece8bdff4181991783"
+   },
+   "PEOPLEUSDT": {
+    "files": 339,
+    "sha256_of_checksums": "9338ec610a7ed664c83c0f4a6bd08dde1df66c21451d622ebfded2df0b551898"
+   },
+   "PERPUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "334ee759a8e7ea3f0fb876ca4b8206e1775ad06d965393b3dc8ce231739ecdd6"
+   },
+   "POLYXUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "72da4e704576316edcdf91d6114e93af47966204ce4400402593b563c0acb895"
+   },
+   "POWRUSDT": {
+    "files": 30,
+    "sha256_of_checksums": "3ff1e8b568d5dff88e8301af823a0bd29a32a0560dd5113e9d4abd8f4be6bc4a"
+   },
+   "REEFUSDT": {
+    "files": 124,
+    "sha256_of_checksums": "92a1fdaeeaba5e2643dc2c1fd1dcb0dfddf628e7ed11bc98f0e4509e53f334f9"
+   },
+   "RENUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "9cbe11eca4a2e0232d265c6d3993e3be20a864aaa6b06df69e45b2715985934a"
+   },
+   "RLCUSDT": {
+    "files": 63,
+    "sha256_of_checksums": "636cda581129cf14d2c178c48d6e8dc59625ad2851d75219c469bb551b9882e0"
+   },
+   "RNDRUSDT": {
+    "files": 93,
+    "sha256_of_checksums": "6b720f30b357efeda290f1089ff9700394b24612101f6862a230e4123558c765"
+   },
+   "RSRUSDT": {
+    "files": 94,
+    "sha256_of_checksums": "58e0b754f8ba8842c89308deb77a740eb17736c182c3c5ca085c9b5385d5474c"
+   },
+   "RUNEUSDT": {
+    "files": 184,
+    "sha256_of_checksums": "69395d0ec0b2bb7e1fc10f7508a154db05759a2f94d124493fbdcc47adec5a7b"
+   },
+   "RVNUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "26292761f62d7d7d8880996b95cce4c18122566d0559bb0a190a8e564c674e52"
+   },
+   "SAGAUSDT": {
+    "files": 92,
+    "sha256_of_checksums": "e2c5e940be49d42e306d15a20e8fd6c8eb4aa6633e4fb9c4884edba1c1df0327"
+   },
+   "SANDUSDT": {
+    "files": 428,
+    "sha256_of_checksums": "55691b2f9c00921ab0e88f58374451f0dd8886139adb0aec8d4ad692825f4ea3"
+   },
+   "SEIUSDT": {
+    "files": 185,
+    "sha256_of_checksums": "e55468b5fa9551ecd461909d90bc87c00e6e80c0572dff88bb152f9389aed2ad"
+   },
+   "SFPUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "ab99c05c65b55c12f208fd9514881b6abd40c239fdaee3293ebf7f7c0b86c466"
+   },
+   "SNXUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "f429f2fc206b3f821e76db8ade941d3beb35333fee18f30d5437ee0da043369f"
+   },
+   "SOLUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "9c2eb3f1dc07cd369183ad0908066742542edb2ff4bde3b052c16a1ab9f1da8a"
+   },
+   "STMXUSDT": {
+    "files": 96,
+    "sha256_of_checksums": "6e6f49c50c0d31c3404ac1cb70744c3f56cc6e66cdb2e507341816734a0cbd3d"
+   },
+   "STORJUSDT": {
+    "files": 157,
+    "sha256_of_checksums": "879f6ebd71ee19d874935deef3f631b8a43cb44fad881d6d075abe0933e88d5b"
+   },
+   "STXUSDT": {
+    "files": 154,
+    "sha256_of_checksums": "b8c46d31dfca46fc86e5b2a66e9c6fb2a2ce8a93962b2f537f757c1c84081c6a"
+   },
+   "SUIUSDT": {
+    "files": 337,
+    "sha256_of_checksums": "71bb69b6e1265e6884ac36c794e44fb56df0dc0305be685a0b39464aeab23bb2"
+   },
+   "SUSHIUSDT": {
+    "files": 154,
+    "sha256_of_checksums": "2b4456b54170f2e5e75d75d1e1bf51e74fe3b5dcbdbcc679d98326b5de5b87c5"
+   },
+   "SXPUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "282036192d5cec408a136b72f51218843c99002a1329fe9306c5800ee408bced"
+   },
+   "TAOUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "dd59ce7b4588f371cf401059870f65e0459f0dfbb469b125c68e9aab11d09616"
+   },
+   "THETAUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "e6244da2a8948f9d21454a4141aeb88d0eb3ce61b548b5e461f4af9aaf1109ec"
+   },
+   "TIAUSDT": {
+    "files": 215,
+    "sha256_of_checksums": "8062dd0ba64d96091764ad930e3e1e291ed44c17dac3060bbac4643ca860d0ef"
+   },
+   "TOMOUSDT": {
+    "files": 123,
+    "sha256_of_checksums": "3770836c79247aa714b5def5754cc50492be489d7fa2b5fa88422242371228c4"
+   },
+   "TONUSDT": {
+    "files": 62,
+    "sha256_of_checksums": "0692d89428e87eb85757162bd2a4fa82d9507b9b16c4e9b621b9bd91e7f75e97"
+   },
+   "TRBUSDT": {
+    "files": 308,
+    "sha256_of_checksums": "abcc1776950b7be0b4bf761faf0d94724a0ccd019a298741cc7b6e1913254d95"
+   },
+   "TRXUSDT": {
+    "files": 93,
+    "sha256_of_checksums": "0e77f539fa552ea831a3683f2fe12a8507d2ed65e466cffda3b6147379f558b7"
+   },
+   "TURBOUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "a189c1d4a5eb65be40bc9a919beca08f92171de7e4142103ffcb95dc0197944b"
+   },
+   "UMAUSDT": {
+    "files": 61,
+    "sha256_of_checksums": "dc8990c12442bc076856dc7479d94d3bd20a1430deb0e73ae2971f224625bf36"
+   },
+   "UNFIUSDT": {
+    "files": 155,
+    "sha256_of_checksums": "1de864c813c634e2e087b0c93e6f52f19f690188803d40e157b29b10cef942f9"
+   },
+   "UNIUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "51711da9f6f0ec0b79cb30be004a8e8c824d10bc2bf312fa42b1da131bd746a6"
+   },
+   "WAVESUSDT": {
+    "files": 279,
+    "sha256_of_checksums": "e9c539575d318f3ce267d1b0d6dc055e0009929e080c98452c84647ef2c30773"
+   },
+   "WIFUSDT": {
+    "files": 246,
+    "sha256_of_checksums": "847007d860ae34262c403ce3aefff40f109ba63b870c5488de4f536fbaf061ce"
+   },
+   "WLDUSDT": {
+    "files": 399,
+    "sha256_of_checksums": "877e272b20538f5260b8731d3af3b319a8f92e43b056c44d8c08dca7cc52a8fb"
+   },
+   "XLMUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "e80596f9db12b926d5df8782881df9b968f961242787f6219762868efe6ca340"
+   },
+   "XRPUSDT": {
+    "files": 1127,
+    "sha256_of_checksums": "0ceb1beabeafb3f32101aac58b090199c67259b6ce70905dfd52e785a5ab762f"
+   },
+   "XTZUSDT": {
+    "files": 64,
+    "sha256_of_checksums": "555664524a17de589fff3f70fda1bf0c17bb476977ebbbb458c39d50f72bd0d6"
+   },
+   "ZECUSDT": {
+    "files": 31,
+    "sha256_of_checksums": "57e3e8cd3aa466536647445f22a104e5b93e7c3b05918c564a97b6de143c11fd"
+   },
+   "ZILUSDT": {
+    "files": 92,
+    "sha256_of_checksums": "24918062eea94d1e98a864da93a8b62409fefc19bdaf35d2b778641932074fbb"
+   },
+   "ZRXUSDT": {
+    "files": 32,
+    "sha256_of_checksums": "16bc9e7173780fbd1ef02894a4cb8332147d1e4e9939c49355776bec0975b4d8"
+   }
+  },
+  "sha256": "ad913ff624acca7f863e88d801cb1f9b990cd83f130819a5cad1536e679103a2"
+ },
+ "spot_klines_1h_multi": {
+  "files": 427,
+  "per_symbol": {
+   "ADAUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "0abf67c07bf3a3223ac88b56927da7fdaf3a66a315ac071a121b781e12387c4d"
+   },
+   "BNBUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "972f26313b162d777027311039bfbcd67d06a02fbfb6e8e3312d7346883feb83"
+   },
+   "DOGEUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "a97d4cba39c9555af3a839c333e9437212ad3912ad2522e59f70524056ff335f"
+   },
+   "DOTUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "73303dcf4ad30590a2a9dd47ec274d9f93f200f2409516210602015da2185e44"
+   },
+   "ETHUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "da59a81b0249fce847d950bbb6710f043e3554d415f255e2357a2bd61b223540"
+   },
+   "LTCUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "f8811e2aace26536681200cd7c9b6ee94bb815d165bd84dc0a0f8e8a0ee77afa"
+   },
+   "MATICUSDT": {
+    "files": 40,
+    "sha256_of_checksums": "42d58a647b43e8863a7485d191c0189e657e7c986361c1b0742aa14786472e2b"
+   },
+   "SHIBUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "369df7031a5bb6f8b690689f2fa228a8c919ef0b4530b75aa54752b96d16bb56"
+   },
+   "SOLUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "83cb791af610436036692420c0bf11cef8f9b1a38e4acccf6d77d4c5d799fd72"
+   },
+   "XRPUSDT": {
+    "files": 43,
+    "sha256_of_checksums": "0cdf6c8eb2ba86aac52228f8b1798c9a470d2c853ff124131a90cff6b96509b8"
+   }
+  },
+  "sha256": "ca38b41f4b6c16252e287d0b6ac73077c03c3505f625c7cd9e04de6bbfb5c40e"
+ }
+}

@@ -1,0 +1,1924 @@
+{
+ "funding": {
+  "1000BONKUSDT": {
+   "files": 7,
+   "rows": 1284
+  },
+  "1000FLOKIUSDT": {
+   "files": 6,
+   "rows": 549
+  },
+  "1000LUNCUSDT": {
+   "files": 4,
+   "rows": 372
+  },
+  "1000PEPEUSDT": {
+   "files": 15,
+   "rows": 1377
+  },
+  "1000RATSUSDT": {
+   "files": 2,
+   "rows": 372
+  },
+  "1000SATSUSDT": {
+   "files": 4,
+   "rows": 732
+  },
+  "1000SHIBUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "1INCHUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "AAVEUSDT": {
+   "files": 5,
+   "rows": 453
+  },
+  "ADAUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "AGIXUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "ALGOUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "ALICEUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "ANKRUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "APEUSDT": {
+   "files": 16,
+   "rows": 1461
+  },
+  "API3USDT": {
+   "files": 3,
+   "rows": 450
+  },
+  "APTUSDT": {
+   "files": 15,
+   "rows": 1362
+  },
+  "ARBUSDT": {
+   "files": 12,
+   "rows": 1098
+  },
+  "ARPAUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "ATOMUSDT": {
+   "files": 14,
+   "rows": 1278
+  },
+  "AVAXUSDT": {
+   "files": 33,
+   "rows": 3012
+  },
+  "AXSUSDT": {
+   "files": 13,
+   "rows": 1182
+  },
+  "BAKEUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "BANDUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "BCHUSDT": {
+   "files": 14,
+   "rows": 1287
+  },
+  "BELUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "BIGTIMEUSDT": {
+   "files": 2,
+   "rows": 366
+  },
+  "BLURUSDT": {
+   "files": 2,
+   "rows": 180
+  },
+  "BLZUSDT": {
+   "files": 3,
+   "rows": 445
+  },
+  "BNBUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "BNXUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "BOMEUSDT": {
+   "files": 5,
+   "rows": 918
+  },
+  "C98USDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "CFXUSDT": {
+   "files": 5,
+   "rows": 456
+  },
+  "CHZUSDT": {
+   "files": 5,
+   "rows": 459
+  },
+  "CKBUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "COMPUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "COTIUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "CRVUSDT": {
+   "files": 13,
+   "rows": 1182
+  },
+  "CTSIUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "DOGEUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "DOTUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "DYDXUSDT": {
+   "files": 13,
+   "rows": 1185
+  },
+  "EGLDUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "ENAUSDT": {
+   "files": 4,
+   "rows": 738
+  },
+  "ENSUSDT": {
+   "files": 6,
+   "rows": 546
+  },
+  "EOSUSDT": {
+   "files": 12,
+   "rows": 1098
+  },
+  "ETCUSDT": {
+   "files": 24,
+   "rows": 2193
+  },
+  "ETHFIUSDT": {
+   "files": 1,
+   "rows": 186
+  },
+  "ETHUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "FETUSDT": {
+   "files": 5,
+   "rows": 456
+  },
+  "FILUSDT": {
+   "files": 25,
+   "rows": 2280
+  },
+  "FLMUSDT": {
+   "files": 3,
+   "rows": 338
+  },
+  "FLOWUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "FRONTUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "FTMUSDT": {
+   "files": 24,
+   "rows": 2187
+  },
+  "FTTUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "GALAUSDT": {
+   "files": 16,
+   "rows": 1452
+  },
+  "GMTUSDT": {
+   "files": 11,
+   "rows": 999
+  },
+  "GRTUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "HBARUSDT": {
+   "files": 3,
+   "rows": 276
+  },
+  "HIGHUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "HNTUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "ICPUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "ICXUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "IMXUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "INJUSDT": {
+   "files": 10,
+   "rows": 918
+  },
+  "JASMYUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "JTOUSDT": {
+   "files": 2,
+   "rows": 366
+  },
+  "KAVAUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "KLAYUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "KNCUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "LDOUSDT": {
+   "files": 6,
+   "rows": 543
+  },
+  "LEVERUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "LINAUSDT": {
+   "files": 3,
+   "rows": 276
+  },
+  "LINKUSDT": {
+   "files": 33,
+   "rows": 3012
+  },
+  "LITUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "LPTUSDT": {
+   "files": 2,
+   "rows": 276
+  },
+  "LQTYUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "LRCUSDT": {
+   "files": 4,
+   "rows": 360
+  },
+  "LTCUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "LUNAUSDT": {
+   "files": 5,
+   "rows": 397
+  },
+  "MANAUSDT": {
+   "files": 7,
+   "rows": 627
+  },
+  "MASKUSDT": {
+   "files": 10,
+   "rows": 912
+  },
+  "MATICUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "MEWUSDT": {
+   "files": 1,
+   "rows": 180
+  },
+  "MINAUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "MKRUSDT": {
+   "files": 3,
+   "rows": 276
+  },
+  "MTLUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "NEARUSDT": {
+   "files": 25,
+   "rows": 2283
+  },
+  "NEOUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "NMRUSDT": {
+   "files": 1,
+   "rows": 152
+  },
+  "NOTUSDT": {
+   "files": 2,
+   "rows": 366
+  },
+  "OCEANUSDT": {
+   "files": 2,
+   "rows": 177
+  },
+  "OGNUSDT": {
+   "files": 4,
+   "rows": 369
+  },
+  "ONDOUSDT": {
+   "files": 3,
+   "rows": 552
+  },
+  "ONEUSDT": {
+   "files": 2,
+   "rows": 177
+  },
+  "ONGUSDT": {
+   "files": 1,
+   "rows": 186
+  },
+  "OPUSDT": {
+   "files": 21,
+   "rows": 1914
+  },
+  "ORDIUSDT": {
+   "files": 10,
+   "rows": 1836
+  },
+  "PEOPLEUSDT": {
+   "files": 11,
+   "rows": 1002
+  },
+  "PERPUSDT": {
+   "files": 1,
+   "rows": 152
+  },
+  "POLYXUSDT": {
+   "files": 1,
+   "rows": 180
+  },
+  "POWRUSDT": {
+   "files": 1,
+   "rows": 174
+  },
+  "REEFUSDT": {
+   "files": 4,
+   "rows": 503
+  },
+  "RENUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "RLCUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "RNDRUSDT": {
+   "files": 3,
+   "rows": 273
+  },
+  "RSRUSDT": {
+   "files": 3,
+   "rows": 276
+  },
+  "RUNEUSDT": {
+   "files": 6,
+   "rows": 549
+  },
+  "RVNUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "SAGAUSDT": {
+   "files": 3,
+   "rows": 546
+  },
+  "SANDUSDT": {
+   "files": 14,
+   "rows": 1272
+  },
+  "SEIUSDT": {
+   "files": 6,
+   "rows": 549
+  },
+  "SFPUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "SNXUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "SOLUSDT": {
+   "files": 43,
+   "rows": 4005
+  },
+  "STMXUSDT": {
+   "files": 3,
+   "rows": 431
+  },
+  "STORJUSDT": {
+   "files": 5,
+   "rows": 462
+  },
+  "STXUSDT": {
+   "files": 5,
+   "rows": 456
+  },
+  "SUIUSDT": {
+   "files": 11,
+   "rows": 1002
+  },
+  "SUSHIUSDT": {
+   "files": 5,
+   "rows": 453
+  },
+  "SXPUSDT": {
+   "files": 2,
+   "rows": 183
+  },
+  "TAOUSDT": {
+   "files": 2,
+   "rows": 366
+  },
+  "THETAUSDT": {
+   "files": 1,
+   "rows": 93
+  },
+  "TIAUSDT": {
+   "files": 7,
+   "rows": 1278
+  },
+  "TOMOUSDT": {
+   "files": 4,
+   "rows": 366
+  },
+  "TONUSDT": {
+   "files": 2,
+   "rows": 366
+  },
+  "TRBUSDT": {
+   "files": 10,
+   "rows": 1520
+  },
+  "TRXUSDT": {
+   "files": 3,
+   "rows": 273
+  },
+  "TURBOUSDT": {
+   "files": 1,
+   "rows": 180
+  },
+  "UMAUSDT": {
+   "files": 2,
+   "rows": 354
+  },
+  "UNFIUSDT": {
+   "files": 5,
+   "rows": 518
+  },
+  "UNIUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "WAVESUSDT": {
+   "files": 9,
+   "rows": 828
+  },
+  "WIFUSDT": {
+   "files": 8,
+   "rows": 1470
+  },
+  "WLDUSDT": {
+   "files": 13,
+   "rows": 1194
+  },
+  "XLMUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "XRPUSDT": {
+   "files": 43,
+   "rows": 3930
+  },
+  "XTZUSDT": {
+   "files": 2,
+   "rows": 186
+  },
+  "ZECUSDT": {
+   "files": 1,
+   "rows": 90
+  },
+  "ZILUSDT": {
+   "files": 3,
+   "rows": 273
+  },
+  "ZRXUSDT": {
+   "files": 1,
+   "rows": 93
+  }
+ },
+ "klines": {
+  "1000BONKUSDT": {
+   "bars": 9729,
+   "zero_volume_dropped": 1
+  },
+  "1000FLOKIUSDT": {
+   "bars": 14527,
+   "zero_volume_dropped": 1
+  },
+  "1000LUNCUSDT": {
+   "bars": 20266,
+   "zero_volume_dropped": 1
+  },
+  "1000PEPEUSDT": {
+   "bars": 14551,
+   "zero_volume_dropped": 1
+  },
+  "1000RATSUSDT": {
+   "bars": 9177,
+   "zero_volume_dropped": 1
+  },
+  "1000SATSUSDT": {
+   "bars": 9249,
+   "zero_volume_dropped": 1
+  },
+  "1000SHIBUSDT": {
+   "bars": 31950,
+   "zero_volume_dropped": 1
+  },
+  "1INCHUSDT": {
+   "bars": 35221,
+   "zero_volume_dropped": 1
+  },
+  "AAVEUSDT": {
+   "bars": 36904,
+   "zero_volume_dropped": 1
+  },
+  "ADAUSDT": {
+   "bars": 43119,
+   "zero_volume_dropped": 1
+  },
+  "AGIXUSDT": {
+   "bars": 11876,
+   "zero_volume_dropped": 4550
+  },
+  "ALGOUSDT": {
+   "bars": 39830,
+   "zero_volume_dropped": 1
+  },
+  "ALICEUSDT": {
+   "bars": 33284,
+   "zero_volume_dropped": 1
+  },
+  "ANKRUSDT": {
+   "bars": 34456,
+   "zero_volume_dropped": 1
+  },
+  "APEUSDT": {
+   "bars": 24488,
+   "zero_volume_dropped": 1
+  },
+  "API3USDT": {
+   "bars": 25052,
+   "zero_volume_dropped": 1
+  },
+  "APTUSDT": {
+   "bars": 19317,
+   "zero_volume_dropped": 1
+  },
+  "ARBUSDT": {
+   "bars": 15584,
+   "zero_volume_dropped": 1
+  },
+  "ARPAUSDT": {
+   "bars": 28076,
+   "zero_volume_dropped": 1
+  },
+  "ATOMUSDT": {
+   "bars": 42947,
+   "zero_volume_dropped": 1
+  },
+  "AVAXUSDT": {
+   "bars": 37456,
+   "zero_volume_dropped": 1
+  },
+  "AXSUSDT": {
+   "bars": 36064,
+   "zero_volume_dropped": 1
+  },
+  "BAKEUSDT": {
+   "bars": 31744,
+   "zero_volume_dropped": 1
+  },
+  "BANDUSDT": {
+   "bars": 38800,
+   "zero_volume_dropped": 1
+  },
+  "BCHUSDT": {
+   "bars": 43847,
+   "zero_volume_dropped": 1
+  },
+  "BELUSDT": {
+   "bars": 36112,
+   "zero_volume_dropped": 1
+  },
+  "BIGTIMEUSDT": {
+   "bars": 10713,
+   "zero_volume_dropped": 1
+  },
+  "BLURUSDT": {
+   "bars": 14723,
+   "zero_volume_dropped": 1
+  },
+  "BLZUSDT": {
+   "bars": 37392,
+   "zero_volume_dropped": 209
+  },
+  "BNBUSDT": {
+   "bars": 42879,
+   "zero_volume_dropped": 1
+  },
+  "BNXUSDT": {
+   "bars": 23502,
+   "zero_volume_dropped": 1
+  },
+  "BOMEUSDT": {
+   "bars": 6971,
+   "zero_volume_dropped": 1
+  },
+  "C98USDT": {
+   "bars": 29420,
+   "zero_volume_dropped": 1
+  },
+  "CFXUSDT": {
+   "bars": 16329,
+   "zero_volume_dropped": 1
+  },
+  "CHZUSDT": {
+   "bars": 34576,
+   "zero_volume_dropped": 1
+  },
+  "CKBUSDT": {
+   "bars": 16139,
+   "zero_volume_dropped": 1
+  },
+  "COMPUSDT": {
+   "bars": 39494,
+   "zero_volume_dropped": 1
+  },
+  "COTIUSDT": {
+   "bars": 33424,
+   "zero_volume_dropped": 1
+  },
+  "CRVUSDT": {
+   "bars": 37984,
+   "zero_volume_dropped": 1
+  },
+  "CTSIUSDT": {
+   "bars": 27908,
+   "zero_volume_dropped": 1
+  },
+  "DOGEUSDT": {
+   "bars": 39254,
+   "zero_volume_dropped": 1
+  },
+  "DOTUSDT": {
+   "bars": 38224,
+   "zero_volume_dropped": 1
+  },
+  "DYDXUSDT": {
+   "bars": 29012,
+   "zero_volume_dropped": 1
+  },
+  "EGLDUSDT": {
+   "bars": 37672,
+   "zero_volume_dropped": 1
+  },
+  "ENAUSDT": {
+   "bars": 6563,
+   "zero_volume_dropped": 1
+  },
+  "ENSUSDT": {
+   "bars": 27068,
+   "zero_volume_dropped": 1
+  },
+  "EOSUSDT": {
+   "bars": 43671,
+   "zero_volume_dropped": 1
+  },
+  "ETCUSDT": {
+   "bars": 43479,
+   "zero_volume_dropped": 1
+  },
+  "ETHFIUSDT": {
+   "bars": 6920,
+   "zero_volume_dropped": 1
+  },
+  "ETHUSDT": {
+   "bars": 43847,
+   "zero_volume_dropped": 1
+  },
+  "FETUSDT": {
+   "bars": 17157,
+   "zero_volume_dropped": 1
+  },
+  "FILUSDT": {
+   "bars": 36785,
+   "zero_volume_dropped": 1
+  },
+  "FLMUSDT": {
+   "bars": 37192,
+   "zero_volume_dropped": 1
+  },
+  "FLOWUSDT": {
+   "bars": 25220,
+   "zero_volume_dropped": 1
+  },
+  "FRONTUSDT": {
+   "bars": 8059,
+   "zero_volume_dropped": 457
+  },
+  "FTMUSDT": {
+   "bars": 37312,
+   "zero_volume_dropped": 1
+  },
+  "FTTUSDT": {
+   "bars": 5114,
+   "zero_volume_dropped": 18691
+  },
+  "GALAUSDT": {
+   "bars": 28820,
+   "zero_volume_dropped": 1
+  },
+  "GMTUSDT": {
+   "bars": 24499,
+   "zero_volume_dropped": 1
+  },
+  "GRTUSDT": {
+   "bars": 35248,
+   "zero_volume_dropped": 1
+  },
+  "HBARUSDT": {
+   "bars": 33136,
+   "zero_volume_dropped": 1
+  },
+  "HIGHUSDT": {
+   "bars": 16653,
+   "zero_volume_dropped": 1
+  },
+  "HNTUSDT": {
+   "bars": 21675,
+   "zero_volume_dropped": 10438
+  },
+  "ICPUSDT": {
+   "bars": 29332,
+   "zero_volume_dropped": 1983
+  },
+  "ICXUSDT": {
+   "bars": 37649,
+   "zero_volume_dropped": 1
+  },
+  "IMXUSDT": {
+   "bars": 25196,
+   "zero_volume_dropped": 1
+  },
+  "INJUSDT": {
+   "bars": 20829,
+   "zero_volume_dropped": 1
+  },
+  "JASMYUSDT": {
+   "bars": 23684,
+   "zero_volume_dropped": 1
+  },
+  "JTOUSDT": {
+   "bars": 9349,
+   "zero_volume_dropped": 1
+  },
+  "KAVAUSDT": {
+   "bars": 38824,
+   "zero_volume_dropped": 1
+  },
+  "KLAYUSDT": {
+   "bars": 26550,
+   "zero_volume_dropped": 1695
+  },
+  "KNCUSDT": {
+   "bars": 39567,
+   "zero_volume_dropped": 1
+  },
+  "LDOUSDT": {
+   "bars": 19955,
+   "zero_volume_dropped": 1
+  },
+  "LEVERUSDT": {
+   "bars": 15419,
+   "zero_volume_dropped": 1
+  },
+  "LINAUSDT": {
+   "bars": 33088,
+   "zero_volume_dropped": 1
+  },
+  "LINKUSDT": {
+   "bars": 43455,
+   "zero_volume_dropped": 1
+  },
+  "LITUSDT": {
+   "bars": 33783,
+   "zero_volume_dropped": 2
+  },
+  "LPTUSDT": {
+   "bars": 27524,
+   "zero_volume_dropped": 1
+  },
+  "LQTYUSDT": {
+   "bars": 15899,
+   "zero_volume_dropped": 1
+  },
+  "LRCUSDT": {
+   "bars": 36712,
+   "zero_volume_dropped": 1
+  },
+  "LTCUSDT": {
+   "bars": 43527,
+   "zero_volume_dropped": 1
+  },
+  "LUNAUSDT": {
+   "bars": 11145,
+   "zero_volume_dropped": 15
+  },
+  "MANAUSDT": {
+   "bars": 33184,
+   "zero_volume_dropped": 1
+  },
+  "MASKUSDT": {
+   "bars": 29228,
+   "zero_volume_dropped": 1
+  },
+  "MATICUSDT": {
+   "bars": 33914,
+   "zero_volume_dropped": 169
+  },
+  "MEWUSDT": {
+   "bars": 4737,
+   "zero_volume_dropped": 1
+  },
+  "MINAUSDT": {
+   "bars": 16644,
+   "zero_volume_dropped": 1
+  },
+  "MKRUSDT": {
+   "bars": 38320,
+   "zero_volume_dropped": 1
+  },
+  "MTLUSDT": {
+   "bars": 32920,
+   "zero_volume_dropped": 1
+  },
+  "NEARUSDT": {
+   "bars": 36807,
+   "zero_volume_dropped": 1
+  },
+  "NEOUSDT": {
+   "bars": 42711,
+   "zero_volume_dropped": 1
+  },
+  "NMRUSDT": {
+   "bars": 13403,
+   "zero_volume_dropped": 1
+  },
+  "NOTUSDT": {
+   "bars": 5505,
+   "zero_volume_dropped": 1
+  },
+  "OCEANUSDT": {
+   "bars": 31803,
+   "zero_volume_dropped": 4550
+  },
+  "OGNUSDT": {
+   "bars": 32776,
+   "zero_volume_dropped": 1
+  },
+  "ONDOUSDT": {
+   "bars": 8314,
+   "zero_volume_dropped": 1
+  },
+  "ONEUSDT": {
+   "bars": 33112,
+   "zero_volume_dropped": 1
+  },
+  "ONGUSDT": {
+   "bars": 9610,
+   "zero_volume_dropped": 1
+  },
+  "OPUSDT": {
+   "bars": 22665,
+   "zero_volume_dropped": 1
+  },
+  "ORDIUSDT": {
+   "bars": 10091,
+   "zero_volume_dropped": 1
+  },
+  "PEOPLEUSDT": {
+   "bars": 26371,
+   "zero_volume_dropped": 1
+  },
+  "PERPUSDT": {
+   "bars": 15995,
+   "zero_volume_dropped": 1
+  },
+  "POLYXUSDT": {
+   "bars": 10413,
+   "zero_volume_dropped": 1
+  },
+  "POWRUSDT": {
+   "bars": 10365,
+   "zero_volume_dropped": 1
+  },
+  "REEFUSDT": {
+   "bars": 33808,
+   "zero_volume_dropped": 1
+  },
+  "RENUSDT": {
+   "bars": 36290,
+   "zero_volume_dropped": 687
+  },
+  "RLCUSDT": {
+   "bars": 38632,
+   "zero_volume_dropped": 1
+  },
+  "RNDRUSDT": {
+   "bars": 12703,
+   "zero_volume_dropped": 334
+  },
+  "RSRUSDT": {
+   "bars": 36712,
+   "zero_volume_dropped": 1
+  },
+  "RUNEUSDT": {
+   "bars": 37912,
+   "zero_volume_dropped": 1
+  },
+  "RVNUSDT": {
+   "bars": 33664,
+   "zero_volume_dropped": 1
+  },
+  "SAGAUSDT": {
+   "bars": 6397,
+   "zero_volume_dropped": 1
+  },
+  "SANDUSDT": {
+   "bars": 34360,
+   "zero_volume_dropped": 1
+  },
+  "SEIUSDT": {
+   "bars": 12069,
+   "zero_volume_dropped": 1
+  },
+  "SFPUSDT": {
+   "bars": 33760,
+   "zero_volume_dropped": 1
+  },
+  "SNXUSDT": {
+   "bars": 38416,
+   "zero_volume_dropped": 1
+  },
+  "SOLUSDT": {
+   "bars": 37552,
+   "zero_volume_dropped": 1
+  },
+  "STMXUSDT": {
+   "bars": 33136,
+   "zero_volume_dropped": 1
+  },
+  "STORJUSDT": {
+   "bars": 37504,
+   "zero_volume_dropped": 1
+  },
+  "STXUSDT": {
+   "bars": 16305,
+   "zero_volume_dropped": 1
+  },
+  "SUIUSDT": {
+   "bars": 14599,
+   "zero_volume_dropped": 1
+  },
+  "SUSHIUSDT": {
+   "bars": 37792,
+   "zero_volume_dropped": 1
+  },
+  "SXPUSDT": {
+   "bars": 38990,
+   "zero_volume_dropped": 1
+  },
+  "TAOUSDT": {
+   "bars": 6345,
+   "zero_volume_dropped": 1
+  },
+  "THETAUSDT": {
+   "bars": 40311,
+   "zero_volume_dropped": 1
+  },
+  "TIAUSDT": {
+   "bars": 10253,
+   "zero_volume_dropped": 1
+  },
+  "TOMOUSDT": {
+   "bars": 27074,
+   "zero_volume_dropped": 4703
+  },
+  "TONUSDT": {
+   "bars": 7331,
+   "zero_volume_dropped": 1
+  },
+  "TRBUSDT": {
+   "bars": 37816,
+   "zero_volume_dropped": 1
+  },
+  "TRXUSDT": {
+   "bars": 43383,
+   "zero_volume_dropped": 1
+  },
+  "TURBOUSDT": {
+   "bars": 5168,
+   "zero_volume_dropped": 1
+  },
+  "UMAUSDT": {
+   "bars": 14435,
+   "zero_volume_dropped": 1
+  },
+  "UNFIUSDT": {
+   "bars": 32258,
+   "zero_volume_dropped": 1503
+  },
+  "UNIUSDT": {
+   "bars": 37576,
+   "zero_volume_dropped": 1
+  },
+  "WAVESUSDT": {
+   "bars": 33458,
+   "zero_volume_dropped": 4887
+  },
+  "WIFUSDT": {
+   "bars": 8361,
+   "zero_volume_dropped": 1
+  },
+  "WLDUSDT": {
+   "bars": 12635,
+   "zero_volume_dropped": 1
+  },
+  "XLMUSDT": {
+   "bars": 43263,
+   "zero_volume_dropped": 1
+  },
+  "XRPUSDT": {
+   "bars": 43599,
+   "zero_volume_dropped": 1
+  },
+  "XTZUSDT": {
+   "bars": 42975,
+   "zero_volume_dropped": 1
+  },
+  "ZECUSDT": {
+   "bars": 42879,
+   "zero_volume_dropped": 1
+  },
+  "ZILUSDT": {
+   "bars": 39662,
+   "zero_volume_dropped": 1
+  },
+  "ZRXUSDT": {
+   "bars": 39638,
+   "zero_volume_dropped": 1
+  }
+ },
+ "lsr": {
+  "1000BONKUSDT": {
+   "files": 216,
+   "rows": 62208,
+   "valid": 62200
+  },
+  "1000FLOKIUSDT": {
+   "files": 186,
+   "rows": 53568,
+   "valid": 53560
+  },
+  "1000LUNCUSDT": {
+   "files": 127,
+   "rows": 36576,
+   "valid": 36576
+  },
+  "1000PEPEUSDT": {
+   "files": 461,
+   "rows": 132763,
+   "valid": 132742
+  },
+  "1000RATSUSDT": {
+   "files": 63,
+   "rows": 18144,
+   "valid": 18138
+  },
+  "1000SATSUSDT": {
+   "files": 123,
+   "rows": 35422,
+   "valid": 35415
+  },
+  "1000SHIBUSDT": {
+   "files": 1127,
+   "rows": 324439,
+   "valid": 318670
+  },
+  "1INCHUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9215
+  },
+  "AAVEUSDT": {
+   "files": 155,
+   "rows": 44638,
+   "valid": 44638
+  },
+  "ADAUSDT": {
+   "files": 1127,
+   "rows": 324439,
+   "valid": 318669
+  },
+  "AGIXUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "ALGOUSDT": {
+   "files": 63,
+   "rows": 18144,
+   "valid": 18144
+  },
+  "ALICEUSDT": {
+   "files": 64,
+   "rows": 18431,
+   "valid": 12795
+  },
+  "ANKRUSDT": {
+   "files": 63,
+   "rows": 18144,
+   "valid": 18143
+  },
+  "APEUSDT": {
+   "files": 491,
+   "rows": 141360,
+   "valid": 141348
+  },
+  "API3USDT": {
+   "files": 92,
+   "rows": 26368,
+   "valid": 26368
+  },
+  "APTUSDT": {
+   "files": 458,
+   "rows": 131776,
+   "valid": 131764
+  },
+  "ARBUSDT": {
+   "files": 367,
+   "rows": 105568,
+   "valid": 105555
+  },
+  "ARPAUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "ATOMUSDT": {
+   "files": 429,
+   "rows": 123550,
+   "valid": 117914
+  },
+  "AVAXUSDT": {
+   "files": 1007,
+   "rows": 289829,
+   "valid": 284172
+  },
+  "AXSUSDT": {
+   "files": 396,
+   "rows": 114047,
+   "valid": 108411
+  },
+  "BAKEUSDT": {
+   "files": 63,
+   "rows": 18141,
+   "valid": 18141
+  },
+  "BANDUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "BCHUSDT": {
+   "files": 435,
+   "rows": 125277,
+   "valid": 125256
+  },
+  "BELUSDT": {
+   "files": 62,
+   "rows": 17856,
+   "valid": 17856
+  },
+  "BIGTIMEUSDT": {
+   "files": 62,
+   "rows": 17854,
+   "valid": 17854
+  },
+  "BLURUSDT": {
+   "files": 62,
+   "rows": 17731,
+   "valid": 17731
+  },
+  "BLZUSDT": {
+   "files": 92,
+   "rows": 26493,
+   "valid": 26481
+  },
+  "BNBUSDT": {
+   "files": 1127,
+   "rows": 324439,
+   "valid": 318669
+  },
+  "BNXUSDT": {
+   "files": 64,
+   "rows": 18427,
+   "valid": 18420
+  },
+  "BOMEUSDT": {
+   "files": 155,
+   "rows": 44640,
+   "valid": 44632
+  },
+  "C98USDT": {
+   "files": 31,
+   "rows": 8925,
+   "valid": 8925
+  },
+  "CFXUSDT": {
+   "files": 154,
+   "rows": 44349,
+   "valid": 44338
+  },
+  "CHZUSDT": {
+   "files": 154,
+   "rows": 44352,
+   "valid": 44352
+  },
+  "CKBUSDT": {
+   "files": 64,
+   "rows": 18430,
+   "valid": 18430
+  },
+  "COMPUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9215
+  },
+  "COTIUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "CRVUSDT": {
+   "files": 401,
+   "rows": 115484,
+   "valid": 109848
+  },
+  "CTSIUSDT": {
+   "files": 62,
+   "rows": 17856,
+   "valid": 17856
+  },
+  "DOGEUSDT": {
+   "files": 1127,
+   "rows": 324439,
+   "valid": 318669
+  },
+  "DOTUSDT": {
+   "files": 1127,
+   "rows": 324439,
+   "valid": 318669
+  },
+  "DYDXUSDT": {
+   "files": 399,
+   "rows": 114911,
+   "valid": 109275
+  },
+  "EGLDUSDT": {
+   "files": 32,
+   "rows": 9215,
+   "valid": 3584
+  },
+  "ENAUSDT": {
+   "files": 125,
+   "rows": 35998,
+   "valid": 35990
+  },
+  "ENSUSDT": {
+   "files": 187,
+   "rows": 53731,
+   "valid": 53723
+  },
+  "EOSUSDT": {
+   "files": 372,
+   "rows": 107135,
+   "valid": 101503
+  },
+  "ETCUSDT": {
+   "files": 734,
+   "rows": 211130,
+   "valid": 211123
+  },
+  "ETHFIUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9209
+  },
+  "ETHUSDT": {
+   "files": 1127,
+   "rows": 324439,
+   "valid": 318671
+  },
+  "FETUSDT": {
+   "files": 155,
+   "rows": 44638,
+   "valid": 44638
+  },
+  "FILUSDT": {
+   "files": 765,
+   "rows": 220194,
+   "valid": 214554
+  },
+  "FLMUSDT": {
+   "files": 95,
+   "rows": 27360,
+   "valid": 27360
+  },
+  "FLOWUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "FRONTUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8927
+  },
+  "FTMUSDT": {
+   "files": 733,
+   "rows": 211101,
+   "valid": 205464
+  },
+  "FTTUSDT": {
+   "files": 28,
+   "rows": 6915,
+   "valid": 0
+  },
+  "GALAUSDT": {
+   "files": 488,
+   "rows": 140543,
+   "valid": 134895
+  },
+  "GMTUSDT": {
+   "files": 337,
+   "rows": 96931,
+   "valid": 96931
+  },
+  "GRTUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "HBARUSDT": {
+   "files": 95,
+   "rows": 27357,
+   "valid": 27357
+  },
+  "HIGHUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "HNTUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "ICPUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "ICXUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "IMXUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "INJUSDT": {
+   "files": 309,
+   "rows": 88867,
+   "valid": 88855
+  },
+  "JASMYUSDT": {
+   "files": 64,
+   "rows": 18432,
+   "valid": 18432
+  },
+  "JTOUSDT": {
+   "files": 62,
+   "rows": 17856,
+   "valid": 17855
+  },
+  "KAVAUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "KLAYUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "KNCUSDT": {
+   "files": 62,
+   "rows": 17856,
+   "valid": 17856
+  },
+  "LDOUSDT": {
+   "files": 183,
+   "rows": 52655,
+   "valid": 52655
+  },
+  "LEVERUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8917
+  },
+  "LINAUSDT": {
+   "files": 93,
+   "rows": 26784,
+   "valid": 26784
+  },
+  "LINKUSDT": {
+   "files": 1007,
+   "rows": 289887,
+   "valid": 284231
+  },
+  "LITUSDT": {
+   "files": 63,
+   "rows": 18144,
+   "valid": 18144
+  },
+  "LPTUSDT": {
+   "files": 63,
+   "rows": 18141,
+   "valid": 18141
+  },
+  "LQTYUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8917
+  },
+  "LRCUSDT": {
+   "files": 121,
+   "rows": 34847,
+   "valid": 29211
+  },
+  "LTCUSDT": {
+   "files": 1127,
+   "rows": 324396,
+   "valid": 318628
+  },
+  "LUNAUSDT": {
+   "files": 137,
+   "rows": 38208,
+   "valid": 32571
+  },
+  "MANAUSDT": {
+   "files": 212,
+   "rows": 61055,
+   "valid": 55419
+  },
+  "MASKUSDT": {
+   "files": 305,
+   "rows": 87740,
+   "valid": 87739
+  },
+  "MATICUSDT": {
+   "files": 1030,
+   "rows": 290291,
+   "valid": 284500
+  },
+  "MEWUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "MINAUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8917
+  },
+  "MKRUSDT": {
+   "files": 93,
+   "rows": 26781,
+   "valid": 26780
+  },
+  "MTLUSDT": {
+   "files": 64,
+   "rows": 18432,
+   "valid": 18432
+  },
+  "NEARUSDT": {
+   "files": 765,
+   "rows": 220192,
+   "valid": 214549
+  },
+  "NEOUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "NMRUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "NOTUSDT": {
+   "files": 62,
+   "rows": 17854,
+   "valid": 17854
+  },
+  "OCEANUSDT": {
+   "files": 60,
+   "rows": 17280,
+   "valid": 17280
+  },
+  "OGNUSDT": {
+   "files": 126,
+   "rows": 36288,
+   "valid": 36287
+  },
+  "ONDOUSDT": {
+   "files": 93,
+   "rows": 26784,
+   "valid": 26783
+  },
+  "ONEUSDT": {
+   "files": 60,
+   "rows": 17280,
+   "valid": 17275
+  },
+  "ONGUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "OPUSDT": {
+   "files": 640,
+   "rows": 184192,
+   "valid": 184180
+  },
+  "ORDIUSDT": {
+   "files": 307,
+   "rows": 88414,
+   "valid": 88405
+  },
+  "PEOPLEUSDT": {
+   "files": 339,
+   "rows": 97505,
+   "valid": 97496
+  },
+  "PERPUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "POLYXUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "POWRUSDT": {
+   "files": 30,
+   "rows": 8515,
+   "valid": 8515
+  },
+  "REEFUSDT": {
+   "files": 124,
+   "rows": 35710,
+   "valid": 35710
+  },
+  "RENUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "RLCUSDT": {
+   "files": 63,
+   "rows": 18144,
+   "valid": 18143
+  },
+  "RNDRUSDT": {
+   "files": 93,
+   "rows": 26784,
+   "valid": 26783
+  },
+  "RSRUSDT": {
+   "files": 94,
+   "rows": 27072,
+   "valid": 27072
+  },
+  "RUNEUSDT": {
+   "files": 184,
+   "rows": 52989,
+   "valid": 52978
+  },
+  "RVNUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "SAGAUSDT": {
+   "files": 92,
+   "rows": 26494,
+   "valid": 26494
+  },
+  "SANDUSDT": {
+   "files": 428,
+   "rows": 123214,
+   "valid": 117578
+  },
+  "SEIUSDT": {
+   "files": 185,
+   "rows": 53153,
+   "valid": 53153
+  },
+  "SFPUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  },
+  "SNXUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "SOLUSDT": {
+   "files": 1127,
+   "rows": 324422,
+   "valid": 318652
+  },
+  "STMXUSDT": {
+   "files": 96,
+   "rows": 27648,
+   "valid": 27640
+  },
+  "STORJUSDT": {
+   "files": 157,
+   "rows": 45216,
+   "valid": 45203
+  },
+  "STXUSDT": {
+   "files": 154,
+   "rows": 44227,
+   "valid": 44227
+  },
+  "SUIUSDT": {
+   "files": 337,
+   "rows": 96926,
+   "valid": 96915
+  },
+  "SUSHIUSDT": {
+   "files": 154,
+   "rows": 44351,
+   "valid": 38720
+  },
+  "SXPUSDT": {
+   "files": 62,
+   "rows": 17856,
+   "valid": 17856
+  },
+  "TAOUSDT": {
+   "files": 62,
+   "rows": 17854,
+   "valid": 17854
+  },
+  "THETAUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9211
+  },
+  "TIAUSDT": {
+   "files": 215,
+   "rows": 61793,
+   "valid": 61785
+  },
+  "TOMOUSDT": {
+   "files": 123,
+   "rows": 35421,
+   "valid": 35420
+  },
+  "TONUSDT": {
+   "files": 62,
+   "rows": 17854,
+   "valid": 17854
+  },
+  "TRBUSDT": {
+   "files": 308,
+   "rows": 88562,
+   "valid": 88550
+  },
+  "TRXUSDT": {
+   "files": 93,
+   "rows": 26784,
+   "valid": 26784
+  },
+  "TURBOUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "UMAUSDT": {
+   "files": 61,
+   "rows": 17443,
+   "valid": 17443
+  },
+  "UNFIUSDT": {
+   "files": 155,
+   "rows": 44637,
+   "valid": 44637
+  },
+  "UNIUSDT": {
+   "files": 64,
+   "rows": 18432,
+   "valid": 18432
+  },
+  "WAVESUSDT": {
+   "files": 279,
+   "rows": 80352,
+   "valid": 80351
+  },
+  "WIFUSDT": {
+   "files": 246,
+   "rows": 70846,
+   "valid": 70837
+  },
+  "WLDUSDT": {
+   "files": 399,
+   "rows": 114910,
+   "valid": 114890
+  },
+  "XLMUSDT": {
+   "files": 64,
+   "rows": 18432,
+   "valid": 18431
+  },
+  "XRPUSDT": {
+   "files": 1127,
+   "rows": 324438,
+   "valid": 318668
+  },
+  "XTZUSDT": {
+   "files": 64,
+   "rows": 18431,
+   "valid": 12795
+  },
+  "ZECUSDT": {
+   "files": 31,
+   "rows": 8928,
+   "valid": 8928
+  },
+  "ZILUSDT": {
+   "files": 92,
+   "rows": 26496,
+   "valid": 26496
+  },
+  "ZRXUSDT": {
+   "files": 32,
+   "rows": 9216,
+   "valid": 9216
+  }
+ },
+ "raw_files": {
+  "funding_multi": 1182,
+  "metrics_multi": 34340,
+  "spot_klines_1h_multi": 427
+ },
+ "spot": {
+  "1000SHIBUSDT": {
+   "bars": 31432,
+   "spot_symbol": "SHIBUSDT",
+   "zero_volume_dropped": 1
+  },
+  "ADAUSDT": {
+   "bars": 31432,
+   "spot_symbol": "ADAUSDT",
+   "zero_volume_dropped": 1
+  },
+  "BNBUSDT": {
+   "bars": 31432,
+   "spot_symbol": "BNBUSDT",
+   "zero_volume_dropped": 1
+  },
+  "DOGEUSDT": {
+   "bars": 31432,
+   "spot_symbol": "DOGEUSDT",
+   "zero_volume_dropped": 1
+  },
+  "DOTUSDT": {
+   "bars": 31432,
+   "spot_symbol": "DOTUSDT",
+   "zero_volume_dropped": 1
+  },
+  "ETHUSDT": {
+   "bars": 31432,
+   "spot_symbol": "ETHUSDT",
+   "zero_volume_dropped": 1
+  },
+  "LTCUSDT": {
+   "bars": 31432,
+   "spot_symbol": "LTCUSDT",
+   "zero_volume_dropped": 1
+  },
+  "MATICUSDT": {
+   "bars": 28723,
+   "spot_symbol": "MATICUSDT",
+   "zero_volume_dropped": 1
+  },
+  "SOLUSDT": {
+   "bars": 31432,
+   "spot_symbol": "SOLUSDT",
+   "zero_volume_dropped": 1
+  },
+  "XRPUSDT": {
+   "bars": 31432,
+   "spot_symbol": "XRPUSDT",
+   "zero_volume_dropped": 1
+  }
+ }
+}

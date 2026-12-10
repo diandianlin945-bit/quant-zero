@@ -30,17 +30,22 @@ def raw_dir(kind, symbol):
     return KINDS[kind][3] / ("binance_spot" if kind.startswith("spot") else "binance_um") / kind / symbol
 
 
-def _exists_or_none(url):
+def _exists_or_none(url, tries=6):
     """下載；檔案不存在（404）回傳 None。其他錯誤重試後丟出。"""
-    try:
-        with urllib.request.urlopen(url, timeout=60) as r:
-            return r.read()
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        return _get(url)
-    except Exception:
-        return _get(url)
+    import time
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if i == tries - 1:
+                raise
+        except Exception:
+            if i == tries - 1:
+                raise
+        time.sleep(2 ** (i + 1))
 
 
 def _one(kind, symbol, period):
