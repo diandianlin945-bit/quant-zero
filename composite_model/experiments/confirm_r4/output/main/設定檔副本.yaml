@@ -1,0 +1,36 @@
+# 第 4 輪｜兩條線索的確認（事前登記 2026-12-11）設定檔。日期、參數、亂數種子全部在這裡；同設定檔重跑結果必須完全相同。
+spec_id: confirm-r4
+foundation: v1.1
+holdout_start: "2025-01-08"      # 期末考：全程上鎖，不讀
+data_end: "2025-01-01"           # 資料只讀到 2024-12-31 為止
+seed: 20261211
+
+features:                        # 定義與第 3 輪完全相同
+  tbi_hours: 24                  # T：主動買賣量差 24 小時
+  rank_hours: 4320               # 過去 180 天排名百分位
+  rank_min_frac: 0.9
+  metrics_max_age_minutes: 60    # L：最新一筆有效觀測不得比決定時點早超過 60 分鐘
+
+expected_sign: {T: 1, L: -1}     # 第 3 輪在 BTC 上的方向：T 越高之後越漲；L 越高之後越弱
+
+test:
+  period: ["2022-01-01", "2024-12-31"]
+  outcomes: {ret24: 24, ret72: 72}        # 主要 = ret24；ret72 只當參考
+  n_boot: 5000
+  bh_level: 0.10
+  year_min_share: 0.95           # 完整年度：該年 95% 以上有值（研究線裁定沿用）
+  min_group_hours_per_year: 24   # 確認甲分年：某個幣該年最高組與最低組都至少要有這麼多小時
+  min_points_per_year: 30        # 確認乙分年：該年至少要有這麼多個時點
+
+cross:                           # 確認乙
+  hours_utc: [0, 8, 16]
+  min_valid: 15                  # 名單內該特徵有值的幣少於 15 個 → 該時點略過並計數
+
+trade:                           # 確認乙的可交易性粗估（參考）
+  hour_utc: 0
+  gross: 1.0                     # 多方合計 +0.5、空方合計 −0.5
+
+leakcheck:
+  n_truncation_points: 200
+  n_shuffles: 20
+  flag_if_runs_with_any_at_least: 7

@@ -1,0 +1,58 @@
+{
+ "A|L|ret24": {
+  "note": "主要：四個檢定之一",
+  "role": "main"
+ },
+ "A|L|ret72": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "A|T 現貨版|ret24": {
+  "note": "參考：T 的現貨版本",
+  "role": "reference"
+ },
+ "A|T 現貨版|ret72": {
+  "note": "參考：T 的現貨版本",
+  "role": "reference"
+ },
+ "A|T|ret24": {
+  "note": "主要：四個檢定之一",
+  "role": "main"
+ },
+ "A|T|ret72": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "B|L|ret24": {
+  "note": "主要：四個檢定之一",
+  "role": "main"
+ },
+ "B|L|ret72": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "B|T|ret24": {
+  "note": "主要：四個檢定之一",
+  "role": "main"
+ },
+ "B|T|ret72": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "粗估|L_long_high": {
+  "note": "參考：確認乙的可交易性粗估",
+  "role": "reference"
+ },
+ "粗估|L_short_high": {
+  "note": "參考：確認乙的可交易性粗估",
+  "role": "reference"
+ },
+ "粗估|T_long_high": {
+  "note": "參考：確認乙的可交易性粗估",
+  "role": "reference"
+ },
+ "粗估|T_short_high": {
+  "note": "參考：確認乙的可交易性粗估",
+  "role": "reference"
+ }
+}

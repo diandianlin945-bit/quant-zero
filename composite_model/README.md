@@ -15,6 +15,7 @@
 | `地基_版本紀錄.md`、`reports/地基_v1.1_檢查.md`、`reports/修補紀錄.md` | 地基 v1.1：延遲測試新規則、資料修補層、視窗容許缺漏、分鐘級掃描 |
 | `experiments/state_r2/` | **狀態層第 2 輪**（逐年前推 2022 ～ 2024；先看 `結果.md`） |
 | `experiments/sensor_r3/` | **第 3 輪感測器普查**（20 個特徵逐一檢定；先看 `結果.md`） |
+| `experiments/confirm_r4/` | **第 4 輪兩條線索的確認**（換幣重驗、幣與幣之間比；先看 `結果.md`） |
 | `回報_狀態層第2輪_2026-12-10.md` | 最新一份工程回報 |
 | `recorder/` | **第三部分｜資料錄製** |
 
@@ -30,4 +31,9 @@ python -m experiments.state_r2.report main       # 排成 output/main/結果.md
 python -m experiments.sensor_r3.checks           # 第 3 輪程式核對
 python -m experiments.sensor_r3.run main         # 第 3 輪正式執行（期末考全程上鎖）
 python -m experiments.sensor_r3.report           # 排成結果.md 與圖
+python -m experiments.confirm_r4.universe        # 第 4 輪：決定樣本幣名單（加 download 下載其他幣資料）
+python -m experiments.confirm_r4.data            # 第 4 輪：清理其他幣資料
+python -m experiments.confirm_r4.checks          # 第 4 輪程式核對
+python -m experiments.confirm_r4.run main        # 第 4 輪正式執行（期末考全程上鎖）
+python -m experiments.confirm_r4.report          # 排成結果.md
 ```
