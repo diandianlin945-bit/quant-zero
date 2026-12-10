@@ -1,0 +1,482 @@
+{
+ "all_acct|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "all_acct|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "all_acct|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "all_acct|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "all_acct|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "all_acct|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "breadth72|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "breadth72|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "breadth72|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "breadth72|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "breadth72|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "breadth72|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "eth_rel72|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "eth_rel72|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "eth_rel72|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "eth_rel72|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "eth_rel72|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "eth_rel72|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "fund|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "fund|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "fund|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "fund|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "fund|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "fund|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "oi_chg24|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg24|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "oi_chg24|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg24|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "oi_chg24|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg24|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "oi_chg72|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg72|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "oi_chg72|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg72|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "oi_chg72|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg72|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "oi_chg_sign|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg_sign|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "oi_chg_sign|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg_sign|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "oi_chg_sign|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_chg_sign|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "oi_vol|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_vol|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "oi_vol|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_vol|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "oi_vol|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "oi_vol|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "premium24|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "premium24|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "premium24|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "premium24|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "premium24|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "premium24|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "spot_perp_vol|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "spot_perp_vol|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "spot_perp_vol|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "spot_perp_vol|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "spot_perp_vol|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "spot_perp_vol|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "stable_chg7d|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "stable_chg7d|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "stable_chg7d|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "stable_chg7d|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "stable_chg7d|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "stable_chg7d|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "tbi24|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "tbi24|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "tbi24|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "tbi24|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "tbi24|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "tbi24|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "tbi72|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "tbi72|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "tbi72|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "tbi72|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "tbi72|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "tbi72|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "top_acct|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_acct|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "top_acct|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_acct|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "top_acct|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_acct|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "top_pos|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_pos|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "top_pos|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_pos|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "top_pos|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_pos|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "top_vs_all|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_vs_all|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "top_vs_all|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_vs_all|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "top_vs_all|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "top_vs_all|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "trend72|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "trend72|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "trend72|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "trend72|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "trend72|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "trend72|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "vol24|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "vol24|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "vol24|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "vol24|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "vol24|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "vol24|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "volchg|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "volchg|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "volchg|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "volchg|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "volchg|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "volchg|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "volheat|ret24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "volheat|ret24|2022-2024": {
+  "note": "主要：接下來 24 小時報酬",
+  "role": "main"
+ },
+ "volheat|ret72|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "volheat|ret72|2022-2024": {
+  "note": "參考：接下來 72 小時報酬",
+  "role": "reference"
+ },
+ "volheat|vol24|2020-07～2021-12": {
+  "note": "參考期",
+  "role": "reference"
+ },
+ "volheat|vol24|2022-2024": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ }
+}

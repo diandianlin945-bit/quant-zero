@@ -1,0 +1,42 @@
+# 第 3 輪｜感測器普查（事前登記 2026-12-10）設定檔。日期、參數、亂數種子全部在這裡；同設定檔重跑結果必須完全相同。
+spec_id: sensor-r3
+symbol: BTCUSDT
+foundation: v1.1
+holdout_start: "2025-01-08"      # 期末考：全程上鎖，不讀
+data_end: "2025-01-01"           # 資料只讀到 2024-12-31 為止
+seed: 20261210
+
+features:
+  price:                         # 第 1 ～ 7 個：定義沿用前兩輪
+    trend_hours: 72
+    short_hours: 24
+    long_hours: 720
+    funding_count: 21
+    tbi_hours: [24, 72]
+    rank_hours: 4320
+    rank_min_frac: 0.9
+    z_clip: 3.0
+  rank_hours: 4320               # 過去 180 天排名百分位
+  rank_min_frac: 0.9             # 視窗內可用資料 ≥ 90%
+  metrics_max_age_minutes: 60    # 持倉量 / 多空比：最新一筆有效觀測不得比決定時點早超過 60 分鐘
+  daily_max_age_hours: 48        # 每日資料：最新一筆不得早超過 48 小時
+  breadth_ret_hours: 72
+  breadth_top_n: 30
+  breadth_listed_days: 90
+  breadth_turnover_days: 30
+  breadth_min_valid: 10          # 樣本幣中至少 10 個有報酬才算
+
+census:
+  test: ["2022-01-01", "2024-12-31"]
+  reference: ["2020-07-01", "2021-12-31"]
+  outcomes: {ret24: 24, ret72: 72, vol24: 24}      # 主要 = ret24；其餘只當參考
+  n_boot: 5000
+  bh_level: 0.10
+  raw_alpha: 0.05
+  year_min_share: 0.95           # 某年有 ≥ 95% 的小時可用，才算「完整可用的年度」
+  min_group_hours_per_year: 24   # 分年比較正負號時，最高組與最低組在該年都至少要有這麼多小時
+  roundtrip_cost_bp: 14
+
+leakcheck:
+  n_truncation_points: 200
+  n_shuffles: 20

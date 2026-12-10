@@ -14,6 +14,7 @@
 | `規格_研究線裁定與狀態層第2輪_2026-12-10.md` | 研究線的裁定、地基勘誤（v1.1）、狀態層第 2 輪規格原文 |
 | `地基_版本紀錄.md`、`reports/地基_v1.1_檢查.md`、`reports/修補紀錄.md` | 地基 v1.1：延遲測試新規則、資料修補層、視窗容許缺漏、分鐘級掃描 |
 | `experiments/state_r2/` | **狀態層第 2 輪**（逐年前推 2022 ～ 2024；先看 `結果.md`） |
+| `experiments/sensor_r3/` | **第 3 輪感測器普查**（20 個特徵逐一檢定；先看 `結果.md`） |
 | `回報_狀態層第2輪_2026-12-10.md` | 最新一份工程回報 |
 | `recorder/` | **第三部分｜資料錄製** |
 
@@ -26,4 +27,7 @@ python -m acceptance.check_v11                   # 地基 v1.1 自我檢查
 python -m experiments.state_r2.checks            # 第 2 輪程式核對（只用 2021 年底以前的資料）
 python -m experiments.state_r2.run main          # 第 2 輪正式執行（期末考全程上鎖）
 python -m experiments.state_r2.report main       # 排成 output/main/結果.md
+python -m experiments.sensor_r3.checks           # 第 3 輪程式核對
+python -m experiments.sensor_r3.run main         # 第 3 輪正式執行（期末考全程上鎖）
+python -m experiments.sensor_r3.report           # 排成結果.md 與圖
 ```

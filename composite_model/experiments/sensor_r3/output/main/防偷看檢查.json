@@ -1,0 +1,206 @@
+{
+ "shuffle": {
+  "flag_if_runs_with_any_at_least": 7,
+  "n_runs": 20,
+  "pass": true,
+  "runs": [
+   {
+    "family_size": 17,
+    "min_p": 0.039192161567686463,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 1,
+    "n_watch": 1
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.10537892421515697,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.20875824835032994,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.02299540091981604,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 3,
+    "n_watch": 2
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.027194561087782444,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 1,
+    "n_watch": 1
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.19876024795040992,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.2535492901419716,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.08998200359928014,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.0611877624475105,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.004999000199960008,
+    "n_bh_significant": 1,
+    "n_pass": 1,
+    "n_raw_p_below_0.05": 3,
+    "n_watch": 2
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.1865626874625075,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.047190561887622474,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 1,
+    "n_watch": 1
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.11477704459108179,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.004799040191961607,
+    "n_bh_significant": 2,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 2,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.008598280343931213,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 1,
+    "n_watch": 1
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.0003999200159968006,
+    "n_bh_significant": 5,
+    "n_pass": 5,
+    "n_raw_p_below_0.05": 5,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.03459308138372325,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 1,
+    "n_watch": 1
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.008198360327934412,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 2,
+    "n_watch": 2
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.15076984603079385,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 0,
+    "n_watch": 0
+   },
+   {
+    "family_size": 17,
+    "min_p": 0.00599880023995201,
+    "n_bh_significant": 0,
+    "n_pass": 0,
+    "n_raw_p_below_0.05": 2,
+    "n_watch": 2
+   }
+  ],
+  "runs_with_any_bh_significant": 3,
+  "runs_with_any_pass": 2,
+  "total_pass": 6,
+  "total_raw_p_below_0.05": 22,
+  "total_tests": 340
+ },
+ "truncation": {
+  "examples": [],
+  "mismatch_by_feature": {
+   "all_acct": 0,
+   "breadth72": 0,
+   "eth_rel72": 0,
+   "fund": 0,
+   "oi_chg24": 0,
+   "oi_chg72": 0,
+   "oi_chg_sign": 0,
+   "oi_vol": 0,
+   "premium24": 0,
+   "spot_perp_vol": 0,
+   "stable_chg7d": 0,
+   "tbi24": 0,
+   "tbi72": 0,
+   "top_acct": 0,
+   "top_pos": 0,
+   "top_vs_all": 0,
+   "trend72": 0,
+   "vol24": 0,
+   "volchg": 0,
+   "volheat": 0
+  },
+  "n_mismatch": 0,
+  "n_tested": 200,
+  "pass": true,
+  "range": [
+   "2021-02-13 16:00:05",
+   "2024-12-31 20:00:05"
+  ]
+ }
+}
