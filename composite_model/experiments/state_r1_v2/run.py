@@ -132,7 +132,7 @@ def leak_checks(ctx, acc, models, states, fz, run):
 def main(stage, confirm=None):
     cfg = load_config(CFG)
     P = make_periods(cfg["periods"])
-    acc = DataAccess(cfg["spec_id"], P["test"].start_ms)
+    acc = DataAccess(cfg["spec_id"], P["test"].start_ms, repairs=False)   # 本輪在地基 v1.0 下定案：不套修補
     if stage == "dev":
         run = Run(CFG, OUT / "dev")
         ctx = PL.Ctx(acc.klines(cfg["symbol"]), acc.funding(cfg["symbol"]), cfg)

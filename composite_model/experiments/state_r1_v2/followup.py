@@ -90,7 +90,7 @@ def gate_rows(ctx, states, tables, T, Rv):
 def main():
     cfg = load_config(CFG)
     P = make_periods(cfg["periods"])
-    acc = DataAccess(cfg["spec_id"], P["test"].start_ms)          # 上鎖；本程式從頭到尾不解鎖
+    acc = DataAccess(cfg["spec_id"], P["test"].start_ms, repairs=False)   # 本輪在地基 v1.0 下定案：不套修補          # 上鎖；本程式從頭到尾不解鎖
     run = Run(CFG, OUT)
     k, f = acc.klines(cfg["symbol"]), acc.funding(cfg["symbol"])
     assert k["event_time_ms"].max() < P["test"].start_ms and not acc.unlocked

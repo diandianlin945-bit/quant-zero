@@ -1,0 +1,499 @@
+{
+ "symbol": "BTCUSDT",
+ "rule": "地基 v1.1 規格 2.2",
+ "n_repaired_bars": 5,
+ "repaired_bars_utc": [
+  "2024-10-28 19:00:00",
+  "2024-10-28 20:00:00",
+  "2024-10-28 21:00:00",
+  "2025-01-14 13:00:00",
+  "2025-01-14 15:00:00"
+ ],
+ "n_treated_as_missing": 0,
+ "treated_as_missing": [],
+ "days_checked": [
+  {
+   "day": "2021-01-12",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2021-01-12.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2021-01-12 06:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 35940.07,
+      "high": 36400.0,
+      "low": 35750.0,
+      "close": 36026.66,
+      "volume": 17895.842,
+      "quote_volume": 645703479.26016,
+      "trades": 179140.0,
+      "taker_buy_volume": 9233.739,
+      "taker_buy_quote_volume": 333276411.77928
+     },
+     "rebuilt": {
+      "open": 35940.07,
+      "high": 36400.0,
+      "low": 35750.0,
+      "close": 36026.66,
+      "volume": 17895.842,
+      "quote_volume": 645703479.26016,
+      "trades": 179140,
+      "taker_buy_volume": 9233.739000000001,
+      "taker_buy_quote_volume": 333276411.77927995
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2021-05-15",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2021-05-15.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2021-05-15 00:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 49873.26,
+      "high": 50338.64,
+      "low": 49310.83,
+      "close": 49487.82,
+      "volume": 18319.62,
+      "quote_volume": 910498813.96466,
+      "trades": 174893.0,
+      "taker_buy_volume": 8737.141,
+      "taker_buy_quote_volume": 434401609.13262
+     },
+     "rebuilt": {
+      "open": 49873.26,
+      "high": 50338.64,
+      "low": 49310.83,
+      "close": 49487.82,
+      "volume": 18319.62,
+      "quote_volume": 910498813.96466,
+      "trades": 174893,
+      "taker_buy_volume": 8737.141,
+      "taker_buy_quote_volume": 434401609.13262
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2022-06-18",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2022-06-18.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2022-06-18 20:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 18059.5,
+      "high": 18147.0,
+      "low": 17593.2,
+      "close": 17798.0,
+      "volume": 135125.221,
+      "quote_volume": 2409841528.06227,
+      "trades": 906840.0,
+      "taker_buy_volume": 66466.617,
+      "taker_buy_quote_volume": 1185780041.05903
+     },
+     "rebuilt": {
+      "open": 18059.5,
+      "high": 18147.0,
+      "low": 17593.2,
+      "close": 17798.0,
+      "volume": 135125.27999999997,
+      "quote_volume": 2409842578.14427,
+      "trades": 907176,
+      "taker_buy_volume": 66466.676,
+      "taker_buy_quote_volume": 1185781091.14103
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2022-06-23",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2022-06-23.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2022-06-23 19:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 20418.9,
+      "high": 20950.0,
+      "low": 20385.0,
+      "close": 20900.5,
+      "volume": 51615.158,
+      "quote_volume": 1069184029.91653,
+      "trades": 381008.0,
+      "taker_buy_volume": 28533.12,
+      "taker_buy_quote_volume": 591021869.03173
+     },
+     "rebuilt": {
+      "open": 20418.8,
+      "high": 20950.0,
+      "low": 20385.0,
+      "close": 20900.5,
+      "volume": 51615.15699999999,
+      "quote_volume": 1069184009.4976299,
+      "trades": 381012,
+      "taker_buy_volume": 28533.119,
+      "taker_buy_quote_volume": 591021848.61283
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2022-07-04",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2022-07-04.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2022-07-04 11:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 19458.1,
+      "high": 19838.0,
+      "low": 19451.6,
+      "close": 19794.2,
+      "volume": 60081.989,
+      "quote_volume": 1178601833.68677,
+      "trades": 380905.0,
+      "taker_buy_volume": 34581.276,
+      "taker_buy_quote_volume": 678503892.33707
+     },
+     "rebuilt": {
+      "open": 19458.2,
+      "high": 19838.0,
+      "low": 19451.6,
+      "close": 19794.2,
+      "volume": 60081.938,
+      "quote_volume": 1178600841.32367,
+      "trades": 380937,
+      "taker_buy_volume": 34581.276,
+      "taker_buy_quote_volume": 678503892.33707
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2022-08-19",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2022-08-19.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2022-08-19 00:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 23185.0,
+      "high": 23200.0,
+      "low": 22865.0,
+      "close": 22923.1,
+      "volume": 48010.212,
+      "quote_volume": 1103710568.53961,
+      "trades": 353163.0,
+      "taker_buy_volume": 21349.695,
+      "taker_buy_quote_volume": 490779153.1762
+     },
+     "rebuilt": {
+      "open": 23185.0,
+      "high": 23200.0,
+      "low": 22865.0,
+      "close": 22923.1,
+      "volume": 48010.212,
+      "quote_volume": 1103710568.53961,
+      "trades": 353178,
+      "taker_buy_volume": 21349.695,
+      "taker_buy_quote_volume": 490779153.1762
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2022-08-21",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2022-08-21.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2022-08-21 08:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 21241.7,
+      "high": 21518.4,
+      "low": 21217.0,
+      "close": 21343.3,
+      "volume": 43070.68,
+      "quote_volume": 919806477.14584,
+      "trades": 280805.0,
+      "taker_buy_volume": 22719.895,
+      "taker_buy_quote_volume": 485261036.44824
+     },
+     "rebuilt": {
+      "open": 21241.7,
+      "high": 21518.4,
+      "low": 21217.0,
+      "close": 21343.3,
+      "volume": 43070.68,
+      "quote_volume": 919806477.1458399,
+      "trades": 280812,
+      "taker_buy_volume": 22719.895,
+      "taker_buy_quote_volume": 485261036.44824
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2023-11-10",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2023-11-10.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2023-11-10 15:00:00",
+     "flagged_by": "存檔凍結 2023-11-10 15:07 ～ 16:46",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 37069.3,
+      "high": 37189.8,
+      "low": 36945.0,
+      "close": 37092.6,
+      "volume": 13404.865,
+      "quote_volume": 496949148.21873,
+      "trades": 153509.0,
+      "taker_buy_volume": 6727.262,
+      "taker_buy_quote_volume": 249408368.51034
+     },
+     "rebuilt": {
+      "open": 37069.3,
+      "high": 37189.8,
+      "low": 36945.0,
+      "close": 37092.6,
+      "volume": 13404.864999999998,
+      "quote_volume": 496949148.21873,
+      "trades": 153509,
+      "taker_buy_volume": 6727.262000000001,
+      "taker_buy_quote_volume": 249408368.51034
+     }
+    },
+    {
+     "bar_open_utc": "2023-11-10 16:00:00",
+     "flagged_by": "存檔凍結 2023-11-10 15:07 ～ 16:46",
+     "result": "1 小時存檔正確，不修補",
+     "archive": {
+      "open": 37092.6,
+      "high": 37474.0,
+      "low": 37092.5,
+      "close": 37395.7,
+      "volume": 25855.773,
+      "quote_volume": 965563239.6651,
+      "trades": 263031.0,
+      "taker_buy_volume": 13327.235,
+      "taker_buy_quote_volume": 497656455.71081
+     },
+     "rebuilt": {
+      "open": 37092.6,
+      "high": 37474.0,
+      "low": 37092.5,
+      "close": 37395.7,
+      "volume": 25855.803999999996,
+      "quote_volume": 965564398.9318,
+      "trades": 263032,
+      "taker_buy_volume": 13327.266,
+      "taker_buy_quote_volume": 497657614.97751004
+     }
+    }
+   ],
+   "n_same": 24
+  },
+  {
+   "day": "2024-10-28",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2024-10-28.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2024-10-28 19:00:00",
+     "flagged_by": "存檔凍結 2024-10-28 20:00 ～ 21:14",
+     "result": "修補",
+     "archive": {
+      "open": 69173.1,
+      "high": 69902.4,
+      "low": 69114.8,
+      "close": 69566.1,
+      "volume": 35616.632,
+      "quote_volume": 2478711715.0472,
+      "trades": 367250.0,
+      "taker_buy_volume": 20282.039,
+      "taker_buy_quote_volume": 1411391806.136
+     },
+     "rebuilt": {
+      "open": 69173.1,
+      "high": 69902.4,
+      "low": 69114.8,
+      "close": 69606.0,
+      "volume": 36227.061,
+      "quote_volume": 2521206399.8135,
+      "trades": 373940,
+      "taker_buy_volume": 20705.972,
+      "taker_buy_quote_volume": 1440902089.575
+     }
+    },
+    {
+     "bar_open_utc": "2024-10-28 20:00:00",
+     "flagged_by": "存檔凍結 2024-10-28 20:00 ～ 21:14",
+     "result": "修補",
+     "archive": {
+      "open": 69566.1,
+      "high": 69566.1,
+      "low": 69566.1,
+      "close": 69566.1,
+      "volume": 0.0,
+      "quote_volume": 0.0,
+      "trades": 0.0,
+      "taker_buy_volume": 0.0,
+      "taker_buy_quote_volume": 0.0
+     },
+     "rebuilt": {
+      "open": 69605.8,
+      "high": 69691.1,
+      "low": 69389.0,
+      "close": 69623.0,
+      "volume": 6427.855,
+      "quote_volume": 446794114.1169,
+      "trades": 94034,
+      "taker_buy_volume": 3451.772,
+      "taker_buy_quote_volume": 239939488.7291
+     }
+    },
+    {
+     "bar_open_utc": "2024-10-28 21:00:00",
+     "flagged_by": "存檔凍結 2024-10-28 20:00 ～ 21:14",
+     "result": "修補",
+     "archive": {
+      "open": 69650.0,
+      "high": 69776.8,
+      "low": 69480.3,
+      "close": 69770.2,
+      "volume": 3992.34,
+      "quote_volume": 278100132.9163,
+      "trades": 61306.0,
+      "taker_buy_volume": 2139.989,
+      "taker_buy_quote_volume": 149079569.1777
+     },
+     "rebuilt": {
+      "open": 69623.0,
+      "high": 69776.8,
+      "low": 69480.3,
+      "close": 69770.2,
+      "volume": 5387.628999999999,
+      "quote_volume": 375317006.03729993,
+      "trades": 84046,
+      "taker_buy_volume": 2888.528,
+      "taker_buy_quote_volume": 201234883.8509
+     }
+    }
+   ],
+   "n_same": 21
+  },
+  {
+   "day": "2025-01-14",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2025-01-14.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2025-01-14 13:00:00",
+     "flagged_by": "存檔凍結 2025-01-14 13:32 ～ 13:34",
+     "result": "修補"
+    },
+    {
+     "bar_open_utc": "2025-01-14 15:00:00",
+     "flagged_by": "1 小時存檔與 1 分鐘存檔不一致",
+     "result": "修補"
+    },
+    {
+     "bar_open_utc": "2025-01-14 17:00:00",
+     "flagged_by": "同一天整天核對時發現",
+     "result": "成交紀錄比存檔少，不能當依據，不修補"
+    },
+    {
+     "bar_open_utc": "2025-01-14 18:00:00",
+     "flagged_by": "同一天整天核對時發現",
+     "result": "成交紀錄比存檔少，不能當依據，不修補"
+    },
+    {
+     "bar_open_utc": "2025-01-14 19:00:00",
+     "flagged_by": "同一天整天核對時發現",
+     "result": "成交紀錄比存檔少，不能當依據，不修補"
+    },
+    {
+     "bar_open_utc": "2025-01-14 20:00:00",
+     "flagged_by": "同一天整天核對時發現",
+     "result": "成交紀錄比存檔少，不能當依據，不修補"
+    }
+   ],
+   "n_same": 18
+  },
+  {
+   "day": "2025-01-29",
+   "basis": "幣安官方逐筆成交紀錄 BTCUSDT-aggTrades-2025-01-29.zip",
+   "bars": [
+    {
+     "bar_open_utc": "2025-01-29 01:00:00",
+     "flagged_by": "存檔凍結 2025-01-29 01:23 ～ 01:36",
+     "result": "1 小時存檔正確，不修補"
+    },
+    {
+     "bar_open_utc": "2025-01-29 02:00:00",
+     "flagged_by": "存檔凍結 2025-01-29 02:41 ～ 02:45",
+     "result": "1 小時存檔正確，不修補"
+    }
+   ],
+   "n_same": 24
+  }
+ ],
+ "real_halts": [
+  {
+   "start_utc": "2020-09-27 11:13:00",
+   "end_utc": "2020-09-27 11:15:00",
+   "minutes": 2
+  },
+  {
+   "start_utc": "2021-03-02 01:01:00",
+   "end_utc": "2021-03-02 02:00:00",
+   "minutes": 59
+  },
+  {
+   "start_utc": "2022-05-01 22:26:00",
+   "end_utc": "2022-05-01 22:55:00",
+   "minutes": 29
+  },
+  {
+   "start_utc": "2022-05-28 16:40:00",
+   "end_utc": "2022-05-28 17:15:00",
+   "minutes": 35
+  },
+  {
+   "start_utc": "2023-09-12 08:34:00",
+   "end_utc": "2023-09-12 08:53:00",
+   "minutes": 19
+  },
+  {
+   "start_utc": "2024-10-28 16:21:00",
+   "end_utc": "2024-10-28 16:35:00",
+   "minutes": 14
+  },
+  {
+   "start_utc": "2024-10-28 16:36:00",
+   "end_utc": "2024-10-28 16:37:00",
+   "minutes": 1
+  },
+  {
+   "start_utc": "2025-08-29 06:19:00",
+   "end_utc": "2025-08-29 06:37:00",
+   "minutes": 18
+  }
+ ]
+}

@@ -2,12 +2,15 @@
 import sys
 
 from cm.sources import binance_vision
-from cm import clean, quality, second_source
+from cm import clean, minute_scan, quality, repair, second_source
 
 if __name__ == "__main__":
     symbol, first, last = sys.argv[1], sys.argv[2], sys.argv[3]
     binance_vision.download(symbol, first, last)
     print("clean rows:", clean.build(symbol))
     second_source.build(symbol)
+    sc = minute_scan.scan(symbol, first, last)          # v1.1：每次更新後做分鐘級掃描，再建立修補層
+    rp = repair.build(symbol)
+    print("零成交區段:", len(sc["zero_trade_runs"]), " 修補:", rp["n_repaired_bars"], "根  視為缺資料:", rp["n_treated_as_missing"], "根")
     rep = quality.run(symbol)
     print("缺漏 K 線:", rep["klines_1h"]["missing_bars"], " 重複:", rep["klines_1h"]["duplicates"])

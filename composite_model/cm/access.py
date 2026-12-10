@@ -16,11 +16,13 @@ class HoldoutLocked(Exception):
 
 
 class DataAccess:
-    def __init__(self, spec_id: str, holdout_start_ms: int, data_end_ms: int | None = None, max_reads: int = 1):
+    def __init__(self, spec_id: str, holdout_start_ms: int, data_end_ms: int | None = None, max_reads: int = 1,
+                 repairs: bool = True):
         self.spec_id = spec_id
         self.holdout_start_ms = int(holdout_start_ms)
         self.data_end_ms = data_end_ms          # 整份實驗可以碰到的資料終點（事件時間 < 此值）
         self.max_reads = max_reads
+        self.repairs = repairs                  # 地基 v1.1：預設套用修補層（cm.repair）；False = 存檔原樣（v1.0）
         self._unlocked = False
 
     # ---- 上鎖 ----
@@ -53,6 +55,9 @@ class DataAccess:
     # ---- 讀取 ----
     def _read(self, kind, symbol, asof_ms=None) -> pd.DataFrame:
         df = read_clean(kind, symbol)
+        if kind == "klines_1h" and self.repairs:
+            from cm.repair import apply
+            df = apply(df, symbol)
         cap = self._cap()
         if cap is not None:
             df = df[df["event_time_ms"] < cap]

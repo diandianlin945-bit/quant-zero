@@ -75,9 +75,28 @@ def check_second_source(symbol, threshold=0.005):
                                for t, d in zip(big["event_time_ms"], big["dev"])]}
 
 
+def check_scan_and_repairs(symbol):
+    """地基 v1.1：分鐘級掃描與修補層的摘要（只有時間與筆數，不含任何價格）。"""
+    ps = ROOT / "reports" / f"分鐘資料掃描_{symbol}.json"
+    pr = ROOT / "data" / "repairs" / "klines_1h" / symbol / "修補紀錄.json"
+    if not (ps.exists() and pr.exists()):
+        return {"available": False}
+    sc, rp = json.loads(ps.read_text()), json.loads(pr.read_text())
+    runs = sc["zero_trade_runs"]
+    return {"available": True, "months": sc["months"], "minute_rows": sc["minute_rows"], "minute_rows_expected": sc["minute_rows_expected"],
+            "missing_minute_gaps": sc["missing_minute_gaps"],
+            "archive_holes": [[r["start_utc"][:16], r["end_utc"][:16], r["minutes"]] for r in runs if r["kind"] == "存檔破洞"],
+            "real_halts": [[r["start_utc"][:16], r["end_utc"][:16], r["minutes"]] for r in runs if r["kind"] == "真實暫停"],
+            "unclassified": [[r["start_utc"][:16], r["end_utc"][:16], r["minutes"]] for r in runs if r["kind"] == "無法分類"],
+            "hourly_vs_minute_inconsistent": [x["bar_open_utc"][:16] for x in sc["hourly_vs_minute_inconsistent"]],
+            "repaired_bars": [t[:16] for t in rp["repaired_bars_utc"]],
+            "treated_as_missing": [m["bar_open_utc"][:16] for m in rp["treated_as_missing"]], "days_checked_with_tape": len(rp["days_checked"])}
+
+
 def run(symbol="BTCUSDT"):
     rep = {"symbol": symbol, "klines_1h": check_klines(symbol), "funding": check_funding(symbol),
-           "second_source": check_second_source(symbol), "ingest_log_entries": len(read_log("ingest"))}
+           "second_source": check_second_source(symbol), "scan_and_repairs": check_scan_and_repairs(symbol),
+           "ingest_log_entries": len(read_log("ingest"))}
     out = ROOT / "reports"
     out.mkdir(exist_ok=True)
     (out / "quality.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False))
@@ -106,5 +125,18 @@ def run(symbol="BTCUSDT"):
         L += [f"  - {x['time']}：{x['deviation_pct']:+.3f}%" for x in s["over_threshold"]]
     else:
         L += ["- 尚未取得第二來源資料。"]
+    v = rep["scan_and_repairs"]
+    L += ["", "## 分鐘級掃描與修補（地基 v1.1）"]
+    if v["available"]:
+        L += [f"- 掃描範圍：{v['months'][0]} ～ {v['months'][1]}；1 分鐘資料 {v['minute_rows']:,} 筆（應有 {v['minute_rows_expected']:,}）；缺漏的分鐘區段：{len(v['missing_minute_gaps'])}",
+              f"- 整分鐘沒有成交的區段：存檔破洞 {len(v['archive_holes'])} 段、真實暫停 {len(v['real_halts'])} 段、無法分類 {len(v['unclassified'])} 段",
+              f"- 1 小時存檔與 1 分鐘存檔不一致的小時：{len(v['hourly_vs_minute_inconsistent'])} 個（已逐一用逐筆成交紀錄核對，共核對 {v['days_checked_with_tape']} 天）",
+              f"- **修補的 1 小時 K 線：{len(v['repaired_bars'])} 根** {v['repaired_bars']}",
+              f"- **視為缺資料的 1 小時 K 線：{len(v['treated_as_missing'])} 根** {v['treated_as_missing']}",
+              "- 上面「1 小時 K 線」一節檢查的是存檔原樣；修補在讀取時才套上，細節見 `修補紀錄.md`。", "", "### 存檔破洞（當時實際有成交）"]
+        L += [f"- {a} ～ {b}（{m} 分鐘）" for a, b, m in v["archive_holes"]] or ["- （無）"]
+        L += ["", "### 真實暫停交易（K 線照用）"] + ([f"- {a} ～ {b}（{m} 分鐘）" for a, b, m in v["real_halts"]] or ["- （無）"])
+    else:
+        L += ["- 尚未執行分鐘級掃描。"]
     (out / "品質報告.md").write_text("\n".join(L) + "\n")
     return rep

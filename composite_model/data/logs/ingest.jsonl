@@ -3,3 +3,9 @@
 {"logged_at_utc": "2026-12-09T22:36:38.531Z", "action": "build_clean", "symbol": "BTCUSDT", "rows": {"klines_1h": 60624, "funding": 7578}}
 {"logged_at_utc": "2026-12-09T22:37:28.898Z", "action": "build_clean", "kind": "second_source", "symbol": "BTCUSDT", "rows": 361}
 {"logged_at_utc": "2026-12-10T09:30:42.475Z", "action": "minute_scan", "symbol": "BTCUSDT", "months": ["2020-01", "2024-12"], "zero_trade_runs": 9, "archive_holes": 2}
+{"logged_at_utc": "2026-12-10T10:00:19.843Z", "action": "minute_scan", "symbol": "BTCUSDT", "months": ["2020-01", "2026-11"], "zero_trade_runs": 13, "archive_holes": 5, "real_halts": 8, "unclassified": 0, "missing_minute_gaps": 0}
+{"logged_at_utc": "2026-12-10T10:00:42.384Z", "action": "build_repairs", "symbol": "BTCUSDT", "repaired_bars": 4, "treated_as_missing": 0, "real_halts": 8}
+{"logged_at_utc": "2026-12-10T10:01:17.070Z", "action": "build_repairs", "symbol": "BTCUSDT", "repaired_bars": 4, "treated_as_missing": 0, "real_halts": 8}
+{"logged_at_utc": "2026-12-10T10:04:23.402Z", "action": "minute_scan", "symbol": "BTCUSDT", "months": ["2020-01", "2026-11"], "zero_trade_runs": 13, "archive_holes": 5, "real_halts": 8, "unclassified": 0, "missing_minute_gaps": 0, "hourly_vs_minute_inconsistent": 15}
+{"logged_at_utc": "2026-12-10T10:05:21.560Z", "action": "build_repairs", "symbol": "BTCUSDT", "repaired_bars": 8, "treated_as_missing": 0, "real_halts": 8, "days_checked": 11}
+{"logged_at_utc": "2026-12-10T10:06:18.271Z", "action": "build_repairs", "symbol": "BTCUSDT", "repaired_bars": 5, "treated_as_missing": 0, "real_halts": 8, "days_checked": 11}

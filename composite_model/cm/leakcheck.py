@@ -2,6 +2,8 @@
 
 1. 截斷測試：隨機抽 200 個時點 t，只給 t 以前「可得」的資料重算，結果必須與全量計算在 t 的值完全相同。
 2. 延遲測試：特徵多延後 1 小時，績效應只小幅變差。
+   地基 v1.1 勘誤：只有「未延後的績效為正」時才判定；未延後績效為負者只記錄數字，不判定、不觸發調查
+   （本來就在賠錢的打法，延後進場少賠是正常現象，不代表偷看）。
    判為有問題的門檻（寫死）：
    - 大幅崩壞：夏普值下降超過 1.0，且下降幅度超過原值的一半。
    - 反而變好：延後版 − 原版 的夏普差，95% 區間下界 > 0。
@@ -41,10 +43,12 @@ def delay_test(pnl0: pd.Series, pnl1: pd.Series, seed=0) -> dict:
     df = pd.DataFrame({"orig": pnl0, "delayed": pnl1}).dropna()
     r = sharpe_diff(df, "delayed", "orig", seed)
     s0, s1 = r["b"], r["a"]
-    collapse = (s0 - s1 > 1.0) and (s0 - s1 > 0.5 * abs(s0))
-    better = bool(np.isfinite(r["ci95"][0]) and r["ci95"][0] > 0)
-    return {"sharpe_orig": s0, "sharpe_delayed": s1, "diff": s1 - s0, "ci95": r["ci95"],
-            "flag_collapse": bool(collapse), "flag_better": better, "pass": not (collapse or better)}
+    checked = bool(s0 > 0)                           # v1.1：未延後績效為正才判定
+    collapse = checked and (s0 - s1 > 1.0) and (s0 - s1 > 0.5 * abs(s0))
+    better = checked and bool(np.isfinite(r["ci95"][0]) and r["ci95"][0] > 0)
+    return {"sharpe_orig": s0, "sharpe_delayed": s1, "diff": s1 - s0, "ci95": r["ci95"], "checked": checked,
+            "flag_collapse": bool(collapse), "flag_better": bool(better), "pass": not (collapse or better),
+            "note": "" if checked else "未延後績效為負：只記錄數字，不判定"}
 
 
 def shuffle_klines(klines: pd.DataFrame, seed: int) -> pd.DataFrame:

@@ -18,7 +18,7 @@ from experiments.state_r1_v2 import pipeline as PL
 HERE = Path(__file__).resolve().parent
 cfg = load_config(HERE / "config.yaml")
 P = make_periods(cfg["periods"])
-acc = DataAccess(cfg["spec_id"], P["test"].start_ms)
+acc = DataAccess(cfg["spec_id"], P["test"].start_ms, repairs=False)   # 本輪在地基 v1.0 下定案：不套修補
 ctx = PL.Ctx(acc.klines(), acc.funding(), cfg)
 m = ctx.P["dev"].mask(ctx.idx) | ctx.P["val"].mask(ctx.idx)
 out = {}
