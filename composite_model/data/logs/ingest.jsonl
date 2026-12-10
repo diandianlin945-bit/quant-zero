@@ -9,3 +9,14 @@
 {"logged_at_utc": "2026-12-10T10:04:23.402Z", "action": "minute_scan", "symbol": "BTCUSDT", "months": ["2020-01", "2026-11"], "zero_trade_runs": 13, "archive_holes": 5, "real_halts": 8, "unclassified": 0, "missing_minute_gaps": 0, "hourly_vs_minute_inconsistent": 15}
 {"logged_at_utc": "2026-12-10T10:05:21.560Z", "action": "build_repairs", "symbol": "BTCUSDT", "repaired_bars": 8, "treated_as_missing": 0, "real_halts": 8, "days_checked": 11}
 {"logged_at_utc": "2026-12-10T10:06:18.271Z", "action": "build_repairs", "symbol": "BTCUSDT", "repaired_bars": 5, "treated_as_missing": 0, "real_halts": 8, "days_checked": 11}
+{"logged_at_utc": "2026-12-10T17:13:37.594Z", "action": "download", "source": "data.binance.vision", "kind": "metrics", "symbol": "BTCUSDT", "asked": ["2020-01-01", "2024-12-31"], "have": ["2020-09-01", "2024-12-31"], "files": {"absent": 244, "new": 1583}}
+{"logged_at_utc": "2026-12-10T17:13:40.641Z", "action": "download", "source": "data.binance.vision", "kind": "premium_1h", "symbol": "BTCUSDT", "asked": ["2020-01", "2024-12"], "have": ["2020-01", "2024-12"], "files": {"new": 60}}
+{"logged_at_utc": "2026-12-10T17:13:43.522Z", "action": "download", "source": "data.binance.vision", "kind": "spot_klines_1h", "symbol": "BTCUSDT", "asked": ["2020-01", "2024-12"], "have": ["2020-01", "2024-12"], "files": {"new": 60}}
+{"logged_at_utc": "2026-12-10T17:13:46.662Z", "action": "download", "source": "data.binance.vision", "kind": "um_klines_1h", "symbol": "ETHUSDT", "asked": ["2020-01", "2024-12"], "have": ["2020-01", "2024-12"], "files": {"new": 60}}
+{"logged_at_utc": "2026-12-10T17:15:34.053Z", "action": "download", "source": "data.binance.vision", "kind": "premium_1m", "symbol": "BTCUSDT", "asked": ["2020-01", "2024-12"], "have": ["2020-01", "2024-12"], "files": {"new": 60}}
+{"logged_at_utc": "2026-12-10T17:19:23.435Z", "action": "dedupe", "kind": "metrics_5m", "symbol": "BTCUSDT", "identical_duplicate_rows_removed": 75255}
+{"logged_at_utc": "2026-12-10T17:22:24.777Z", "action": "download", "source": "data.binance.vision", "kind": "um_klines_1h", "symbol": "393 symbols", "asked": ["2020-01", "2024-12"], "files": 9692}
+{"logged_at_utc": "2026-12-10T17:23:34.373Z", "action": "dedupe", "kind": "metrics_5m", "symbol": "BTCUSDT", "identical_duplicate_rows_removed": 75255}
+{"logged_at_utc": "2026-12-10T17:24:13.272Z", "action": "build_clean_extra", "symbol": "BTCUSDT", "rows": {"metrics_5m": 455273, "premium_1h": 43679, "spot_klines_1h": 43817, "um_panel_1h": {"symbols": 393, "hours": 43848}, "stablecoins_1d": 2590}}
+{"logged_at_utc": "2026-12-10T17:26:27.743Z", "action": "dedupe", "kind": "metrics_5m", "symbol": "BTCUSDT", "identical_duplicate_rows_removed": 75255}
+{"logged_at_utc": "2026-12-10T17:27:06.136Z", "action": "build_clean_extra", "symbol": "BTCUSDT", "rows": {"metrics_5m": 455273, "premium_1h": 43679, "spot_klines_1h": 43817, "um_panel_1h": {"symbols": 393, "hours": 43848}, "stablecoins_1d": 2590}}

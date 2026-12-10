@@ -71,6 +71,10 @@ class DataAccess:
     def funding(self, symbol="BTCUSDT", asof_ms=None):
         return self._read("funding", symbol, asof_ms)
 
+    def table(self, kind, symbol, asof_ms=None):
+        """其他種類的清理後資料（第 3 輪起）：同樣受期末考上鎖與資料終點限制。"""
+        return self._read(kind, symbol, asof_ms)
+
 
 def as_of(df: pd.DataFrame, t_ms: int) -> pd.DataFrame:
     """只留下在時點 t 已經可得的資料。"""
