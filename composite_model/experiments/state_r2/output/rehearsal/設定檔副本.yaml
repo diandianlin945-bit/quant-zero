@@ -1,0 +1,57 @@
+# 狀態層第 2 輪（事前登記 2026-12-10）設定檔。日期、參數、亂數種子全部在這裡；同設定檔重跑結果必須完全相同。
+spec_id: state-r2
+symbol: BTCUSDT
+foundation: v1.1                 # 套用修補層、視窗容許缺漏、延遲測試新規則
+holdout_start: "2025-01-08"      # 期末考：全程上鎖，不讀
+seed: 20261210
+
+rounds:                          # 逐年前推；訓練起點＝特徵全部可用的第一天（程式算出，寫進輸出）
+  - {name: "一", train_end: "2021-12-24", test: ["2022-01-01", "2022-12-31"]}
+  - {name: "二", train_end: "2022-12-24", test: ["2023-01-01", "2023-12-31"]}
+  - {name: "三", train_end: "2023-12-24", test: ["2024-01-01", "2024-12-31"]}
+
+features:
+  trend_hours: 72
+  short_hours: 24
+  long_hours: 720
+  funding_count: 21
+  tbi_hours: [24, 72]            # 主動買賣量差
+  rank_hours: 4320               # 180 天
+  rank_min_frac: 0.9             # 標準化視窗維持 ≥ 90%
+  z_clip: 3.0
+
+methods:                         # 代號: [種類, 狀態數, 特徵組]
+  m1: [rule, 4, F1]
+  m2: [hmm, 3, F1]
+  m3: [gmm, 4, F1]
+  m4: [hmm, 3, F2]
+  m5: [gmm, 4, F2]
+n_init: 20
+min_run_hours: 3
+
+ruler_a:
+  fwd_hours: 24
+  ref_fwd_hours: 72
+  n_boot: 5000
+  alpha: 0.05
+  min_hours_per_year: 24         # 某年某狀態少於這個時數，該年的方向一致性記為「不一致」
+
+ruler_b:
+  band: 0.1
+  cap: 2.0
+  vol_hours: 720                 # 乙一：過去 30 天實現波動
+
+ruler_c:
+  trend_hours_main: 168
+  trend_hours_robust: [72, 720]
+  table_min_hours: 500
+  n_random: 1000
+
+leakcheck:
+  n_truncation_points: 200
+  n_truncation_points_states: 60
+  n_shuffles: 10
+
+rehearsal_rounds:                # 彩排：只用正式第一回合的訓練資料（2021 年底以前），只確認程式能跑、檢查會過，不作任何結論
+  - {name: "彩一", train_end: "2020-12-24", test: ["2021-01-01", "2021-06-30"]}
+  - {name: "彩二", train_end: "2021-06-23", test: ["2021-07-01", "2021-12-24"]}
