@@ -1,0 +1,19 @@
+2026-12-10T09:27:06.378Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/state_r1_v2/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-10T09:27:07.725Z 上鎖資料到 2025-01-07 23:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-10T09:27:08.565Z 狀態與凍結版一致：True
+2026-12-10T09:27:08.909Z 替代尺 A 扣成本版與凍結數字一致：{'opt1': True, 'opt2': True, 'opt3': True}
+2026-12-10T09:27:19.652Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/state_r1_v2/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-10T09:27:20.029Z 上鎖資料到 2025-01-07 23:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-10T09:27:20.819Z 狀態與凍結版一致：True
+2026-12-10T09:27:21.105Z 替代尺 A 扣成本版與凍結數字一致：{'opt1': True, 'opt2': True, 'opt3': True}
+2026-12-10T09:27:23.074Z 寫出 補報結果.json
+2026-12-10T09:31:01.246Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/state_r1_v2/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-10T09:31:01.653Z 上鎖資料到 2025-01-07 23:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-10T09:31:02.640Z 狀態與凍結版一致：True
+2026-12-10T09:31:03.062Z 替代尺 A 扣成本版與凍結數字一致：{'opt1': True, 'opt2': True, 'opt3': True}
+2026-12-10T09:31:05.716Z 寫出 補報結果.json
+2026-12-10T09:34:36.124Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/state_r1_v2/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-10T09:34:36.542Z 上鎖資料到 2025-01-07 23:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-10T09:34:37.370Z 狀態與凍結版一致：True
+2026-12-10T09:34:37.695Z 替代尺 A 扣成本版與凍結數字一致：{'opt1': True, 'opt2': True, 'opt3': True}
+2026-12-10T09:34:40.435Z 寫出 補報結果.json

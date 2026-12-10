@@ -2,3 +2,4 @@ acceptance/output/
 __pycache__/
 *.pyc
 .pytest_cache/
+data/cache/

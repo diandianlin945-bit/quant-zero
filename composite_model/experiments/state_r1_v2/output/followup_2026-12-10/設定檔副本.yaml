@@ -1,0 +1,42 @@
+# 狀態層第 1 輪（事前登記 v2）設定檔。日期、參數、亂數種子全部在這裡；同設定檔重跑結果必須完全相同。
+spec_id: state-r1-v2
+symbol: BTCUSDT
+periods:                      # 日期皆含當日（UTC）；段與段之間各空 7 天
+  dev:  ["2020-01-01", "2023-12-31"]
+  val:  ["2024-01-08", "2024-12-31"]
+  test: ["2025-01-08", "2026-11-30"]
+seed: 20261210
+
+features:
+  trend_hours: 72
+  short_hours: 24
+  long_hours: 720
+  funding_count: 21
+  rank_hours: 4320            # 180 天
+  rank_min_frac: 0.9          # 180 天內可用資料不足 90% → 不可用
+  z_clip: 3.0
+
+methods:
+  main:   {opt1: [rule, 4], opt2: [hmm, 3], opt3: [gmm, 4]}
+  robust: {hmm2: [hmm, 2], hmm4: [hmm, 4], gmm3: [gmm, 3], gmm5: [gmm, 5]}
+n_init: 20                    # 20 組不同起始值取概似度最高者
+min_run_hours: 3              # 新狀態需連續 3 小時才算切換
+
+strategies:
+  main: {trend: 72, rev: 24}
+  robust:                     # 穩健性版本：一次只換一個打法
+    - {trend: 24, rev: 24}
+    - {trend: 168, rev: 24}
+    - {trend: 72, rev: 6}
+    - {trend: 72, rev: 72}
+
+rulers:
+  fwd_hours: 24
+  table_min_hours: 500
+  min_state_hours_test: 300
+  min_duration_median: 6
+
+leakcheck:
+  n_truncation_points: 200
+  n_truncation_points_states: 60
+  n_shuffles: 10
