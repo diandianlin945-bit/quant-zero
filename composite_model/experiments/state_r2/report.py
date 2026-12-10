@@ -146,7 +146,7 @@ def main(stage):
         w(f"| {NAME[m]} | {f2(b['vs_z1']['diff'])} {ci(b['vs_z1']['ci95'])} | {f2(b['vs_z0']['diff'])} {ci(b['vs_z0']['ci95'])} | **{b['verdict']}** |")
     w(f"| 乙一對乙零（簡單做法本身有沒有用） | — | {f2(z1['diff'])} {ci(z1['ci95'])} | {'點估計較高' if z1['diff'] > 0 else '點估計沒有較高'} |")
     w("")
-    w("分年的年化報酬與最大回落：")
+    w("分年的報酬與最大回落：")
     w("")
     w("| 對象 | " + " | ".join(f"{y} 報酬／回落" for y in years) + " |")
     w("|---|" + "---|" * len(years))
@@ -179,7 +179,7 @@ def main(stage):
         w(f"| {NAME[m]} | {f2(c['vs_trend']['diff'])} {ci(c['vs_trend']['ci95'])} | {f2(c['random_half']['q95'])}／{f2(c['random_half']['median'])} "
           f"| {pct(c['random_half']['share_below_switch'])} | {f2(c['random_matched']['q95'])} | {f2(c['random_half_iid']['q95'])} | **{c['verdict']}** |")
     w("")
-    w("分年的年化報酬與最大回落：")
+    w("分年的報酬與最大回落：")
     w("")
     w("| 對象 | " + " | ".join(f"{y} 報酬／回落" for y in years) + " |")
     w("|---|" + "---|" * len(years))
