@@ -19,6 +19,10 @@ KINDS = {
     "premium_1m": ("futures/um/monthly/premiumIndexKlines/{s}/1m", "{s}-1m-{p}.zip", "M", RAW_LARGE),
     "spot_klines_1h": ("spot/monthly/klines/{s}/1h", "{s}-1h-{p}.zip", "M", RAW),
     "um_klines_1h": ("futures/um/monthly/klines/{s}/1h", "{s}-1h-{p}.zip", "M", RAW_LARGE),
+    # 第 4 輪起：其他幣的持倉量 / 多空比、資金費率、現貨 K 線（體積大，不進版本庫，另存校驗碼清單）
+    "metrics_multi": ("futures/um/daily/metrics/{s}", "{s}-metrics-{p}.zip", "D", RAW_LARGE),
+    "funding_multi": ("futures/um/monthly/fundingRate/{s}", "{s}-fundingRate-{p}.zip", "M", RAW_LARGE),
+    "spot_klines_1h_multi": ("spot/monthly/klines/{s}/1h", "{s}-1h-{p}.zip", "M", RAW_LARGE),
 }
 
 
