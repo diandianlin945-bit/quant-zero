@@ -1,0 +1,43 @@
+# 第 5 輪｜把散戶多空比變成一條簡單規則（事前登記 2026-12-11）設定檔。同設定檔重跑結果必須完全相同。
+spec_id: rule-r5
+foundation: v1.1
+holdout_start: "2025-01-08"      # 期末考：本輪不讀
+data_end: "2025-01-01"           # 資料只讀到 2024-12-31 為止
+seed: 20261212
+
+features:                        # L 的定義同第 3、4 輪
+  tbi_hours: 24
+  rank_hours: 4320
+  rank_min_frac: 0.9
+  metrics_max_age_minutes: 60
+
+signal:
+  read_hour_utc: 4               # 每天 04:00 UTC 讀一次
+  max_missing_days: 3            # 連續 3 天讀不到 → 空手
+
+rules:                           # 百分位以 0 ～ 1 表示
+  hi: 0.80                       # R1 / R2：L 百分位 ≥ 80 → 空手（R1）/ 做空（R2）
+  lo: 0.20                       # R2：L 百分位 ≤ 20 → 做多
+  hysteresis: 0.05               # 回到 75 以下 / 25 以上才出場
+  r3_band: 0.2                   # R3：與現有部位相差超過 0.2 才調整
+
+periods:
+  A: ["2021-02-01", "2021-12-31"]     # 甲段
+  B: ["2023-01-01", "2023-12-31"]     # 乙段
+  C: ["2024-01-01", "2024-12-31"]     # 丙段
+  y2022: ["2022-01-01", "2022-12-31"] # 只報數字（實際只有 L 排得出名次的部分有部位）
+
+screen:
+  max_failed_cells: 1
+  random_n: 1000
+  random_pct: 90
+  max_trades_per_year: 60
+
+reference:
+  read_hours: [12, 20]
+  thresholds: [[0.70, 0.30], [0.90, 0.10]]
+
+leakcheck:
+  n_truncation_points: 200
+  n_shuffles: 20
+  delay_days: 1
