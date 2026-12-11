@@ -1,0 +1,862 @@
+{
+ "coins": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "XRPUSDT",
+  "BNBUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "SOLUSDT",
+  "1000SHIBUSDT",
+  "DOTUSDT",
+  "LTCUSDT",
+  "MATICUSDT"
+ ],
+ "data_end": "2026-12-01 00:00:00",
+ "frozen_params": {
+  "features": {
+   "metrics_max_age_minutes": 60,
+   "rank_hours": 4320,
+   "rank_min_frac": 0.9,
+   "tbi_hours": 24
+  },
+  "rules": {
+   "hi": 0.8,
+   "hysteresis": 0.05,
+   "lo": 0.2,
+   "r3_band": 0.2
+  },
+  "signal": {
+   "max_missing_days": 3,
+   "read_hour_utc": 4
+  }
+ },
+ "holdout_reads": 1,
+ "item1_ret24": {
+  "btc": {
+   "diff": -0.002382613322978334,
+   "hours": [
+    3142,
+    2849,
+    2921,
+    3107,
+    4565
+   ],
+   "hours_total": 16584,
+   "hours_with_L": 16584,
+   "means": [
+    0.0013684761246225002,
+    0.0005065423553414932,
+    -0.0013963309769505427,
+    -0.001378430976268168,
+    -0.001014137198355834
+   ],
+   "n_items": 1,
+   "n_weeks": 99,
+   "null_sd": 0.0022223846086135155,
+   "p_one_sided": 0.1259748050389922,
+   "p_two_sided": 0.27794441111777646,
+   "per_item": [
+    -0.002382613322978334
+   ]
+  },
+  "horizon_hours": 24,
+  "parts": {
+   "p1": {
+    "btc_diff": -0.00207382650041621,
+    "btc_hours_bottom": 1685,
+    "btc_hours_top": 2874,
+    "ten_coin_avg_diff": -0.0036367863172633665,
+    "ten_coin_n": 9
+   },
+   "p2": {
+    "btc_diff": -0.0038617151498308955,
+    "btc_hours_bottom": 1457,
+    "btc_hours_top": 1684,
+    "ten_coin_avg_diff": -0.004958218188084425,
+    "ten_coin_n": 9
+   }
+  },
+  "ten_coins": {
+   "coverage": {
+    "1000SHIBUSDT": 16584,
+    "ADAUSDT": 16584,
+    "BNBUSDT": 16584,
+    "DOGEUSDT": 16584,
+    "DOTUSDT": 16584,
+    "ETHUSDT": 16584,
+    "LTCUSDT": 16584,
+    "MATICUSDT": 0,
+    "SOLUSDT": 16584,
+    "XRPUSDT": 16584
+   },
+   "diff": -0.004246255889329686,
+   "n_items": 9,
+   "n_weeks": 99,
+   "null_sd": 0.001890577313496657,
+   "p_one_sided": 0.013997200559888023,
+   "p_two_sided": 0.026394721055788842,
+   "per_coin": {
+    "1000SHIBUSDT": -0.005499066011992056,
+    "ADAUSDT": -0.003983836418275951,
+    "BNBUSDT": -0.0014111238963531085,
+    "DOGEUSDT": -0.006282559150282807,
+    "DOTUSDT": -0.0034271310714346502,
+    "ETHUSDT": -0.005577310977636286,
+    "LTCUSDT": 0.0008002594985156528,
+    "MATICUSDT": null,
+    "SOLUSDT": -0.007503566311870242,
+    "XRPUSDT": -0.005331968664637718
+   }
+  }
+ },
+ "items_computed": [
+  "項目一：BTC 上 L 百分位最高組 − 最低組的接下來 24 小時報酬（單尾檢定）",
+  "項目二：R1 對一直持有 1 倍多單（BTC；扣成本、成本加倍）",
+  "參考 1：項目一在固定名單 10 個幣上的平均差距與逐幣方向",
+  "參考 2：R1 在 10 幣組合上對一直持有（扣成本、成本加倍）",
+  "參考 3：R1 與一直持有的年化報酬、最大回落、在場時間比例、交易次數（BTC 與 10 幣組合）",
+  "參考 4：分年的項目一差距與 R1 對一直持有的夏普值差",
+  "參考 5：R1 相對隨機空手版本的百分位",
+  "參考 6：接下來 72 小時報酬版本的項目一"
+ ],
+ "part_names": {
+  "p1": "2025 年",
+  "p2": "2026 年（至 11-30）"
+ },
+ "parts": {
+  "p1": [
+   "2025-01-08",
+   "2025-12-31"
+  ],
+  "p2": [
+   "2026-01-01",
+   "2026-11-30"
+  ]
+ },
+ "period": [
+  "2025-01-08",
+  "2026-11-30"
+ ],
+ "ref_ret72": {
+  "btc": {
+   "diff": -0.010208751296908035,
+   "hours": [
+    3142,
+    2849,
+    2921,
+    3107,
+    4517
+   ],
+   "hours_total": 16536,
+   "hours_with_L": 16536,
+   "means": [
+    0.005887728818649324,
+    -0.0030210523565991896,
+    -0.0013002683829136114,
+    -0.002620218421946944,
+    -0.00432102247825871
+   ],
+   "n_items": 1,
+   "n_weeks": 99,
+   "null_sd": 0.0059518781856355875,
+   "p_one_sided": 0.038992201559688064,
+   "p_two_sided": 0.08518296340731854,
+   "per_item": [
+    -0.010208751296908035
+   ]
+  },
+  "horizon_hours": 72,
+  "parts": {
+   "p1": {
+    "btc_diff": -0.008893481550172277,
+    "btc_hours_bottom": 1685,
+    "btc_hours_top": 2845,
+    "ten_coin_avg_diff": -0.009212708212926229,
+    "ten_coin_n": 9
+   },
+   "p2": {
+    "btc_diff": -0.014140358264829435,
+    "btc_hours_bottom": 1457,
+    "btc_hours_top": 1636,
+    "ten_coin_avg_diff": -0.00909046145997585,
+    "ten_coin_n": 9
+   }
+  },
+  "ten_coins": {
+   "coverage": {
+    "1000SHIBUSDT": 16536,
+    "ADAUSDT": 16536,
+    "BNBUSDT": 16536,
+    "DOGEUSDT": 16536,
+    "DOTUSDT": 16536,
+    "ETHUSDT": 16536,
+    "LTCUSDT": 16536,
+    "MATICUSDT": 0,
+    "SOLUSDT": 16536,
+    "XRPUSDT": 16536
+   },
+   "diff": -0.009308935127313463,
+   "n_items": 9,
+   "n_weeks": 99,
+   "null_sd": 0.004653353483714655,
+   "p_one_sided": 0.02419516096780644,
+   "p_two_sided": 0.047590481903619274,
+   "per_coin": {
+    "1000SHIBUSDT": -0.011346467937567425,
+    "ADAUSDT": -0.011893116950117133,
+    "BNBUSDT": -0.004025308741244132,
+    "DOGEUSDT": -0.015275857909376038,
+    "DOTUSDT": -0.006342599366075709,
+    "ETHUSDT": -0.018062991049295252,
+    "LTCUSDT": 0.008170371405660707,
+    "MATICUSDT": null,
+    "SOLUSDT": -0.018026593226191125,
+    "XRPUSDT": -0.006977852371615068
+   }
+  }
+ },
+ "rule": {
+  "activity": {
+   "H": {
+    "BTC": {
+     "avg_hold_days": 11.642857142857142,
+     "days": 692,
+     "days_without_signal": 0,
+     "time_in_market": 0.7066473988439307,
+     "trades": 83,
+     "trades_per_year": 43.778901734104046
+    },
+    "P10": {
+     "avg_hold_days": 17.450709226992558,
+     "days_without_signal": 0.0,
+     "n_coins": 9,
+     "time_in_market": 0.8007385998715478,
+     "trades": 67.66666666666667,
+     "trades_per_year": 35.69123314065511
+    },
+    "per_coin": {
+     "1000SHIBUSDT": {
+      "avg_hold_days": 22.62962962962963,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.8829479768786127,
+      "trades": 53,
+      "trades_per_year": 27.955202312138727
+     },
+     "ADAUSDT": {
+      "avg_hold_days": 15.342105263157896,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.8424855491329479,
+      "trades": 75,
+      "trades_per_year": 39.559248554913296
+     },
+     "BNBUSDT": {
+      "avg_hold_days": 22.666666666666668,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.7861271676300579,
+      "trades": 48,
+      "trades_per_year": 25.31791907514451
+     },
+     "BTCUSDT": {
+      "avg_hold_days": 11.642857142857142,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.7066473988439307,
+      "trades": 83,
+      "trades_per_year": 43.778901734104046
+     },
+     "DOGEUSDT": {
+      "avg_hold_days": 17.5,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.8092485549132948,
+      "trades": 64,
+      "trades_per_year": 33.75722543352601
+     },
+     "DOTUSDT": {
+      "avg_hold_days": 23.28,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.8410404624277457,
+      "trades": 49,
+      "trades_per_year": 25.845375722543352
+     },
+     "ETHUSDT": {
+      "avg_hold_days": 10.954545454545455,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.6965317919075145,
+      "trades": 88,
+      "trades_per_year": 46.41618497109827
+     },
+     "LTCUSDT": {
+      "avg_hold_days": 10.339622641509434,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.791907514450867,
+      "trades": 106,
+      "trades_per_year": 55.910404624277454
+     },
+     "MATICUSDT": null,
+     "SOLUSDT": {
+      "avg_hold_days": 18.137931034482758,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.7601156069364162,
+      "trades": 59,
+      "trades_per_year": 31.11994219653179
+     },
+     "XRPUSDT": {
+      "avg_hold_days": 16.205882352941178,
+      "days": 692,
+      "days_without_signal": 0,
+      "time_in_market": 0.796242774566474,
+      "trades": 67,
+      "trades_per_year": 35.339595375722546
+     }
+    }
+   },
+   "p1": {
+    "BTC": {
+     "avg_hold_days": 8.76923076923077,
+     "days": 358,
+     "days_without_signal": 0,
+     "time_in_market": 0.6368715083798883,
+     "trades": 50,
+     "trades_per_year": 50.977653631284916
+    },
+    "P10": {
+     "avg_hold_days": 16.40976457198694,
+     "days_without_signal": 0.0,
+     "n_coins": 9,
+     "time_in_market": 0.7908131595282434,
+     "trades": 37.0,
+     "trades_per_year": 37.72346368715084
+    },
+    "per_coin": {
+     "1000SHIBUSDT": {
+      "avg_hold_days": 22.214285714285715,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.8687150837988827,
+      "trades": 27,
+      "trades_per_year": 27.527932960893857
+     },
+     "ADAUSDT": {
+      "avg_hold_days": 12.416666666666666,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.8324022346368715,
+      "trades": 46,
+      "trades_per_year": 46.899441340782126
+     },
+     "BNBUSDT": {
+      "avg_hold_days": 18.428571428571427,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.7206703910614525,
+      "trades": 28,
+      "trades_per_year": 28.547486033519554
+     },
+     "BTCUSDT": {
+      "avg_hold_days": 8.76923076923077,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.6368715083798883,
+      "trades": 50,
+      "trades_per_year": 50.977653631284916
+     },
+     "DOGEUSDT": {
+      "avg_hold_days": 17.58823529411765,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.835195530726257,
+      "trades": 34,
+      "trades_per_year": 34.66480446927375
+     },
+     "DOTUSDT": {
+      "avg_hold_days": 25.083333333333332,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.840782122905028,
+      "trades": 23,
+      "trades_per_year": 23.449720670391063
+     },
+     "ETHUSDT": {
+      "avg_hold_days": 13.947368421052632,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.7402234636871509,
+      "trades": 38,
+      "trades_per_year": 38.74301675977654
+     },
+     "LTCUSDT": {
+      "avg_hold_days": 9.433333333333334,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.7905027932960894,
+      "trades": 61,
+      "trades_per_year": 62.1927374301676
+     },
+     "MATICUSDT": null,
+     "SOLUSDT": {
+      "avg_hold_days": 10.826086956521738,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.6955307262569832,
+      "trades": 46,
+      "trades_per_year": 46.899441340782126
+     },
+     "XRPUSDT": {
+      "avg_hold_days": 17.75,
+      "days": 358,
+      "days_without_signal": 0,
+      "time_in_market": 0.7932960893854749,
+      "trades": 30,
+      "trades_per_year": 30.58659217877095
+     }
+    }
+   },
+   "p2": {
+    "BTC": {
+     "avg_hold_days": 16.3125,
+     "days": 334,
+     "days_without_signal": 0,
+     "time_in_market": 0.781437125748503,
+     "trades": 33,
+     "trades_per_year": 36.06287425149701
+    },
+    "P10": {
+     "avg_hold_days": 20.40893255295429,
+     "days_without_signal": 0.0,
+     "n_coins": 9,
+     "time_in_market": 0.811377245508982,
+     "trades": 30.666666666666668,
+     "trades_per_year": 33.51297405189621
+    },
+    "per_coin": {
+     "1000SHIBUSDT": {
+      "avg_hold_days": 21.428571428571427,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.8982035928143712,
+      "trades": 26,
+      "trades_per_year": 28.41317365269461
+     },
+     "ADAUSDT": {
+      "avg_hold_days": 19.0,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.8532934131736527,
+      "trades": 29,
+      "trades_per_year": 31.691616766467064
+     },
+     "BNBUSDT": {
+      "avg_hold_days": 26.0,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.8562874251497006,
+      "trades": 20,
+      "trades_per_year": 21.8562874251497
+     },
+     "BTCUSDT": {
+      "avg_hold_days": 16.3125,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.781437125748503,
+      "trades": 33,
+      "trades_per_year": 36.06287425149701
+     },
+     "DOGEUSDT": {
+      "avg_hold_days": 16.3125,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.781437125748503,
+      "trades": 30,
+      "trades_per_year": 32.78443113772455
+     },
+     "DOTUSDT": {
+      "avg_hold_days": 20.071428571428573,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.8413173652694611,
+      "trades": 26,
+      "trades_per_year": 28.41317365269461
+     },
+     "ETHUSDT": {
+      "avg_hold_days": 8.346153846153847,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.6497005988023952,
+      "trades": 50,
+      "trades_per_year": 54.64071856287425
+     },
+     "LTCUSDT": {
+      "avg_hold_days": 11.521739130434783,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.7934131736526946,
+      "trades": 45,
+      "trades_per_year": 49.17664670658682
+     },
+     "MATICUSDT": null,
+     "SOLUSDT": {
+      "avg_hold_days": 46.166666666666664,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.8293413173652695,
+      "trades": 13,
+      "trades_per_year": 14.206586826347305
+     },
+     "XRPUSDT": {
+      "avg_hold_days": 14.833333333333334,
+      "days": 334,
+      "days_without_signal": 0,
+      "time_in_market": 0.7994011976047904,
+      "trades": 37,
+      "trades_per_year": 40.43413173652694
+     }
+    }
+   }
+  },
+  "diff": {
+   "BTC": {
+    "H": {
+     "cost_x1": {
+      "a": -0.48501726557275787,
+      "b": -0.46153299008660503,
+      "ci95": [
+       -0.9791879956504591,
+       0.9376567427168702
+      ],
+      "diff": -0.02348427548615284,
+      "n_weeks": 99
+     },
+     "cost_x2": {
+      "a": -0.5732648805483259,
+      "b": -0.46153299008660503,
+      "ci95": [
+       -1.085108136620722,
+       0.8430709483010438
+      ],
+      "diff": -0.11173189046172088,
+      "n_weeks": 99
+     }
+    },
+    "p1": {
+     "cost_x1": {
+      "a": -1.0929111677185963,
+      "b": -0.12110511183593578,
+      "ci95": [
+       -2.3654412739112014,
+       0.39642437281542015
+      ],
+      "diff": -0.9718060558826606,
+      "n_weeks": 52
+     },
+     "cost_x2": {
+      "a": -1.2026916660144005,
+      "b": -0.12110511183593578,
+      "ci95": [
+       -2.487840616852423,
+       0.3028317015109939
+      ],
+      "diff": -1.0815865541784646,
+      "n_weeks": 52
+     }
+    },
+    "p2": {
+     "cost_x1": {
+      "a": 0.08469518099606281,
+      "b": -0.833518393464928,
+      "ci95": [
+       -0.09927740713139699,
+       2.0669508213648706
+      ],
+      "diff": 0.9182135744609907,
+      "n_weeks": 48
+     },
+     "cost_x2": {
+      "a": 0.016398561142602595,
+      "b": -0.833518393464928,
+      "ci95": [
+       -0.1734248713584386,
+       1.9926854375478344
+      ],
+      "diff": 0.8499169546075306,
+      "n_weeks": 48
+     }
+    }
+   },
+   "P10": {
+    "H": {
+     "cost_x1": {
+      "a": -0.20416267993268936,
+      "b": -0.6199172707664641,
+      "ci95": [
+       0.08239714267929266,
+       0.7454165829719249
+      ],
+      "diff": 0.41575459083377475,
+      "n_weeks": 99
+     },
+     "cost_x2": {
+      "a": -0.2516167122452673,
+      "b": -0.6199172707664641,
+      "ci95": [
+       0.03467353963532379,
+       0.6973697254311373
+      ],
+      "diff": 0.36830055852119675,
+      "n_weeks": 99
+     }
+    },
+    "p1": {
+     "cost_x1": {
+      "a": -0.1519164191081957,
+      "b": -0.40579694379427633,
+      "ci95": [
+       -0.2122352598046239,
+       0.7290434163796146
+      ],
+      "diff": 0.25388052468608063,
+      "n_weeks": 52
+     },
+     "cost_x2": {
+      "a": -0.19739301974935916,
+      "b": -0.40579694379427633,
+      "ci95": [
+       -0.2581774975396068,
+       0.6849390316695217
+      ],
+      "diff": 0.20840392404491717,
+      "n_weeks": 52
+     }
+    },
+    "p2": {
+     "cost_x1": {
+      "a": -0.27774775300349,
+      "b": -0.9362018375490784,
+      "ci95": [
+       0.21790368065279384,
+       1.0875720334967496
+      ],
+      "diff": 0.6584540845455884,
+      "n_weeks": 48
+     },
+     "cost_x2": {
+      "a": -0.3285880507601949,
+      "b": -0.9362018375490784,
+      "ci95": [
+       0.1674222156991018,
+       1.0381669221669547
+      ],
+      "diff": 0.6076137867888834,
+      "n_weeks": 48
+     }
+    }
+   }
+  },
+  "perf": {
+   "HOLD": {
+    "BTC": {
+     "H": {
+      "ann_return": -0.20383181853685176,
+      "ann_return_cost_x2": -0.20383181853685176,
+      "ann_vol": 0.44164084239916074,
+      "hours": 16607,
+      "max_drawdown": -0.5745650199854301,
+      "max_drawdown_cost_x2": -0.5745650199854301,
+      "sharpe": -0.46153299008660503,
+      "sharpe_cost_x2": -0.46153299008660503,
+      "sharpe_gross": -0.3656720229334479,
+      "total_return": -0.4352457398445827
+     },
+     "p1": {
+      "ann_return": -0.05397241267868565,
+      "ann_return_cost_x2": -0.05397241267868565,
+      "ann_vol": 0.4456658506026028,
+      "hours": 8592,
+      "max_drawdown": -0.3512054222490696,
+      "max_drawdown_cost_x2": -0.3512054222490696,
+      "sharpe": -0.12110511183593578,
+      "sharpe_cost_x2": -0.12110511183593578,
+      "sharpe_gross": -0.008157292267752157,
+      "total_return": -0.13963555869111588
+     },
+     "p2": {
+      "ann_return": -0.36447960582735267,
+      "ann_return_cost_x2": -0.36447960582735267,
+      "ann_vol": 0.4372784196305669,
+      "hours": 8015,
+      "max_drawdown": -0.44404487579044893,
+      "max_drawdown_cost_x2": -0.44404487579044893,
+      "sharpe": -0.833518393464928,
+      "sharpe_cost_x2": -0.833518393464928,
+      "sharpe_gross": -0.7562468262650068,
+      "total_return": -0.34358716720527904
+     }
+    },
+    "P10": {
+     "H": {
+      "ann_return": -0.3686738766508689,
+      "ann_return_cost_x2": -0.3686738766508689,
+      "ann_vol": 0.594714640221334,
+      "hours": 16608,
+      "max_drawdown": -0.7148786023231364,
+      "max_drawdown_cost_x2": -0.7148786023231364,
+      "sharpe": -0.6199172707664641,
+      "sharpe_cost_x2": -0.6199172707664641,
+      "sharpe_gross": -0.5940415499340298,
+      "total_return": -0.644839569848652
+     },
+     "p1": {
+      "ann_return": -0.2706175350837474,
+      "ann_return_cost_x2": -0.2706175350837474,
+      "ann_vol": 0.666879184829298,
+      "hours": 8592,
+      "max_drawdown": -0.4925431203293903,
+      "max_drawdown_cost_x2": -0.4925431203293903,
+      "sharpe": -0.40579694379427633,
+      "sharpe_cost_x2": -0.40579694379427633,
+      "sharpe_gross": -0.3744310331517508,
+      "total_return": -0.3838549799580102
+     },
+     "p2": {
+      "ann_return": -0.4737761828814966,
+      "ann_return_cost_x2": -0.4737761828814966,
+      "ann_vol": 0.5060620091515896,
+      "hours": 8016,
+      "max_drawdown": -0.5503459643521238,
+      "max_drawdown_cost_x2": -0.5503459643521238,
+      "sharpe": -0.9362018375490784,
+      "sharpe_cost_x2": -0.9362018375490784,
+      "sharpe_gross": -0.9174691719493105,
+      "total_return": -0.4235765629865207
+     }
+    }
+   },
+   "R1": {
+    "BTC": {
+     "H": {
+      "ann_return": -0.16828585348392106,
+      "ann_return_cost_x2": -0.19893293001791276,
+      "ann_vol": 0.3469687894207064,
+      "hours": 16607,
+      "max_drawdown": -0.5149250424331848,
+      "max_drawdown_cost_x2": -0.5361873004119495,
+      "sharpe": -0.48501726557275787,
+      "sharpe_cost_x2": -0.5732648805483259,
+      "sharpe_gross": -0.3160642980835526,
+      "total_return": -0.3515852419176496
+     },
+     "p1": {
+      "ann_return": -0.35447763642609903,
+      "ann_return_cost_x2": -0.3901619939679985,
+      "ann_vol": 0.324342587848247,
+      "hours": 8592,
+      "max_drawdown": -0.44488947013493363,
+      "max_drawdown_cost_x2": -0.45490976472660993,
+      "sharpe": -1.0929111677185963,
+      "sharpe_cost_x2": -1.2026916660144005,
+      "sharpe_gross": -0.8801350000402137,
+      "total_return": -0.32928101201513293
+     },
+     "p2": {
+      "ann_return": 0.0313098793968266,
+      "ann_return_cost_x2": 0.006062717824774218,
+      "ann_vol": 0.36967722400028985,
+      "hours": 8015,
+      "max_drawdown": -0.28318909938965664,
+      "max_drawdown_cost_x2": -0.2831890993896592,
+      "sharpe": 0.08469518099606281,
+      "sharpe_cost_x2": 0.016398561142602595,
+      "sharpe_gross": 0.21306930934511986,
+      "total_return": -0.03325420973920157
+     }
+    },
+    "P10": {
+     "H": {
+      "ann_return": -0.09674266364729359,
+      "ann_return_cost_x2": -0.1192281405259063,
+      "ann_vol": 0.47385087068404863,
+      "hours": 16608,
+      "max_drawdown": -0.4918238410367761,
+      "max_drawdown_cost_x2": -0.5020701774288127,
+      "sharpe": -0.20416267993268936,
+      "sharpe_cost_x2": -0.2516167122452673,
+      "sharpe_gross": -0.1358596282732346,
+      "total_return": -0.32724964805738
+     },
+     "p1": {
+      "ann_return": -0.0793958212355311,
+      "ann_return_cost_x2": -0.10316160335843608,
+      "ann_vol": 0.5226283090505508,
+      "hours": 8592,
+      "max_drawdown": -0.38677618111410395,
+      "max_drawdown_cost_x2": -0.39003171222604827,
+      "sharpe": -0.1519164191081957,
+      "sharpe_cost_x2": -0.19739301974935916,
+      "sharpe_gross": -0.07760787835537179,
+      "total_return": -0.1909492168814625
+     },
+     "p2": {
+      "ann_return": -0.11533598575331434,
+      "ann_return_cost_x2": -0.13644915940600888,
+      "ann_vol": 0.4152544332261982,
+      "hours": 8016,
+      "max_drawdown": -0.360228987708745,
+      "max_drawdown_cost_x2": -0.3650923975485042,
+      "sharpe": -0.27774775300349,
+      "sharpe_cost_x2": -0.3285880507601949,
+      "sharpe_gross": -0.21650550083679782,
+      "total_return": -0.168469562133713
+     }
+    }
+   }
+  },
+  "random_flat": {
+   "BTC": {
+    "actual": -0.48501726557275787,
+    "days": 692,
+    "median": -0.492701417899053,
+    "n": 1000,
+    "p10": -0.9614356123400194,
+    "p90": 0.03444110119967858,
+    "share_below_actual": 0.502
+   },
+   "P10": {
+    "actual": -0.20416267993268936,
+    "days": 692,
+    "median": -0.6706275134698492,
+    "n": 1000,
+    "p10": -0.9017287809661032,
+    "p90": -0.43926448811040747,
+    "share_below_actual": 0.997
+   }
+  },
+  "signal_days": {}
+ },
+ "stage": "final",
+ "verdict": {
+  "item1": false,
+  "item2": false,
+  "item2_cost_x1": false,
+  "item2_cost_x2": false,
+  "verdict": "未通過"
+ },
+ "versions": {
+  "PyYAML": "6.0.3",
+  "hmmlearn": "0.3.3",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "python": "3.13.18",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1"
+ }
+}

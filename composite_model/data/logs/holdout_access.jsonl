@@ -16,3 +16,6 @@
 {"logged_at_utc": "2026-12-11T21:28:32.858Z", "spec_id": "holdout-r1-示範", "granted": false, "reason": "指令不符"}
 {"logged_at_utc": "2026-12-11T21:29:04.925Z", "spec_id": "holdout-r1-示範", "granted": false, "reason": "指令不符"}
 {"logged_at_utc": "2026-12-11T21:29:17.539Z", "spec_id": "holdout-r1-示範", "granted": false, "reason": "指令不符"}
+{"logged_at_utc": "2026-12-11T21:29:38.767Z", "spec_id": "holdout-r1", "granted": true, "read_no": 1, "holdout_start": "2025-01-08 00:00:00", "argv": ["/home/user/quant-zero/composite_model/experiments/holdout_r1/run.py", "final", "UNLOCK-HOLDOUT holdout-r1"]}
+{"logged_at_utc": "2026-12-11T21:29:45.392Z", "spec_id": "holdout-r1", "granted": false, "reason": "讀取完成，重新上鎖", "items_computed": ["項目一：BTC 上 L 百分位最高組 − 最低組的接下來 24 小時報酬（單尾檢定）", "項目二：R1 對一直持有 1 倍多單（BTC；扣成本、成本加倍）", "參考 1：項目一在固定名單 10 個幣上的平均差距與逐幣方向", "參考 2：R1 在 10 幣組合上對一直持有（扣成本、成本加倍）", "參考 3：R1 與一直持有的年化報酬、最大回落、在場時間比例、交易次數（BTC 與 10 幣組合）", "參考 4：分年的項目一差距與 R1 對一直持有的夏普值差", "參考 5：R1 相對隨機空手版本的百分位", "參考 6：接下來 72 小時報酬版本的項目一"]}
+{"logged_at_utc": "2026-12-11T21:30:49.555Z", "spec_id": "holdout-r1", "granted": false, "reason": "已讀過 1 次，超過上限 1"}
