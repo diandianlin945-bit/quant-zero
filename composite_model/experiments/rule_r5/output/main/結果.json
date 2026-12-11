@@ -1,0 +1,1662 @@
+{
+ "availability": {
+  "1000SHIBUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "ADAUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "BNBUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "BTCUSDT": {
+   "first_signal": "2021-02-10 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "DOGEUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "DOTUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "ETHUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "LTCUSDT": {
+   "first_signal": "2022-07-06 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "MATICUSDT": {
+   "first_signal": "2022-07-01 04:00:05",
+   "last_bar": "2024-09-04 07:00:00"
+  },
+  "SOLUSDT": {
+   "first_signal": "2022-07-06 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  },
+  "XRPUSDT": {
+   "first_signal": "2022-07-06 04:00:05",
+   "last_bar": "2024-12-31 22:00:00"
+  }
+ },
+ "coins": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "XRPUSDT",
+  "BNBUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "SOLUSDT",
+  "1000SHIBUSDT",
+  "DOTUSDT",
+  "LTCUSDT",
+  "MATICUSDT"
+ ],
+ "data_end": "2025-01-01 00:00:00",
+ "holdout_reads": 0,
+ "leakcheck": {
+  "delay": {
+   "R1": {
+    "BTC": {
+     "checked": true,
+     "ci95": [
+      -0.38582057740191994,
+      0.34968633916376046
+     ],
+     "diff": -0.017755779389388993,
+     "flag_better": false,
+     "flag_collapse": false,
+     "note": "",
+     "pass": true,
+     "sharpe_delayed": 1.6566031369647027,
+     "sharpe_orig": 1.6743589163540917
+    },
+    "P10": {
+     "checked": true,
+     "ci95": [
+      -0.15600339910292638,
+      0.38370105983966357
+     ],
+     "diff": 0.10987591055458035,
+     "flag_better": false,
+     "flag_collapse": false,
+     "note": "",
+     "pass": true,
+     "sharpe_delayed": 1.3507940391177524,
+     "sharpe_orig": 1.240918128563172
+    }
+   },
+   "R2": {
+    "BTC": {
+     "checked": true,
+     "ci95": [
+      -0.7538288668815142,
+      0.4358902670728986
+     ],
+     "diff": -0.15176304744183633,
+     "flag_better": false,
+     "flag_collapse": false,
+     "note": "",
+     "pass": true,
+     "sharpe_delayed": 1.1634735615707463,
+     "sharpe_orig": 1.3152366090125827
+    },
+    "P10": {
+     "checked": true,
+     "ci95": [
+      -0.6849737014834696,
+      0.6783189090717332
+     ],
+     "diff": -0.00209117049939167,
+     "flag_better": false,
+     "flag_collapse": false,
+     "note": "",
+     "pass": true,
+     "sharpe_delayed": 0.7498097138386336,
+     "sharpe_orig": 0.7519008843380253
+    }
+   },
+   "R3": {
+    "BTC": {
+     "checked": true,
+     "ci95": [
+      -0.7855077853464972,
+      0.08737579631901345
+     ],
+     "diff": -0.3551080005950298,
+     "flag_better": false,
+     "flag_collapse": false,
+     "note": "",
+     "pass": true,
+     "sharpe_delayed": 1.2483218040726631,
+     "sharpe_orig": 1.603429804667693
+    },
+    "P10": {
+     "checked": true,
+     "ci95": [
+      -0.7814066516689941,
+      0.6930525404144173
+     ],
+     "diff": -0.029125890401664356,
+     "flag_better": false,
+     "flag_collapse": false,
+     "note": "",
+     "pass": true,
+     "sharpe_delayed": 0.9558168777966626,
+     "sharpe_orig": 0.9849427681983269
+    }
+   }
+  },
+  "shuffle": {
+   "n_runs": 20,
+   "runs": [
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    },
+    {
+     "selected": [],
+     "selected_available_only": []
+    }
+   ],
+   "runs_with_any_selected": 0,
+   "runs_with_any_selected_available_only": 0
+  },
+  "truncation": {
+   "pass": true,
+   "position": {
+    "examples": [],
+    "n_coins": 11,
+    "n_mismatch": 0,
+    "n_tested": 200,
+    "pass": true
+   },
+   "signal": {
+    "examples": [],
+    "n_coins": 11,
+    "n_mismatch": 0,
+    "n_tested": 200,
+    "pass": true
+   }
+  }
+ },
+ "ledger": {
+  "main": 3,
+  "robust": 10,
+  "total": 13
+ },
+ "main": {
+  "frozen": "R1",
+  "frozen_available_only": "R1",
+  "hi": 0.8,
+  "hold": {
+   "BTC": {
+    "A": {
+     "ann_return": 0.05946189682630721,
+     "ann_return_cost_x2": 0.05869692676642694,
+     "ann_vol": 0.7818560051877741,
+     "hours": 8016,
+     "hours_in_market": 7796,
+     "max_drawdown": -0.5678971013414238,
+     "sharpe": 0.07605223523483276,
+     "sharpe_cost_x2": 0.07507329560920867,
+     "sharpe_gross": 0.38827891982748125,
+     "total_return": -0.202374652953752
+    },
+    "B": {
+     "ann_return": 0.9520509229637347,
+     "ann_return_cost_x2": 0.9520509229637347,
+     "ann_vol": 0.4277895491757332,
+     "hours": 8760,
+     "hours_in_market": 8760,
+     "max_drawdown": -0.22125542269934195,
+     "sharpe": 2.225512345493598,
+     "sharpe_cost_x2": 2.225512345493598,
+     "sharpe_gross": 2.4105571916165,
+     "total_return": 1.3643959843176838
+    },
+    "BC": {
+     "ann_return": 0.8808488445261244,
+     "ann_return_cost_x2": 0.8808488445261244,
+     "ann_vol": 0.4793634054227822,
+     "hours": 17543,
+     "hours_in_market": 17543,
+     "max_drawdown": -0.35211057534692913,
+     "sharpe": 1.8375387744695402,
+     "sharpe_cost_x2": 1.8375387744695402,
+     "sharpe_gross": 2.0443324661884286,
+     "total_return": 3.63573659951203
+    },
+    "C": {
+     "ann_return": 0.8098332226300222,
+     "ann_return_cost_x2": 0.8098332226300222,
+     "ann_vol": 0.5257860600678574,
+     "hours": 8783,
+     "hours_in_market": 8783,
+     "max_drawdown": -0.3521105753469299,
+     "sharpe": 1.5402333460980424,
+     "sharpe_cost_x2": 1.5402333460980424,
+     "sharpe_gross": 1.7666643391486827,
+     "total_return": 0.9606430692064496
+    },
+    "y2022": {
+     "ann_return": -0.24147236203713923,
+     "ann_return_cost_x2": -0.24147236203713923,
+     "ann_vol": 0.5413921176747689,
+     "hours": 4412,
+     "hours_in_market": 4412,
+     "max_drawdown": -0.3759789484510878,
+     "sharpe": -0.44602120007628043,
+     "sharpe_cost_x2": -0.44602120007628043,
+     "sharpe_gross": -0.37481368150730604,
+     "total_return": -0.1775277972718683
+    }
+   },
+   "P10": {
+    "A": {
+     "ann_return": 0.0,
+     "ann_return_cost_x2": 0.0,
+     "ann_vol": 0.0,
+     "hours": 8016,
+     "hours_in_market": 0,
+     "max_drawdown": 0.0,
+     "sharpe": 0.0,
+     "sharpe_cost_x2": 0.0,
+     "sharpe_gross": 0.0,
+     "total_return": 0.0
+    },
+    "B": {
+     "ann_return": 0.8050525559094558,
+     "ann_return_cost_x2": 0.8050525559094558,
+     "ann_vol": 0.5642886573253972,
+     "hours": 8760,
+     "hours_in_market": 8760,
+     "max_drawdown": -0.37540427802922505,
+     "sharpe": 1.426667974729859,
+     "sharpe_cost_x2": 1.426667974729859,
+     "sharpe_gross": 1.5244364750244492,
+     "total_return": 0.9057331685102696
+    },
+    "BC": {
+     "ann_return": 0.7608605281158921,
+     "ann_return_cost_x2": 0.7608605281158921,
+     "ann_vol": 0.6443997168214561,
+     "hours": 17544,
+     "hours_in_market": 17543,
+     "max_drawdown": -0.547484149099865,
+     "sharpe": 1.180727595395117,
+     "sharpe_cost_x2": 1.180727595395117,
+     "sharpe_gross": 1.3127370960715583,
+     "total_return": 2.021603640893224
+    },
+    "C": {
+     "ann_return": 0.7167892435676659,
+     "ann_return_cost_x2": 0.7167892435676659,
+     "ann_vol": 0.7154126755216526,
+     "hours": 8784,
+     "hours_in_market": 8783,
+     "max_drawdown": -0.547484149099866,
+     "sharpe": 1.0019241594300934,
+     "sharpe_cost_x2": 1.0019241594300934,
+     "sharpe_gross": 1.162504338440885,
+     "total_return": 0.5855334266209176
+    },
+    "y2022": {
+     "ann_return": 0.2118114085319875,
+     "ann_return_cost_x2": 0.21042156265710085,
+     "ann_vol": 0.7154073762927646,
+     "hours": 4412,
+     "hours_in_market": 4412,
+     "max_drawdown": -0.37212158236524084,
+     "sharpe": 0.2960710436473168,
+     "sharpe_cost_x2": 0.29412454084172207,
+     "sharpe_gross": 0.17070112145335628,
+     "total_return": -0.022147205467189512
+    }
+   }
+  },
+  "hour": 4,
+  "lo": 0.2,
+  "rules": {
+   "R1": {
+    "activity": {
+     "BTC": {
+      "avg_hold_days": 14.596153846153847,
+      "time_in_market": 0.71875,
+      "trades_per_year": 35.946969696969695
+     },
+     "P10": {
+      "avg_hold_days": 12.531577014144686,
+      "time_in_market": 0.7262653898768809,
+      "trades_per_year": 43.04103967168262
+     }
+    },
+    "perf": {
+     "BTC": {
+      "A": {
+       "ann_return": 0.5292521686412116,
+       "ann_return_cost_x2": 0.5093629470843253,
+       "ann_vol": 0.5992744305095373,
+       "hours": 8016,
+       "hours_in_market": 4800,
+       "max_drawdown": -0.39794889335059913,
+       "sharpe": 0.8831549315247961,
+       "sharpe_cost_x2": 0.8500010598524309,
+       "sharpe_gross": 1.0473705545846321,
+       "total_return": 0.376774496795129
+      },
+      "B": {
+       "ann_return": 1.0294274932534853,
+       "ann_return_cost_x2": 1.0077274932534852,
+       "ann_vol": 0.39160601487318464,
+       "hours": 8760,
+       "hours_in_market": 7004,
+       "max_drawdown": -0.17365455669112417,
+       "sharpe": 2.6287325887648816,
+       "sharpe_cost_x2": 2.573101388155242,
+       "sharpe_gross": 2.8623515162675512,
+       "total_return": 1.5928294548225868
+      },
+      "BC": {
+       "ann_return": 0.9221289124920083,
+       "ann_return_cost_x2": 0.894864704545819,
+       "ann_vol": 0.4093801887887974,
+       "hours": 17543,
+       "hours_in_market": 13416,
+       "max_drawdown": -0.29518717386448723,
+       "sharpe": 2.252500090979591,
+       "sharpe_cost_x2": 2.185647060550294,
+       "sharpe_gross": 2.521559299542329,
+       "total_return": 4.359194582024513
+      },
+      "C": {
+       "ann_return": 0.8151113140096514,
+       "ann_return_cost_x2": 0.7822974690819503,
+       "ann_vol": 0.4263673378941293,
+       "hours": 8783,
+       "hours_in_market": 6412,
+       "max_drawdown": -0.29518717386448823,
+       "sharpe": 1.9117583397348574,
+       "sharpe_cost_x2": 1.8345362810959218,
+       "sharpe_gross": 2.213718316159342,
+       "total_return": 1.0669290732009182
+      },
+      "y2022": {
+       "ann_return": -0.43136730582720384,
+       "ann_return_cost_x2": -0.47028299032403065,
+       "ann_vol": 0.46201294864534126,
+       "hours": 4412,
+       "hours_in_market": 3552,
+       "max_drawdown": -0.41965473689221466,
+       "sharpe": -0.9336692988627422,
+       "sharpe_cost_x2": -1.0176065657319369,
+       "sharpe_gross": -0.7672180287395909,
+       "total_return": -0.23743915074515853
+      }
+     },
+     "P10": {
+      "A": {
+       "ann_return": 0.0,
+       "ann_return_cost_x2": 0.0,
+       "ann_vol": 0.0,
+       "hours": 8016,
+       "hours_in_market": 0,
+       "max_drawdown": 0.0,
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0,
+       "sharpe_gross": 0.0,
+       "total_return": 0.0
+      },
+      "B": {
+       "ann_return": 0.704757188764499,
+       "ann_return_cost_x2": 0.6722071887644989,
+       "ann_vol": 0.4421018011013398,
+       "hours": 8760,
+       "hours_in_market": 8736,
+       "max_drawdown": -0.2815080016871818,
+       "sharpe": 1.5941061244465564,
+       "sharpe_cost_x2": 1.5204403957960695,
+       "sharpe_gross": 1.7560877250863645,
+       "total_return": 0.8344457244364167
+      },
+      "BC": {
+       "ann_return": 0.7228963302709174,
+       "ann_return_cost_x2": 0.6928025546211225,
+       "ann_vol": 0.48261335317082255,
+       "hours": 17544,
+       "hours_in_market": 17399,
+       "max_drawdown": -0.40493658198115134,
+       "sharpe": 1.4978788413569775,
+       "sharpe_cost_x2": 1.4355260138967056,
+       "sharpe_gross": 1.6708475324384837,
+       "total_return": 2.367112067697056
+      },
+      "C": {
+       "ann_return": 0.7409859112814167,
+       "ann_return_cost_x2": 0.7133416489863347,
+       "ann_vol": 0.5198796646754754,
+       "hours": 8784,
+       "hours_in_market": 8663,
+       "max_drawdown": -0.4049365819811557,
+       "sharpe": 1.425302741441065,
+       "sharpe_cost_x2": 1.3721595882848985,
+       "sharpe_gross": 1.6086534315444985,
+       "total_return": 0.8354928809526236
+      },
+      "y2022": {
+       "ann_return": 0.34039744513339015,
+       "ann_return_cost_x2": 0.3142683426855206,
+       "ann_vol": 0.6046949250276694,
+       "hours": 4412,
+       "hours_in_market": 4412,
+       "max_drawdown": -0.2988910446011408,
+       "sharpe": 0.5629242632023319,
+       "sharpe_cost_x2": 0.519698423560173,
+       "sharpe_gross": 0.4992016992003173,
+       "total_return": 0.08247500383524753
+      }
+     }
+    },
+    "random_flat": {
+     "BTC": {
+      "days": 731,
+      "median": 1.5522754047910834,
+      "n": 1000,
+      "p10": 1.0583655180012552,
+      "p90": 1.9945393657651862,
+      "share_below_actual": 0.973
+     },
+     "P10": {
+      "days": 731,
+      "median": 1.0689781302632202,
+      "n": 1000,
+      "p10": 0.7047535908196875,
+      "p90": 1.4186173403871412,
+      "share_below_actual": 0.949
+     }
+    },
+    "screen": {
+     "c1": true,
+     "c1_available_only": true,
+     "c2": true,
+     "c2_detail": {
+      "BTC": true,
+      "P10": true
+     },
+     "c3": true,
+     "c3_detail": {
+      "BTC": true,
+      "P10": true
+     },
+     "c4": true,
+     "c4_detail": {
+      "BTC": true,
+      "P10": true
+     },
+     "cells": {
+      "BTC|A": true,
+      "BTC|B": true,
+      "BTC|C": true,
+      "P10|A": null,
+      "P10|B": true,
+      "P10|C": true
+     },
+     "cells_failed_available_only": 0,
+     "cells_failed_strict": 1,
+     "cells_missing": 1,
+     "selected": true,
+     "selected_available_only": true,
+     "tiebreak": 1.8105865372234997
+    }
+   },
+   "R2": {
+    "activity": {
+     "BTC": {
+      "avg_hold_days": 5.387387387387387,
+      "time_in_market": 0.5662878787878788,
+      "trades_per_year": 77.42424242424242
+     },
+     "P10": {
+      "avg_hold_days": 4.598527492040715,
+      "time_in_market": 0.4783857729138167,
+      "trades_per_year": 79.9404924760602
+     }
+    },
+    "perf": {
+     "BTC": {
+      "A": {
+       "ann_return": 1.0319603161806234,
+       "ann_return_cost_x2": 0.9807073221686475,
+       "ann_vol": 0.6693242502844171,
+       "hours": 8016,
+       "hours_in_market": 5204,
+       "max_drawdown": -0.24574272389626273,
+       "sharpe": 1.5417943033471608,
+       "sharpe_cost_x2": 1.4651884472141061,
+       "sharpe_gross": 1.4060059375997183,
+       "total_return": 1.0950163563806754
+      },
+      "B": {
+       "ann_return": 0.5949199646278605,
+       "ann_return_cost_x2": 0.5424199646278605,
+       "ann_vol": 0.3195495806691291,
+       "hours": 8760,
+       "hours_in_market": 4420,
+       "max_drawdown": -0.1430567033223612,
+       "sharpe": 1.8617454085907814,
+       "sharpe_cost_x2": 1.6963961664738516,
+       "sharpe_gross": 2.0900402230110995,
+       "total_return": 0.7228814826858014
+      },
+      "BC": {
+       "ann_return": 0.443153920349662,
+       "ann_return_cost_x2": 0.3872273399472223,
+       "ann_vol": 0.3567292425639665,
+       "hours": 17543,
+       "hours_in_market": 9143,
+       "max_drawdown": -0.30475955577007563,
+       "sharpe": 1.2422696753552476,
+       "sharpe_cost_x2": 1.0849327995382954,
+       "sharpe_gross": 1.4372993460842998,
+       "total_return": 1.138723817486404
+      },
+      "C": {
+       "ann_return": 0.2917853050841472,
+       "ann_return_cost_x2": 0.2324411174489427,
+       "ann_vol": 0.39029282401415055,
+       "hours": 8783,
+       "hours_in_market": 4723,
+       "max_drawdown": -0.30475955577007796,
+       "sharpe": 0.7476061232260016,
+       "sharpe_cost_x2": 0.5952902895847908,
+       "sharpe_gross": 0.9174574446637369,
+       "total_return": 0.24136444612101982
+      },
+      "y2022": {
+       "ann_return": -0.34334265928920693,
+       "ann_return_cost_x2": -0.41144510715865396,
+       "ann_vol": 0.3957371395259238,
+       "hours": 4412,
+       "hours_in_market": 1868,
+       "max_drawdown": -0.356611885770738,
+       "sharpe": -0.8676028226729408,
+       "sharpe_cost_x2": -1.0391919834145211,
+       "sharpe_gross": -0.6546064251245133,
+       "total_return": -0.19140759614372027
+      }
+     },
+     "P10": {
+      "A": {
+       "ann_return": 0.0,
+       "ann_return_cost_x2": 0.0,
+       "ann_vol": 0.0,
+       "hours": 8016,
+       "hours_in_market": 0,
+       "max_drawdown": 0.0,
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0,
+       "sharpe_gross": 0.0,
+       "total_return": 0.0
+      },
+      "B": {
+       "ann_return": 0.14215120208437865,
+       "ann_return_cost_x2": 0.08286120208437857,
+       "ann_vol": 0.2386227448759119,
+       "hours": 8760,
+       "hours_in_market": 8736,
+       "max_drawdown": -0.29175903279060955,
+       "sharpe": 0.5957152247087755,
+       "sharpe_cost_x2": 0.3471147129106532,
+       "sharpe_gross": 0.8074657326020287,
+       "total_return": 0.12051105700659859
+      },
+      "BC": {
+       "ann_return": 0.27747061452566757,
+       "ann_return_cost_x2": 0.21938019044906013,
+       "ann_vol": 0.3057270611805635,
+       "hours": 17544,
+       "hours_in_market": 17519,
+       "max_drawdown": -0.29175903279060955,
+       "sharpe": 0.9075762330433434,
+       "sharpe_cost_x2": 0.7173694120031281,
+       "sharpe_gross": 1.0340106877740693,
+       "total_return": 0.5878935350535335
+      },
+      "C": {
+       "ann_return": 0.4124203017963518,
+       "ann_return_cost_x2": 0.35552617611329157,
+       "ann_vol": 0.36040711711386203,
+       "hours": 8784,
+       "hours_in_market": 8783,
+       "max_drawdown": -0.16700673837503677,
+       "sharpe": 1.1443178622525856,
+       "sharpe_cost_x2": 0.9862287324854497,
+       "sharpe_gross": 1.2187106611068286,
+       "total_return": 0.41711545381401494
+      },
+      "y2022": {
+       "ann_return": 0.2396610384640059,
+       "ann_return_cost_x2": 0.18726384898077833,
+       "ann_vol": 0.34066369474418234,
+       "hours": 4412,
+       "hours_in_market": 4268,
+       "max_drawdown": -0.2104767526248773,
+       "sharpe": 0.703512121078757,
+       "sharpe_cost_x2": 0.5495956163133029,
+       "sharpe_gross": 0.8082263926473525,
+       "total_return": 0.0958161077367028
+      }
+     }
+    },
+    "screen": {
+     "c1": true,
+     "c1_available_only": true,
+     "c2": true,
+     "c2_detail": {
+      "BTC": true,
+      "P10": true
+     },
+     "c3": true,
+     "c3_detail": {},
+     "c4": false,
+     "c4_detail": {
+      "BTC": false,
+      "P10": false
+     },
+     "cells": {
+      "BTC|A": true,
+      "BTC|B": true,
+      "BTC|C": true,
+      "P10|A": null,
+      "P10|B": true,
+      "P10|C": true
+     },
+     "cells_failed_available_only": 0,
+     "cells_failed_strict": 1,
+     "cells_missing": 1,
+     "selected": false,
+     "selected_available_only": false,
+     "tiebreak": 0.9011511057707118
+    }
+   },
+   "R3": {
+    "activity": {
+     "BTC": {
+      "avg_hold_days": 2.367713004484305,
+      "time_in_market": 0.571384012983437,
+      "trades_per_year": 154.15719696969697
+     },
+     "P10": {
+      "avg_hold_days": 2.2930309168091023,
+      "time_in_market": 0.5259541123265935,
+      "trades_per_year": 160.87961696306428
+     }
+    },
+    "perf": {
+     "BTC": {
+      "A": {
+       "ann_return": 0.9734827350735323,
+       "ann_return_cost_x2": 0.9375111297632506,
+       "ann_vol": 0.5480610213941548,
+       "hours": 8016,
+       "hours_in_market": 7796,
+       "max_drawdown": -0.22521777796071463,
+       "sharpe": 1.7762305602343187,
+       "sharpe_cost_x2": 1.710613812561766,
+       "sharpe_gross": 1.6126868374529124,
+       "total_return": 1.1244276045856663
+      },
+      "B": {
+       "ann_return": 0.5996747097784014,
+       "ann_return_cost_x2": 0.5540097560746977,
+       "ann_vol": 0.27313565543193574,
+       "hours": 8760,
+       "hours_in_market": 8760,
+       "max_drawdown": -0.14525909458827702,
+       "sharpe": 2.195519690865984,
+       "sharpe_cost_x2": 2.027645586209335,
+       "sharpe_gross": 2.428967302408187,
+       "total_return": 0.7549539951426614
+      },
+      "BC": {
+       "ann_return": 0.4852803296081027,
+       "ann_return_cost_x2": 0.4359282605235389,
+       "ann_vol": 0.30609063809236875,
+       "hours": 17543,
+       "hours_in_market": 17543,
+       "max_drawdown": -0.2262571973899895,
+       "sharpe": 1.5854138258931658,
+       "sharpe_cost_x2": 1.4237581924328546,
+       "sharpe_gross": 1.7810801043947628,
+       "total_return": 1.4063808766935217
+      },
+      "C": {
+       "ann_return": 0.37118551345282375,
+       "ann_return_cost_x2": 0.318155984418774,
+       "ann_vol": 0.33574828151885366,
+       "hours": 8783,
+       "hours_in_market": 8783,
+       "max_drawdown": -0.22625719738999162,
+       "sharpe": 1.1055470240194816,
+       "sharpe_cost_x2": 0.9473489112996442,
+       "sharpe_gross": 1.2726302677559571,
+       "total_return": 0.37119313859728886
+      },
+      "y2022": {
+       "ann_return": -0.42565343496899205,
+       "ann_return_cost_x2": -0.49325098075631146,
+       "ann_vol": 0.3552349044191647,
+       "hours": 4412,
+       "hours_in_market": 4412,
+       "max_drawdown": -0.3100608130999364,
+       "sharpe": -1.1982308879949926,
+       "sharpe_cost_x2": -1.388031520142392,
+       "sharpe_gross": -0.9592879732398699,
+       "total_return": -0.2182776282929575
+      }
+     },
+     "P10": {
+      "A": {
+       "ann_return": 0.0,
+       "ann_return_cost_x2": 0.0,
+       "ann_vol": 0.0,
+       "hours": 8016,
+       "hours_in_market": 0,
+       "max_drawdown": 0.0,
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0,
+       "sharpe_gross": 0.0,
+       "total_return": 0.0
+      },
+      "B": {
+       "ann_return": 0.21940290534182139,
+       "ann_return_cost_x2": 0.1634911831195992,
+       "ann_vol": 0.22176296424990832,
+       "hours": 8760,
+       "hours_in_market": 8760,
+       "max_drawdown": -0.23139367811946743,
+       "sharpe": 0.9893577409732521,
+       "sharpe_cost_x2": 0.7369153568910045,
+       "sharpe_gross": 1.2082307213341423,
+       "total_return": 0.21517106756949356
+      },
+      "BC": {
+       "ann_return": 0.33450035480425105,
+       "ann_return_cost_x2": 0.2800081528638698,
+       "ann_vol": 0.28135749177729363,
+       "hours": 17544,
+       "hours_in_market": 17543,
+       "max_drawdown": -0.23139367811946743,
+       "sharpe": 1.188880213180967,
+       "sharpe_cost_x2": 0.9949209777888954,
+       "sharpe_gross": 1.318976056409247,
+       "total_return": 0.8055940080327264
+      },
+      "C": {
+       "ann_return": 0.44928333036104556,
+       "ann_return_cost_x2": 0.39620677023178996,
+       "ann_vol": 0.3302428356859591,
+       "hours": 8784,
+       "hours_in_market": 8783,
+       "max_drawdown": -0.12438775275654523,
+       "sharpe": 1.360463518997538,
+       "sharpe_cost_x2": 1.1994823528440646,
+       "sharpe_gross": 1.4353250725094715,
+       "total_return": 0.4858763973406357
+      },
+      "y2022": {
+       "ann_return": 0.34560085074238384,
+       "ann_return_cost_x2": 0.2968391654406118,
+       "ann_vol": 0.3186054957277278,
+       "hours": 4412,
+       "hours_in_market": 4412,
+       "max_drawdown": -0.18131880796735078,
+       "sharpe": 1.0847297217927643,
+       "sharpe_cost_x2": 0.9314631618465254,
+       "sharpe_gross": 1.1933338465442194,
+       "total_return": 0.16011268462665007
+      }
+     }
+    },
+    "screen": {
+     "c1": true,
+     "c1_available_only": true,
+     "c2": true,
+     "c2_detail": {
+      "BTC": true,
+      "P10": true
+     },
+     "c3": true,
+     "c3_detail": {},
+     "c4": false,
+     "c4_detail": {
+      "BTC": false,
+      "P10": false
+     },
+     "cells": {
+      "BTC|A": true,
+      "BTC|B": true,
+      "BTC|C": true,
+      "P10|A": null,
+      "P10|B": true,
+      "P10|C": true
+     },
+     "cells_failed_available_only": 0,
+     "cells_failed_strict": 1,
+     "cells_missing": 1,
+     "selected": false,
+     "selected_available_only": false,
+     "tiebreak": 1.209339585110875
+    }
+   }
+  },
+  "selected": [
+   "R1"
+  ],
+  "selected_available_only": [
+   "R1"
+  ]
+ },
+ "reference": {
+  "read_hours": [
+   {
+    "hi": 0.8,
+    "hold": {
+     "BTC": {
+      "A": {
+       "sharpe": 0.06775939740953991,
+       "sharpe_cost_x2": 0.06677905559783852
+      },
+      "B": {
+       "sharpe": 2.225512345493598,
+       "sharpe_cost_x2": 2.225512345493598
+      },
+      "BC": {
+       "sharpe": 1.8375387744695402,
+       "sharpe_cost_x2": 1.8375387744695402
+      },
+      "C": {
+       "sharpe": 1.5402333460980424,
+       "sharpe_cost_x2": 1.5402333460980424
+      }
+     },
+     "P10": {
+      "A": {
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0
+      },
+      "B": {
+       "sharpe": 1.426667974729859,
+       "sharpe_cost_x2": 1.426667974729859
+      },
+      "BC": {
+       "sharpe": 1.180727595395117,
+       "sharpe_cost_x2": 1.180727595395117
+      },
+      "C": {
+       "sharpe": 1.0019241594300934,
+       "sharpe_cost_x2": 1.0019241594300934
+      }
+     }
+    },
+    "hour": 12,
+    "lo": 0.2,
+    "rules": {
+     "R1": {
+      "BTC": {
+       "A": {
+        "sharpe": 0.9996792175909551,
+        "sharpe_cost_x2": 0.9699242652816151
+       },
+       "B": {
+        "sharpe": 2.7389320554413508,
+        "sharpe_cost_x2": 2.686883353777128
+       },
+       "BC": {
+        "sharpe": 2.392357139498186,
+        "sharpe_cost_x2": 2.3328453052877114
+       },
+       "C": {
+        "sharpe": 2.083724244382801,
+        "sharpe_cost_x2": 2.017311958786149
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 1.9404512412739028,
+        "sharpe_cost_x2": 1.875494383674811
+       },
+       "BC": {
+        "sharpe": 1.6616974239283535,
+        "sharpe_cost_x2": 1.6052096073426236
+       },
+       "C": {
+        "sharpe": 1.43656127394622,
+        "sharpe_cost_x2": 1.3868922705683684
+       }
+      },
+      "trades_per_year": {
+       "BTC": 32.490530303030305,
+       "P10": 39.49589603283173
+      }
+     },
+     "R2": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.551335507407363,
+        "sharpe_cost_x2": 1.4770743935897659
+       },
+       "B": {
+        "sharpe": 2.111425665872849,
+        "sharpe_cost_x2": 1.9595095077134932
+       },
+       "BC": {
+        "sharpe": 1.6871859385471777,
+        "sharpe_cost_x2": 1.5420975046121201
+       },
+       "C": {
+        "sharpe": 1.349596952274942,
+        "sharpe_cost_x2": 1.209128341404554
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 1.5712499377285265,
+        "sharpe_cost_x2": 1.3467872472750153
+       },
+       "BC": {
+        "sharpe": 1.5195703963228402,
+        "sharpe_cost_x2": 1.3362443145210354
+       },
+       "C": {
+        "sharpe": 1.5220013318090369,
+        "sharpe_cost_x2": 1.362842777919401
+       }
+      },
+      "trades_per_year": {
+       "BTC": 72.23958333333333,
+       "P10": 78.04309165526675
+      }
+     },
+     "R3": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.6851063823460872,
+        "sharpe_cost_x2": 1.611341805326482
+       },
+       "B": {
+        "sharpe": 2.677827487677192,
+        "sharpe_cost_x2": 2.5259118269702068
+       },
+       "BC": {
+        "sharpe": 2.081050018018907,
+        "sharpe_cost_x2": 1.9356179134121598
+       },
+       "C": {
+        "sharpe": 1.5910582748733686,
+        "sharpe_cost_x2": 1.450301484183013
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 1.4360808409600547,
+        "sharpe_cost_x2": 1.197231482612046
+       },
+       "BC": {
+        "sharpe": 1.3760988178621107,
+        "sharpe_cost_x2": 1.1831447616925048
+       },
+       "C": {
+        "sharpe": 1.3679428035606307,
+        "sharpe_cost_x2": 1.202539708111562
+       }
+      },
+      "trades_per_year": {
+       "BTC": 150.70075757575756,
+       "P10": 161.67852257181943
+      }
+     }
+    },
+    "selected": [
+     "R1"
+    ],
+    "selected_available_only": [
+     "R1"
+    ]
+   },
+   {
+    "hi": 0.8,
+    "hold": {
+     "BTC": {
+      "A": {
+       "sharpe": 0.11266154259584699,
+       "sharpe_cost_x2": 0.11168007381369811
+      },
+      "B": {
+       "sharpe": 2.225512345493598,
+       "sharpe_cost_x2": 2.225512345493598
+      },
+      "BC": {
+       "sharpe": 1.8375387744695402,
+       "sharpe_cost_x2": 1.8375387744695402
+      },
+      "C": {
+       "sharpe": 1.5402333460980424,
+       "sharpe_cost_x2": 1.5402333460980424
+      }
+     },
+     "P10": {
+      "A": {
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0
+      },
+      "B": {
+       "sharpe": 1.426667974729859,
+       "sharpe_cost_x2": 1.426667974729859
+      },
+      "BC": {
+       "sharpe": 1.180727595395117,
+       "sharpe_cost_x2": 1.180727595395117
+      },
+      "C": {
+       "sharpe": 1.0019241594300934,
+       "sharpe_cost_x2": 1.0019241594300934
+      }
+     }
+    },
+    "hour": 20,
+    "lo": 0.2,
+    "rules": {
+     "R1": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.5557270406847554,
+        "sharpe_cost_x2": 1.5201804961171064
+       },
+       "B": {
+        "sharpe": 2.4453858723861557,
+        "sharpe_cost_x2": 2.396999608709206
+       },
+       "BC": {
+        "sharpe": 2.2440774650226207,
+        "sharpe_cost_x2": 2.1805540021766117
+       },
+       "C": {
+        "sharpe": 2.061453564463065,
+        "sharpe_cost_x2": 1.9838678812994373
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 1.4669237836549274,
+        "sharpe_cost_x2": 1.390893985014083
+       },
+       "BC": {
+        "sharpe": 1.3504505287501327,
+        "sharpe_cost_x2": 1.2868132128371967
+       },
+       "C": {
+        "sharpe": 1.2616143454673818,
+        "sharpe_cost_x2": 1.207956599836158
+       }
+      },
+      "trades_per_year": {
+       "BTC": 35.25568181818182,
+       "P10": 43.839945280437746
+      }
+     },
+     "R2": {
+      "BTC": {
+       "A": {
+        "sharpe": 2.1848953388696364,
+        "sharpe_cost_x2": 2.111638514410924
+       },
+       "B": {
+        "sharpe": 1.6789898555712535,
+        "sharpe_cost_x2": 1.5356549832010673
+       },
+       "BC": {
+        "sharpe": 1.4473342804813667,
+        "sharpe_cost_x2": 1.297667387528625
+       },
+       "C": {
+        "sharpe": 1.2717754031495734,
+        "sharpe_cost_x2": 1.1156131942821803
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 0.3943393972174343,
+        "sharpe_cost_x2": 0.14436552727817678
+       },
+       "BC": {
+        "sharpe": 0.5649644815958619,
+        "sharpe_cost_x2": 0.3739983397555651
+       },
+       "C": {
+        "sharpe": 0.6970029871354426,
+        "sharpe_cost_x2": 0.538990614114117
+       }
+      },
+      "trades_per_year": {
+       "BTC": 74.31344696969697,
+       "P10": 80.9391244870041
+      }
+     },
+     "R3": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.9863194242110065,
+        "sharpe_cost_x2": 1.905014072714957
+       },
+       "B": {
+        "sharpe": 2.0813925575062417,
+        "sharpe_cost_x2": 1.939413023183983
+       },
+       "BC": {
+        "sharpe": 1.6193608578826928,
+        "sharpe_cost_x2": 1.4698418318172952
+       },
+       "C": {
+        "sharpe": 1.241748948604562,
+        "sharpe_cost_x2": 1.0849660594503188
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 0.5214870780581253,
+        "sharpe_cost_x2": 0.2620241024282564
+       },
+       "BC": {
+        "sharpe": 0.8435043680199659,
+        "sharpe_cost_x2": 0.6425801939266139
+       },
+       "C": {
+        "sharpe": 1.0868583341879492,
+        "sharpe_cost_x2": 0.9193323629295608
+       }
+      },
+      "trades_per_year": {
+       "BTC": 147.58996212121212,
+       "P10": 167.12106703146372
+      }
+     }
+    },
+    "selected": [
+     "R1"
+    ],
+    "selected_available_only": [
+     "R1"
+    ]
+   }
+  ],
+  "thresholds": [
+   {
+    "hi": 0.7,
+    "hold": {
+     "BTC": {
+      "A": {
+       "sharpe": 0.07605223523483276,
+       "sharpe_cost_x2": 0.07507329560920867
+      },
+      "B": {
+       "sharpe": 2.225512345493598,
+       "sharpe_cost_x2": 2.225512345493598
+      },
+      "BC": {
+       "sharpe": 1.8375387744695402,
+       "sharpe_cost_x2": 1.8375387744695402
+      },
+      "C": {
+       "sharpe": 1.5402333460980424,
+       "sharpe_cost_x2": 1.5402333460980424
+      }
+     },
+     "P10": {
+      "A": {
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0
+      },
+      "B": {
+       "sharpe": 1.426667974729859,
+       "sharpe_cost_x2": 1.426667974729859
+      },
+      "BC": {
+       "sharpe": 1.180727595395117,
+       "sharpe_cost_x2": 1.180727595395117
+      },
+      "C": {
+       "sharpe": 1.0019241594300934,
+       "sharpe_cost_x2": 1.0019241594300934
+      }
+     }
+    },
+    "hour": 4,
+    "lo": 0.3,
+    "rules": {
+     "R1": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.1376240146087824,
+        "sharpe_cost_x2": 1.1156605028685938
+       },
+       "B": {
+        "sharpe": 2.640146564295151,
+        "sharpe_cost_x2": 2.587082981385887
+       },
+       "BC": {
+        "sharpe": 2.3761144122276328,
+        "sharpe_cost_x2": 2.3121078320193003
+       },
+       "C": {
+        "sharpe": 2.1272851535079416,
+        "sharpe_cost_x2": 2.052860179894995
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 1.6000851375943559,
+        "sharpe_cost_x2": 1.5072593744360916
+       },
+       "BC": {
+        "sharpe": 1.557008265560501,
+        "sharpe_cost_x2": 1.4777847044377421
+       },
+       "C": {
+        "sharpe": 1.5280299086535356,
+        "sharpe_cost_x2": 1.4600724663586278
+       }
+      },
+      "trades_per_year": {
+       "BTC": 30.416666666666664,
+       "P10": 49.28248974008208
+      }
+     },
+     "R2": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.6163598624908013,
+        "sharpe_cost_x2": 1.560633090817141
+       },
+       "B": {
+        "sharpe": 1.9938835810291038,
+        "sharpe_cost_x2": 1.8520633747658415
+       },
+       "BC": {
+        "sharpe": 1.3994642574323046,
+        "sharpe_cost_x2": 1.2616266753771348
+       },
+       "C": {
+        "sharpe": 0.9232186734507924,
+        "sharpe_cost_x2": 0.7874849789799502
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 0.7795627123490344,
+        "sharpe_cost_x2": 0.5411317064884632
+       },
+       "BC": {
+        "sharpe": 1.0006123365242956,
+        "sharpe_cost_x2": 0.8116424954353105
+       },
+       "C": {
+        "sharpe": 1.181379678784274,
+        "sharpe_cost_x2": 1.0225007461750955
+       }
+      },
+      "trades_per_year": {
+       "BTC": 69.82007575757575,
+       "P10": 89.07797537619699
+      }
+     },
+     "R3": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.7762305602343187,
+        "sharpe_cost_x2": 1.710613812561766
+       },
+       "B": {
+        "sharpe": 2.195519690865984,
+        "sharpe_cost_x2": 2.027645586209335
+       },
+       "BC": {
+        "sharpe": 1.5854138258931658,
+        "sharpe_cost_x2": 1.4237581924328546
+       },
+       "C": {
+        "sharpe": 1.1055470240194816,
+        "sharpe_cost_x2": 0.9473489112996442
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 0.9893577409732521,
+        "sharpe_cost_x2": 0.7369153568910045
+       },
+       "BC": {
+        "sharpe": 1.188880213180967,
+        "sharpe_cost_x2": 0.9949209777888954
+       },
+       "C": {
+        "sharpe": 1.360463518997538,
+        "sharpe_cost_x2": 1.1994823528440646
+       }
+      },
+      "trades_per_year": {
+       "BTC": 154.15719696969697,
+       "P10": 160.87961696306428
+      }
+     }
+    },
+    "selected": [
+     "R1"
+    ],
+    "selected_available_only": [
+     "R1"
+    ]
+   },
+   {
+    "hi": 0.9,
+    "hold": {
+     "BTC": {
+      "A": {
+       "sharpe": 0.07605223523483276,
+       "sharpe_cost_x2": 0.07507329560920867
+      },
+      "B": {
+       "sharpe": 2.225512345493598,
+       "sharpe_cost_x2": 2.225512345493598
+      },
+      "BC": {
+       "sharpe": 1.8375387744695402,
+       "sharpe_cost_x2": 1.8375387744695402
+      },
+      "C": {
+       "sharpe": 1.5402333460980424,
+       "sharpe_cost_x2": 1.5402333460980424
+      }
+     },
+     "P10": {
+      "A": {
+       "sharpe": 0.0,
+       "sharpe_cost_x2": 0.0
+      },
+      "B": {
+       "sharpe": 1.426667974729859,
+       "sharpe_cost_x2": 1.426667974729859
+      },
+      "BC": {
+       "sharpe": 1.180727595395117,
+       "sharpe_cost_x2": 1.180727595395117
+      },
+      "C": {
+       "sharpe": 1.0019241594300934,
+       "sharpe_cost_x2": 1.0019241594300934
+      }
+     }
+    },
+    "hour": 4,
+    "lo": 0.1,
+    "rules": {
+     "R1": {
+      "BTC": {
+       "A": {
+        "sharpe": 0.6102994244903049,
+        "sharpe_cost_x2": 0.5777640972733671
+       },
+       "B": {
+        "sharpe": 2.153848115855962,
+        "sharpe_cost_x2": 2.1088003470310484
+       },
+       "BC": {
+        "sharpe": 2.174556817632248,
+        "sharpe_cost_x2": 2.12928517042881
+       },
+       "C": {
+        "sharpe": 2.201145420738441,
+        "sharpe_cost_x2": 2.155504637180544
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 1.8978517176931162,
+        "sharpe_cost_x2": 1.854250315942485
+       },
+       "BC": {
+        "sharpe": 1.6849579329553437,
+        "sharpe_cost_x2": 1.6458093072062756
+       },
+       "C": {
+        "sharpe": 1.5174412420063381,
+        "sharpe_cost_x2": 1.4817516791135315
+       }
+      },
+      "trades_per_year": {
+       "BTC": 29.379734848484848,
+       "P10": 29.958960328317374
+      }
+     },
+     "R2": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.867049644765074,
+        "sharpe_cost_x2": 1.7804422204737906
+       },
+       "B": {
+        "sharpe": 1.3870647716119535,
+        "sharpe_cost_x2": 1.2082790451921521
+       },
+       "BC": {
+        "sharpe": 1.358709169146561,
+        "sharpe_cost_x2": 1.2068616431214254
+       },
+       "C": {
+        "sharpe": 1.3452216902187848,
+        "sharpe_cost_x2": 1.2146332959201946
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 2.069169947415857,
+        "sharpe_cost_x2": 1.859606789945822
+       },
+       "BC": {
+        "sharpe": 1.898243092830114,
+        "sharpe_cost_x2": 1.739183109562694
+       },
+       "C": {
+        "sharpe": 1.8942584525242743,
+        "sharpe_cost_x2": 1.7568383009844981
+       }
+      },
+      "trades_per_year": {
+       "BTC": 62.215909090909086,
+       "P10": 52.428180574555405
+      }
+     },
+     "R3": {
+      "BTC": {
+       "A": {
+        "sharpe": 1.7762305602343187,
+        "sharpe_cost_x2": 1.710613812561766
+       },
+       "B": {
+        "sharpe": 2.195519690865984,
+        "sharpe_cost_x2": 2.027645586209335
+       },
+       "BC": {
+        "sharpe": 1.5854138258931658,
+        "sharpe_cost_x2": 1.4237581924328546
+       },
+       "C": {
+        "sharpe": 1.1055470240194816,
+        "sharpe_cost_x2": 0.9473489112996442
+       }
+      },
+      "P10": {
+       "A": {
+        "sharpe": 0.0,
+        "sharpe_cost_x2": 0.0
+       },
+       "B": {
+        "sharpe": 0.9893577409732521,
+        "sharpe_cost_x2": 0.7369153568910045
+       },
+       "BC": {
+        "sharpe": 1.188880213180967,
+        "sharpe_cost_x2": 0.9949209777888954
+       },
+       "C": {
+        "sharpe": 1.360463518997538,
+        "sharpe_cost_x2": 1.1994823528440646
+       }
+      },
+      "trades_per_year": {
+       "BTC": 154.15719696969697,
+       "P10": 160.87961696306428
+      }
+     }
+    },
+    "selected": [],
+    "selected_available_only": [
+     "R1"
+    ]
+   }
+  ]
+ },
+ "stage": "main",
+ "versions": {
+  "PyYAML": "6.0.3",
+  "hmmlearn": "0.3.3",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "python": "3.13.18",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1"
+ }
+}

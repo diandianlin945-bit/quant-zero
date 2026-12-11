@@ -1,0 +1,198 @@
+{
+ "delay": {
+  "R1": {
+   "BTC": {
+    "checked": true,
+    "ci95": [
+     -0.38582057740191994,
+     0.34968633916376046
+    ],
+    "diff": -0.017755779389388993,
+    "flag_better": false,
+    "flag_collapse": false,
+    "note": "",
+    "pass": true,
+    "sharpe_delayed": 1.6566031369647027,
+    "sharpe_orig": 1.6743589163540917
+   },
+   "P10": {
+    "checked": true,
+    "ci95": [
+     -0.15600339910292638,
+     0.38370105983966357
+    ],
+    "diff": 0.10987591055458035,
+    "flag_better": false,
+    "flag_collapse": false,
+    "note": "",
+    "pass": true,
+    "sharpe_delayed": 1.3507940391177524,
+    "sharpe_orig": 1.240918128563172
+   }
+  },
+  "R2": {
+   "BTC": {
+    "checked": true,
+    "ci95": [
+     -0.7538288668815142,
+     0.4358902670728986
+    ],
+    "diff": -0.15176304744183633,
+    "flag_better": false,
+    "flag_collapse": false,
+    "note": "",
+    "pass": true,
+    "sharpe_delayed": 1.1634735615707463,
+    "sharpe_orig": 1.3152366090125827
+   },
+   "P10": {
+    "checked": true,
+    "ci95": [
+     -0.6849737014834696,
+     0.6783189090717332
+    ],
+    "diff": -0.00209117049939167,
+    "flag_better": false,
+    "flag_collapse": false,
+    "note": "",
+    "pass": true,
+    "sharpe_delayed": 0.7498097138386336,
+    "sharpe_orig": 0.7519008843380253
+   }
+  },
+  "R3": {
+   "BTC": {
+    "checked": true,
+    "ci95": [
+     -0.7855077853464972,
+     0.08737579631901345
+    ],
+    "diff": -0.3551080005950298,
+    "flag_better": false,
+    "flag_collapse": false,
+    "note": "",
+    "pass": true,
+    "sharpe_delayed": 1.2483218040726631,
+    "sharpe_orig": 1.603429804667693
+   },
+   "P10": {
+    "checked": true,
+    "ci95": [
+     -0.7814066516689941,
+     0.6930525404144173
+    ],
+    "diff": -0.029125890401664356,
+    "flag_better": false,
+    "flag_collapse": false,
+    "note": "",
+    "pass": true,
+    "sharpe_delayed": 0.9558168777966626,
+    "sharpe_orig": 0.9849427681983269
+   }
+  }
+ },
+ "shuffle": {
+  "n_runs": 20,
+  "runs": [
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   },
+   {
+    "selected": [],
+    "selected_available_only": []
+   }
+  ],
+  "runs_with_any_selected": 0,
+  "runs_with_any_selected_available_only": 0
+ },
+ "truncation": {
+  "pass": true,
+  "position": {
+   "examples": [],
+   "n_coins": 11,
+   "n_mismatch": 0,
+   "n_tested": 200,
+   "pass": true
+  },
+  "signal": {
+   "examples": [],
+   "n_coins": 11,
+   "n_mismatch": 0,
+   "n_tested": 200,
+   "pass": true
+  }
+ }
+}

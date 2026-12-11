@@ -1,0 +1,10 @@
+2026-12-11T14:32:25.296Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/rule_r5/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T14:32:25.296Z 資料到 2025-01-01 00:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-11T14:32:32.732Z 截斷測試：訊號不一致 0、部位不一致 0
+2026-12-11T14:33:33.210Z 寫出 防偷看檢查.json
+2026-12-11T14:33:45.838Z 寫出 結果.json
+2026-12-11T14:33:48.686Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/rule_r5/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T14:33:48.686Z 資料到 2025-01-01 00:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-11T14:33:56.331Z 截斷測試：訊號不一致 0、部位不一致 0
+2026-12-11T14:34:57.737Z 寫出 防偷看檢查.json
+2026-12-11T14:35:10.185Z 寫出 結果.json

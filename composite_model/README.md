@@ -16,6 +16,7 @@
 | `experiments/state_r2/` | **狀態層第 2 輪**（逐年前推 2022 ～ 2024；先看 `結果.md`） |
 | `experiments/sensor_r3/` | **第 3 輪感測器普查**（20 個特徵逐一檢定；先看 `結果.md`） |
 | `experiments/confirm_r4/` | **第 4 輪兩條線索的確認**（換幣重驗、幣與幣之間比；先看 `結果.md`） |
+| `experiments/rule_r5/` | **第 5 輪散戶多空比簡單規則**（先看 `結果.md` 與 `凍結文件.md`；期末考未讀） |
 | `回報_狀態層第2輪_2026-12-10.md` | 最新一份工程回報 |
 | `recorder/` | **第三部分｜資料錄製** |
 
@@ -36,4 +37,7 @@ python -m experiments.confirm_r4.data            # 第 4 輪：清理其他幣�
 python -m experiments.confirm_r4.checks          # 第 4 輪程式核對
 python -m experiments.confirm_r4.run main        # 第 4 輪正式執行（期末考全程上鎖）
 python -m experiments.confirm_r4.report          # 排成結果.md
+python -m experiments.rule_r5.checks            # 第 5 輪程式核對
+python -m experiments.rule_r5.run main          # 第 5 輪正式執行（不讀期末考）
+python -m experiments.rule_r5.report            # 排成結果.md
 ```
