@@ -1,0 +1,21 @@
+2026-12-11T21:23:43.685Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:23:55.595Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:23:57.118Z 寫出 結果.json
+2026-12-11T21:28:21.542Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:28:24.273Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:28:26.156Z 寫出 結果.json
+2026-12-11T21:28:27.083Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:28:29.063Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:28:30.423Z 寫出 結果.json
+2026-12-11T21:28:54.246Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:28:56.410Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:28:57.842Z 寫出 結果.json
+2026-12-11T21:28:58.680Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:29:00.686Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:29:02.179Z 寫出 結果.json
+2026-12-11T21:29:06.521Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:29:08.811Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:29:10.264Z 寫出 結果.json
+2026-12-11T21:29:11.218Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/holdout_r1/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-11T21:29:13.366Z 資料到 2025-01-01 00:00:00；解鎖 = False
+2026-12-11T21:29:14.739Z 寫出 結果.json

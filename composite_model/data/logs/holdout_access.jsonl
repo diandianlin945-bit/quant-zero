@@ -13,3 +13,6 @@
 {"logged_at_utc": "2026-12-10T10:07:12.623Z", "spec_id": "demo-lock-1796897232", "granted": false, "reason": "指令不符"}
 {"logged_at_utc": "2026-12-10T10:07:12.623Z", "spec_id": "demo-lock-1796897232", "granted": true, "read_no": 1, "holdout_start": "2023-01-01 00:00:00", "argv": ["/home/user/quant-zero/composite_model/acceptance/run_acceptance.py"]}
 {"logged_at_utc": "2026-12-10T10:07:12.823Z", "spec_id": "demo-lock-1796897232", "granted": false, "reason": "已讀過 1 次，超過上限 1"}
+{"logged_at_utc": "2026-12-11T21:28:32.858Z", "spec_id": "holdout-r1-示範", "granted": false, "reason": "指令不符"}
+{"logged_at_utc": "2026-12-11T21:29:04.925Z", "spec_id": "holdout-r1-示範", "granted": false, "reason": "指令不符"}
+{"logged_at_utc": "2026-12-11T21:29:17.539Z", "spec_id": "holdout-r1-示範", "granted": false, "reason": "指令不符"}

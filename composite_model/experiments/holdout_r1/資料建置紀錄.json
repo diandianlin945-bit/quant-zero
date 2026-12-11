@@ -1,0 +1,57 @@
+{
+ "1000SHIBUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "ADAUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "BNBUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "BTCUSDT": {
+  "metrics_rows_new": 201308,
+  "metrics_rows_total": 656582,
+  "old_months_changed": []
+ },
+ "DOGEUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "DOTUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "ETHUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "LTCUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "MATICUSDT": {
+  "bars_new": 0,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 8
+ },
+ "SOLUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ },
+ "XRPUSDT": {
+  "bars_new": 16776,
+  "funding_rows_new": 2097,
+  "lsr_rows_new": 201308
+ }
+}
