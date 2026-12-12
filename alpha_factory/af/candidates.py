@@ -16,7 +16,8 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "oi_surge_flat": ["持倉量", "永續K線"], "volume_shock": ["永續K線（成交額）"], "premium": ["永續K線", "現貨K線"],
           "taker_imbalance": ["永續K線（主動買入額）"], "low_vol": ["永續K線"], "btc_beta": ["永續K線"],
           "near_high": ["永續K線"], "illiquidity": ["永續K線（成交額）"], "session_seasonality": ["永續K線"],
-          "leaky_future": ["永續K線（未來）"]}
+          "leaky_future": ["永續K線（未來）"],
+          "listing_age": ["永續日K線（上架日）"], "funding_extreme": ["資金費率"]}
 
 
 @dataclass(frozen=True)
@@ -50,10 +51,18 @@ class Candidate:
         return d
 
 
+def family_files():
+    cfg = yaml.safe_load((ROOT / "設定/factory.yaml").read_text())
+    return [ROOT / "設定" / x for x in cfg.get("family_files", ["families.yaml"])]
+
+
 def load_candidates(path=None) -> tuple[list[Candidate], dict]:
-    y = yaml.safe_load(Path(path or ROOT / "設定/families.yaml").read_text())
+    paths = [Path(path)] if path else family_files()
+    allf = []
+    for pth in paths:
+        allf += yaml.safe_load(Path(pth).read_text())["families"]
     out, fams = [], {}
-    for f in y["families"]:
+    for f in allf:
         if not str(f.get("logic", "")).strip():
             raise ValueError(f"{f['id']} 沒有經濟邏輯，不得入庫")
         fams[f["id"]] = f

@@ -1,6 +1,8 @@
 # alpha 工廠｜工廠層級設定（事前登記，2026-12-12；依「總規格 v1」）
 # 任何數字改動都要在 實作說明.md 記一筆，並視為新的設定。
 
+family_files: [families.yaml, families_batch2.yaml]   # 第二批 2026-12-12 事前登記後加入
+
 data:
   dir: data
   load_start: "2021-06-01"          # 讀資料的起點（訊號暖機用）

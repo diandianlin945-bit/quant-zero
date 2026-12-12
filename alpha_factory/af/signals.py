@@ -150,6 +150,27 @@ def leaky_future(P, L_days=1):
     return nxt
 
 
+def listing_age(P, L_days=0):
+    """上架天數（第 k 根收盤時點 − 第一根日 K 線日期）的對數；越老分數越高。只用上架日，上架日之前是空值。"""
+    t_day = (P.b + 8 * 3_600_000) / 86_400_000.0
+    age = t_day[:, None] - P.first_day[None, :]
+    with np.errstate(all="ignore"):
+        out = np.where(age > 0, np.log(age), np.nan)
+    return np.where(np.isfinite(P.f["close"]), out, np.nan)
+
+
+def funding_extreme(P, L_days):
+    """最近一根的資金費率相對自己過去 L 天（不含這一根）的標準分數；方向：偏高的做空。"""
+    f = np.where(np.isfinite(P.f["close"]), P.f["fund"], np.nan)
+    d = _df(f)
+    n = L_days * BARS_PER_DAY
+    past = d.shift(1).rolling(n, min_periods=int(n * 0.9))
+    with np.errstate(all="ignore"):
+        z = (d - past.mean()) / past.std()
+    z = z.where(past.std() > 1e-12)
+    return -z.values
+
+
 FUNCS = {f.__name__: f for f in (short_reversal, momentum, funding_carry, oi_surge_flat, volume_shock, premium,
                                  taker_imbalance, low_vol, btc_beta, near_high, illiquidity, session_seasonality,
-                                 leaky_future)}
+                                 listing_age, funding_extreme, leaky_future)}
