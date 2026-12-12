@@ -22,6 +22,8 @@ KINDS = {
     # 第 4 輪起：其他幣的持倉量 / 多空比、資金費率、現貨 K 線（體積大，不進版本庫，另存校驗碼清單）
     "metrics_multi": ("futures/um/daily/metrics/{s}", "{s}-metrics-{p}.zip", "D", RAW_LARGE),
     "funding_multi": ("futures/um/monthly/fundingRate/{s}", "{s}-fundingRate-{p}.zip", "M", RAW_LARGE),
+    # 第 6 輪：訂單簿彙總深度（距中間價 ±1% ～ ±5% 的累計掛單量；約 30 秒一筆）
+    "book_depth": ("futures/um/daily/bookDepth/{s}", "{s}-bookDepth-{p}.zip", "D", RAW_LARGE),
     "spot_klines_1h_multi": ("spot/monthly/klines/{s}/1h", "{s}-1h-{p}.zip", "M", RAW_LARGE),
 }
 

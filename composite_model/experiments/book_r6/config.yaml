@@ -1,0 +1,35 @@
+# 第 6 輪｜免費訂單簿資料普查（事前登記 2026-12-12）設定檔。同設定檔重跑結果必須完全相同。
+spec_id: book-r6
+symbol: BTCUSDT
+foundation: v1.1
+holdout_start: "2025-01-08"      # 期末考：本輪不讀
+data_end: "2025-01-01"           # 資料只讀到 2024-12-31 為止
+seed: 20261214
+
+features:
+  near_pct: 1                    # 近端：距中間價 1% 以內
+  far_pct: 5                     # 遠端：5% 以內
+  snap_expected_per_hour: 120    # 深度快照約 30 秒一筆
+  snap_min_frac: 0.8             # 該小時快照數 ≥ 應有數量的 80%（96 筆）才可用
+  spread_min_minutes: 48         # 買賣價差：該小時 60 分鐘裡至少 48 分鐘（80%）有報價更新才可用
+  median_hours: 720              # 過去 30 天中位數
+  chg_hours: 24
+  turnover_hours: 24
+  rank_hours: 4320               # 過去 180 天排名百分位
+  rank_min_frac: 0.9
+
+census:
+  test: ["2023-06-30", "2024-12-31"]     # 來源 1 起點（2023-01-01）加 180 天之後
+  outcomes: {ret1: 1, ret4: 4, ret24: 24, vol24: 24}
+  main_targets: [ret1, ret4, ret24]      # 作裁定；vol24 只當參考
+  n_boot: 5000
+  bh_level: 0.10
+  raw_alpha: 0.05
+  segment_min_months: 4          # 分段：每個日曆年度一段，至少 4 個月
+  year_min_share: 0.95           # 完整年度：該日曆年 95% 以上的小時有值
+  min_group_hours_per_segment: 24
+  roundtrip_cost_bp: 14
+
+leakcheck:
+  n_truncation_points: 200
+  n_shuffles: 20
