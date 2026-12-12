@@ -6,7 +6,7 @@ family_files: [families.yaml, families_batch2.yaml]   # 第二批 2026-12-12 事
 data:
   dir: data
   load_start: "2021-06-01"          # 讀資料的起點（訊號暖機用）
-  data_end: "2026-10-01"            # 手上資料的終點（不含）；見 實作說明.md「資料缺口」
+  data_end: "2026-12-01"            # 手上資料的終點（不含）；2026-12-12 用公開歷史資料庫補到 11-30（見 事前登記_新資料驗證.md、D-17）
 
 universe:                            # 規格第三節
   min_median_daily_quote_volume: 20000000   # 過去 30 天日成交額中位數 ≥ 2,000 萬美元

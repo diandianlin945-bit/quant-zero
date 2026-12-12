@@ -126,7 +126,7 @@ def replay(P, U, S, cands, series, chk, cfg, L, out_dir=None, capital=None, seed
     stream_rows, ctrl_rows, member_curves = [], [], []
     lights_log = []
     for mi, s in enumerate(months):
-        e = months[mi + 1] if mi + 1 < len(months) else s + 31 * DAY_MS
+        e = months[mi + 1] if mi + 1 < len(months) else to_ms((pd.Timestamp(s, unit="ms") + pd.offsets.MonthBegin(1)).strftime("%Y-%m-%d"))  # 最後一個月：下個月 1 號（原本 +31 天，遇到 30 天的月份會誤判沒有資料；D-17）
         day_s, day_e = s // DAY_MS, e // DAY_MS
         if s - L * DAY_MS < to_ms("2022-01-01") or s > data_end:
             months_out.append({"month": fmt(s, "%Y-%m"), "status": "沒有資料（回看窗不足）"})

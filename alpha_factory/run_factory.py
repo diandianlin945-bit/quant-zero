@@ -71,13 +71,14 @@ def survival_and_perf(res, series, cands):
 
 def main(out_root=None, procs=4, reuse=False):
     t0 = time.time()
-    cfg = yaml.safe_load((ROOT / "設定/factory.yaml").read_text())
+    from af.candidates import config_path
+    cfg = yaml.safe_load(config_path().read_text())
     out_root = Path(out_root or ROOT / "output/重播")
     out_root.mkdir(parents=True, exist_ok=True)
     logf = open(out_root / "執行紀錄.log", "a")
     log = lambda m: (logf.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {m}\n"), logf.flush(), print(m, flush=True))
     (out_root / "資料指紋.json").write_text(json.dumps(manifest(), indent=1, sort_keys=True))
-    (out_root / "設定檔副本.yaml").write_text((ROOT / "設定/factory.yaml").read_text())
+    (out_root / "設定檔副本.yaml").write_text(config_path().read_text())
     (out_root / "家族設定副本.yaml").write_text((ROOT / "設定/families.yaml").read_text())
     cands, fams = load_candidates()
     lb = cfg["selection"]["lookbacks_days"]

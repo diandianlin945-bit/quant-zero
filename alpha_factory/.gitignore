@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 output/**/候選逐日/
 output/**/成交_L*.csv.gz
+data/**/*.parquet

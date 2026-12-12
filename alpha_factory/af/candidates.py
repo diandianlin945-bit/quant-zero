@@ -51,8 +51,18 @@ class Candidate:
         return d
 
 
+def config_path():
+    """工廠設定檔；環境變數 AF_CONFIG 可指定 設定/ 底下的另一個檔（例如新資料驗證的改良版）。"""
+    import os
+    return ROOT / "設定" / os.environ.get("AF_CONFIG", "factory.yaml")
+
+
+def factory_cfg():
+    return yaml.safe_load(config_path().read_text())
+
+
 def family_files():
-    cfg = yaml.safe_load((ROOT / "設定/factory.yaml").read_text())
+    cfg = factory_cfg()
     return [ROOT / "設定" / x for x in cfg.get("family_files", ["families.yaml"])]
 
 
@@ -61,13 +71,18 @@ def load_candidates(path=None) -> tuple[list[Candidate], dict]:
     allf = []
     for pth in paths:
         allf += yaml.safe_load(Path(pth).read_text())["families"]
+    flt = factory_cfg().get("candidate_filter") or {}
     out, fams = [], {}
     for f in allf:
+        if flt.get("families") and f["id"] not in flt["families"]:
+            continue
         if not str(f.get("logic", "")).strip():
             raise ValueError(f"{f['id']} 沒有經濟邏輯，不得入庫")
         fams[f["id"]] = f
         g = f["grid"]
         for L, h, n in itertools.product(g["L_days"], g["hold"], g["n"]):
+            if flt.get("holds") and h not in flt["holds"]:
+                continue
             cid = f"{f['id']}|L{L}|{h}|n{n}"
             out.append(Candidate(cid, f["id"], f["name"], f["data"], f["mechanism"], h, f["fn"], int(L), int(n),
                                  f["logic"], f["direction"], tuple(INPUTS[f["fn"]])))

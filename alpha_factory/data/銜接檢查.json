@@ -1,0 +1,110 @@
+{
+ "h8": {
+  "old_rows": 74520,
+  "new_rows": 76547,
+  "matched": 74520,
+  "open": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "high": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "low": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "close": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "qv": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "tbq": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "n": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  }
+ },
+ "op1": {
+  "old_rows": 74520,
+  "new_rows": 76533,
+  "matched": 74520,
+  "open1": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  }
+ },
+ "d1": {
+  "old_rows": 25526,
+  "new_rows": 25526,
+  "matched": 25526,
+  "open": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "close": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "quote_volume": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  },
+  "taker_buy_quote": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  }
+ },
+ "spot_d1": {
+  "old_rows": 11198,
+  "new_rows": 11315,
+  "matched": 11198,
+  "close": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  }
+ },
+ "spot_d1_oct": {
+  "old_rows": 11563,
+  "new_rows": 11687,
+  "matched": 11563,
+  "close": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  }
+ },
+ "fund": {
+  "old_rows": 106948,
+  "new_rows": 107038,
+  "matched": 106948,
+  "funding_rate": {
+   "max_rel": 0.0,
+   "n_bad": 0
+  }
+ },
+ "oi8": {
+  "old_rows": 2088,
+  "new_rows": 2203,
+  "matched": 2088,
+  "oi": {
+   "max_rel": 2.6924495486027174e-16,
+   "n_bad": 0
+  }
+ },
+ "oi8_oct": {
+  "old_rows": 68597,
+  "new_rows": 75232,
+  "matched": 68597,
+  "oi": {
+   "max_rel": 3.209598204148505e-16,
+   "n_bad": 0
+  }
+ }
+}
