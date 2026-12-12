@@ -1,0 +1,10 @@
+2026-12-12T15:09:55.380Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/book_r6/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-12T15:09:55.381Z 資料到 2025-01-01 00:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-12T15:10:02.981Z 截斷測試：{'depth_features': {'n_tested': 200, 'n_mismatch': 0, 'range': ['2023-12-11 04:00:05', '2024-12-31 22:00:05'], 'examples': []}, 'spread': {'n_tested': 200, 'n_mismatch': 0, 'range': ['2023-10-26 14:00:05', '2024-03-29 03:00:05'], 'examples': []}, 'pass': True}
+2026-12-12T15:10:07.681Z 寫出 防偷看檢查.json
+2026-12-12T15:10:17.653Z 寫出 結果.json
+2026-12-12T15:10:20.678Z 開始；設定檔 /home/user/quant-zero/composite_model/experiments/book_r6/config.yaml；套件版本 {'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'hmmlearn': '0.3.3', 'matplotlib': '3.11.2', 'pyarrow': '26.0.1', 'PyYAML': '6.0.3', 'python': '3.13.18'}
+2026-12-12T15:10:20.679Z 資料到 2025-01-01 00:00:00；期末考未解鎖（本規格已讀 0 次）
+2026-12-12T15:10:28.413Z 截斷測試：{'depth_features': {'n_tested': 200, 'n_mismatch': 0, 'range': ['2023-12-11 04:00:05', '2024-12-31 22:00:05'], 'examples': []}, 'spread': {'n_tested': 200, 'n_mismatch': 0, 'range': ['2023-10-26 14:00:05', '2024-03-29 03:00:05'], 'examples': []}, 'pass': True}
+2026-12-12T15:10:32.906Z 寫出 防偷看檢查.json
+2026-12-12T15:10:36.346Z 寫出 結果.json

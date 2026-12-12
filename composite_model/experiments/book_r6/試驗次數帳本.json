@@ -1,0 +1,130 @@
+{
+ "depth_chg24|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_chg24|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_chg24|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_chg24|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "depth_lvl|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_lvl|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_lvl|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_lvl|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "depth_turn|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_turn|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_turn|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "depth_turn|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "imb_chg24|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_chg24|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_chg24|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_chg24|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "imb_far|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_far|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_far|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_far|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "imb_gap|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_gap|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_gap|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_gap|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "imb_near|ret1": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_near|ret24": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_near|ret4": {
+  "note": "主要：作裁定",
+  "role": "main"
+ },
+ "imb_near|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ },
+ "spread|ret1": {
+  "note": "參考：買賣價差不作裁定",
+  "role": "reference"
+ },
+ "spread|ret24": {
+  "note": "參考：買賣價差不作裁定",
+  "role": "reference"
+ },
+ "spread|ret4": {
+  "note": "參考：買賣價差不作裁定",
+  "role": "reference"
+ },
+ "spread|vol24": {
+  "note": "參考：接下來 24 小時實現波動",
+  "role": "reference"
+ }
+}
