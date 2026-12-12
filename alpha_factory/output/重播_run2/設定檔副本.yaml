@@ -1,0 +1,49 @@
+# alpha 工廠｜工廠層級設定（事前登記，2026-12-12；依「總規格 v1」）
+# 任何數字改動都要在 實作說明.md 記一筆，並視為新的設定。
+
+data:
+  dir: data
+  load_start: "2021-06-01"          # 讀資料的起點（訊號暖機用）
+  data_end: "2026-10-01"            # 手上資料的終點（不含）；見 實作說明.md「資料缺口」
+
+universe:                            # 規格第三節
+  min_median_daily_quote_volume: 20000000   # 過去 30 天日成交額中位數 ≥ 2,000 萬美元
+  median_window_days: 30
+  min_listed_days: 30                # 上市滿 30 天
+
+costs:                               # 規格第三節
+  fee: 0.0005                        # 手續費單邊 0.05%
+  slippage_tiers: [0.0002, 0.0005, 0.0010]   # 成交額前 1/3、中 1/3、後 1/3
+  cost_multiplier_stress: 2.0        # 另報「成本加倍」
+
+simulator:
+  candidate_capital: 1000000         # 候選逐支模擬的名目資金（U）
+  pool_capital: 100000               # 放行組合（資金池）重播的名目資金（U）
+  default_min_notional: 5.0          # 已下架合約查不到規格時的預設值（見實作說明）
+
+selection:                           # 規格第七節
+  lookbacks_days: [60, 90, 180]      # 只測這三種，事先登記
+  min_net_sharpe: 1.0                # 回看窗內扣成本夏普值 > 1.0（日報酬、年化 √365）
+  min_rebalances: 60
+  max_per_family: 2
+  max_corr: 0.6
+  max_selected: 15
+
+replay:                              # 規格第八節
+  first_selection: "2023-01-01"
+  last_selection: "2026-11-01"       # 規格寫到 2026-11；資料不足的月份會被標記為「沒有資料」
+  bootstrap_n: 5000
+  seed: 20261212
+
+pool:                                # 規格第十、十一節
+  vol_window_days: 30
+  max_weight: 0.20
+  decay_window_days: 14
+  decay_boot_n: 5000
+  yellow_pct: 5
+  red_pct: 1
+
+checks:                              # 地基的三項防偷看檢查（規則照地基 cm/leakcheck.py）
+  truncation_points: 200
+  shuffle_runs: 5
+  pre_replay_end: "2023-01-01"       # 截斷、打亂兩項只用重播開始前的資料，確保每次選拔時都已可得

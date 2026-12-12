@@ -1,0 +1,510 @@
+{
+ "F01_short_reversal|L1|1d|n10": {
+  "note": "短期反轉｜L=1天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L1|1d|n20": {
+  "note": "短期反轉｜L=1天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L1|8h|n10": {
+  "note": "短期反轉｜L=1天｜持有8h｜每邊10檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L1|8h|n20": {
+  "note": "短期反轉｜L=1天｜持有8h｜每邊20檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L2|1d|n10": {
+  "note": "短期反轉｜L=2天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L2|1d|n20": {
+  "note": "短期反轉｜L=2天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L2|8h|n10": {
+  "note": "短期反轉｜L=2天｜持有8h｜每邊10檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L2|8h|n20": {
+  "note": "短期反轉｜L=2天｜持有8h｜每邊20檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L3|1d|n10": {
+  "note": "短期反轉｜L=3天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L3|1d|n20": {
+  "note": "短期反轉｜L=3天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L3|8h|n10": {
+  "note": "短期反轉｜L=3天｜持有8h｜每邊10檔",
+  "role": "main"
+ },
+ "F01_short_reversal|L3|8h|n20": {
+  "note": "短期反轉｜L=3天｜持有8h｜每邊20檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L14|1d|n10": {
+  "note": "中期動能｜L=14天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L14|1d|n20": {
+  "note": "中期動能｜L=14天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L14|7d|n10": {
+  "note": "中期動能｜L=14天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L14|7d|n20": {
+  "note": "中期動能｜L=14天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L30|1d|n10": {
+  "note": "中期動能｜L=30天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L30|1d|n20": {
+  "note": "中期動能｜L=30天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L30|7d|n10": {
+  "note": "中期動能｜L=30天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L30|7d|n20": {
+  "note": "中期動能｜L=30天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L7|1d|n10": {
+  "note": "中期動能｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L7|1d|n20": {
+  "note": "中期動能｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L7|7d|n10": {
+  "note": "中期動能｜L=7天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F02_mid_momentum|L7|7d|n20": {
+  "note": "中期動能｜L=7天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L1|1d|n10": {
+  "note": "資金費率持有收益｜L=1天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L1|1d|n20": {
+  "note": "資金費率持有收益｜L=1天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L1|3d|n10": {
+  "note": "資金費率持有收益｜L=1天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L1|3d|n20": {
+  "note": "資金費率持有收益｜L=1天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L3|1d|n10": {
+  "note": "資金費率持有收益｜L=3天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L3|1d|n20": {
+  "note": "資金費率持有收益｜L=3天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L3|3d|n10": {
+  "note": "資金費率持有收益｜L=3天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L3|3d|n20": {
+  "note": "資金費率持有收益｜L=3天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L7|1d|n10": {
+  "note": "資金費率持有收益｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L7|1d|n20": {
+  "note": "資金費率持有收益｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L7|3d|n10": {
+  "note": "資金費率持有收益｜L=7天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F03_funding_carry|L7|3d|n20": {
+  "note": "資金費率持有收益｜L=7天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L1|1d|n10": {
+  "note": "持倉量暴增且價格不動｜L=1天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L1|1d|n20": {
+  "note": "持倉量暴增且價格不動｜L=1天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L1|3d|n10": {
+  "note": "持倉量暴增且價格不動｜L=1天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L1|3d|n20": {
+  "note": "持倉量暴增且價格不動｜L=1天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L3|1d|n10": {
+  "note": "持倉量暴增且價格不動｜L=3天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L3|1d|n20": {
+  "note": "持倉量暴增且價格不動｜L=3天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L3|3d|n10": {
+  "note": "持倉量暴增且價格不動｜L=3天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L3|3d|n20": {
+  "note": "持倉量暴增且價格不動｜L=3天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L7|1d|n10": {
+  "note": "持倉量暴增且價格不動｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L7|1d|n20": {
+  "note": "持倉量暴增且價格不動｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L7|3d|n10": {
+  "note": "持倉量暴增且價格不動｜L=7天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F04_oi_surge_flat|L7|3d|n20": {
+  "note": "持倉量暴增且價格不動｜L=7天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L1|1d|n10": {
+  "note": "成交量衝擊｜L=1天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L1|1d|n20": {
+  "note": "成交量衝擊｜L=1天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L1|3d|n10": {
+  "note": "成交量衝擊｜L=1天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L1|3d|n20": {
+  "note": "成交量衝擊｜L=1天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L3|1d|n10": {
+  "note": "成交量衝擊｜L=3天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L3|1d|n20": {
+  "note": "成交量衝擊｜L=3天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L3|3d|n10": {
+  "note": "成交量衝擊｜L=3天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F05_volume_shock|L3|3d|n20": {
+  "note": "成交量衝擊｜L=3天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F06_premium|L1|1d|n10": {
+  "note": "溢價指數｜L=1天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F06_premium|L1|1d|n20": {
+  "note": "溢價指數｜L=1天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F06_premium|L1|3d|n10": {
+  "note": "溢價指數｜L=1天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F06_premium|L1|3d|n20": {
+  "note": "溢價指數｜L=1天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F06_premium|L3|1d|n10": {
+  "note": "溢價指數｜L=3天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F06_premium|L3|1d|n20": {
+  "note": "溢價指數｜L=3天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F06_premium|L3|3d|n10": {
+  "note": "溢價指數｜L=3天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F06_premium|L3|3d|n20": {
+  "note": "溢價指數｜L=3天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F06_premium|L7|1d|n10": {
+  "note": "溢價指數｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F06_premium|L7|1d|n20": {
+  "note": "溢價指數｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F06_premium|L7|3d|n10": {
+  "note": "溢價指數｜L=7天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F06_premium|L7|3d|n20": {
+  "note": "溢價指數｜L=7天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L1|1d|n10": {
+  "note": "主動買賣量差｜L=1天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L1|1d|n20": {
+  "note": "主動買賣量差｜L=1天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L1|3d|n10": {
+  "note": "主動買賣量差｜L=1天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L1|3d|n20": {
+  "note": "主動買賣量差｜L=1天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L3|1d|n10": {
+  "note": "主動買賣量差｜L=3天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L3|1d|n20": {
+  "note": "主動買賣量差｜L=3天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L3|3d|n10": {
+  "note": "主動買賣量差｜L=3天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L3|3d|n20": {
+  "note": "主動買賣量差｜L=3天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L7|1d|n10": {
+  "note": "主動買賣量差｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L7|1d|n20": {
+  "note": "主動買賣量差｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L7|3d|n10": {
+  "note": "主動買賣量差｜L=7天｜持有3d｜每邊10檔",
+  "role": "main"
+ },
+ "F07_taker_imbalance|L7|3d|n20": {
+  "note": "主動買賣量差｜L=7天｜持有3d｜每邊20檔",
+  "role": "main"
+ },
+ "F08_low_vol|L14|1d|n10": {
+  "note": "低波動｜L=14天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F08_low_vol|L14|1d|n20": {
+  "note": "低波動｜L=14天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F08_low_vol|L14|7d|n10": {
+  "note": "低波動｜L=14天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F08_low_vol|L14|7d|n20": {
+  "note": "低波動｜L=14天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F08_low_vol|L30|1d|n10": {
+  "note": "低波動｜L=30天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F08_low_vol|L30|1d|n20": {
+  "note": "低波動｜L=30天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F08_low_vol|L30|7d|n10": {
+  "note": "低波動｜L=30天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F08_low_vol|L30|7d|n20": {
+  "note": "低波動｜L=30天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F08_low_vol|L7|1d|n10": {
+  "note": "低波動｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F08_low_vol|L7|1d|n20": {
+  "note": "低波動｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F08_low_vol|L7|7d|n10": {
+  "note": "低波動｜L=7天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F08_low_vol|L7|7d|n20": {
+  "note": "低波動｜L=7天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L30|1d|n10": {
+  "note": "對 BTC 的敏感度｜L=30天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L30|1d|n20": {
+  "note": "對 BTC 的敏感度｜L=30天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L30|7d|n10": {
+  "note": "對 BTC 的敏感度｜L=30天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L30|7d|n20": {
+  "note": "對 BTC 的敏感度｜L=30天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L60|1d|n10": {
+  "note": "對 BTC 的敏感度｜L=60天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L60|1d|n20": {
+  "note": "對 BTC 的敏感度｜L=60天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L60|7d|n10": {
+  "note": "對 BTC 的敏感度｜L=60天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F09_btc_beta|L60|7d|n20": {
+  "note": "對 BTC 的敏感度｜L=60天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F10_near_high|L30|1d|n10": {
+  "note": "距離近期高點的遠近｜L=30天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F10_near_high|L30|1d|n20": {
+  "note": "距離近期高點的遠近｜L=30天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F10_near_high|L30|7d|n10": {
+  "note": "距離近期高點的遠近｜L=30天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F10_near_high|L30|7d|n20": {
+  "note": "距離近期高點的遠近｜L=30天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F10_near_high|L60|1d|n10": {
+  "note": "距離近期高點的遠近｜L=60天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F10_near_high|L60|1d|n20": {
+  "note": "距離近期高點的遠近｜L=60天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F10_near_high|L60|7d|n10": {
+  "note": "距離近期高點的遠近｜L=60天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F10_near_high|L60|7d|n20": {
+  "note": "距離近期高點的遠近｜L=60天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F10_near_high|L90|1d|n10": {
+  "note": "距離近期高點的遠近｜L=90天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F10_near_high|L90|1d|n20": {
+  "note": "距離近期高點的遠近｜L=90天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F10_near_high|L90|7d|n10": {
+  "note": "距離近期高點的遠近｜L=90天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F10_near_high|L90|7d|n20": {
+  "note": "距離近期高點的遠近｜L=90天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L30|1d|n10": {
+  "note": "流動性｜L=30天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L30|1d|n20": {
+  "note": "流動性｜L=30天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L30|7d|n10": {
+  "note": "流動性｜L=30天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L30|7d|n20": {
+  "note": "流動性｜L=30天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L7|1d|n10": {
+  "note": "流動性｜L=7天｜持有1d｜每邊10檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L7|1d|n20": {
+  "note": "流動性｜L=7天｜持有1d｜每邊20檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L7|7d|n10": {
+  "note": "流動性｜L=7天｜持有7d｜每邊10檔",
+  "role": "main"
+ },
+ "F11_illiquidity|L7|7d|n20": {
+  "note": "流動性｜L=7天｜持有7d｜每邊20檔",
+  "role": "main"
+ },
+ "F12_session|L14|8h|n10": {
+  "note": "時段效應｜L=14天｜持有8h｜每邊10檔",
+  "role": "main"
+ },
+ "F12_session|L14|8h|n20": {
+  "note": "時段效應｜L=14天｜持有8h｜每邊20檔",
+  "role": "main"
+ },
+ "F12_session|L30|8h|n10": {
+  "note": "時段效應｜L=30天｜持有8h｜每邊10檔",
+  "role": "main"
+ },
+ "F12_session|L30|8h|n20": {
+  "note": "時段效應｜L=30天｜持有8h｜每邊20檔",
+  "role": "main"
+ },
+ "F12_session|L60|8h|n10": {
+  "note": "時段效應｜L=60天｜持有8h｜每邊10檔",
+  "role": "main"
+ },
+ "F12_session|L60|8h|n20": {
+  "note": "時段效應｜L=60天｜持有8h｜每邊20檔",
+  "role": "main"
+ },
+ "X00_leak|L1|8h|n10": {
+  "note": "驗收第 4 項的偷看未來假候選，不參加重播、不計入變體數",
+  "role": "acceptance_only"
+ }
+}

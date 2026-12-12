@@ -1,0 +1,109 @@
+"""候選 alpha 的統一格式（規格第四節）與「分數 → 目標權重」。
+
+一個候選 = 家族名稱、地圖格子（資料種類 × 賺錢機制 × 持有時間）、輸入資料、計算式、參數、再平衡頻率、
+持有檔數、經濟邏輯一句話。沒有經濟邏輯的候選不得入庫（load_candidates 會直接拒絕）。"""
+import itertools
+from dataclasses import dataclass, asdict
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from af.data import DAY_MS, BAR_MS, ROOT
+
+HOLD_DAYS = {"8h": None, "1d": 1, "3d": 3, "7d": 7}
+INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding_carry": ["資金費率"],
+          "oi_surge_flat": ["持倉量", "永續K線"], "volume_shock": ["永續K線（成交額）"], "premium": ["永續K線", "現貨K線"],
+          "taker_imbalance": ["永續K線（主動買入額）"], "low_vol": ["永續K線"], "btc_beta": ["永續K線"],
+          "near_high": ["永續K線"], "illiquidity": ["永續K線（成交額）"], "session_seasonality": ["永續K線"],
+          "leaky_future": ["永續K線（未來）"]}
+
+
+@dataclass(frozen=True)
+class Candidate:
+    cid: str
+    family: str
+    family_name: str
+    data: str
+    mechanism: str
+    hold: str
+    fn: str
+    L_days: int
+    n: int
+    logic: str
+    direction: str
+    inputs: tuple
+
+    @property
+    def cell(self):
+        return (self.data, self.mechanism, self.hold)
+
+    @property
+    def rebalance(self):
+        return "每 8 小時" if self.hold == "8h" else "每天 00:00 UTC" + ("" if self.hold == "1d" else f"（分 {HOLD_DAYS[self.hold]} 批）")
+
+    def to_dict(self):
+        d = asdict(self)
+        d["inputs"] = list(self.inputs)
+        d["rebalance"] = self.rebalance
+        d["formula"] = f"{self.fn}(L={self.L_days}天) → 橫截面排名，前 {self.n} 檔做多、後 {self.n} 檔做空，多空各半"
+        return d
+
+
+def load_candidates(path=None) -> tuple[list[Candidate], dict]:
+    y = yaml.safe_load(Path(path or ROOT / "設定/families.yaml").read_text())
+    out, fams = [], {}
+    for f in y["families"]:
+        if not str(f.get("logic", "")).strip():
+            raise ValueError(f"{f['id']} 沒有經濟邏輯，不得入庫")
+        fams[f["id"]] = f
+        g = f["grid"]
+        for L, h, n in itertools.product(g["L_days"], g["hold"], g["n"]):
+            cid = f"{f['id']}|L{L}|{h}|n{n}"
+            out.append(Candidate(cid, f["id"], f["name"], f["data"], f["mechanism"], h, f["fn"], int(L), int(n),
+                                 f["logic"], f["direction"], tuple(INPUTS[f["fn"]])))
+    return out, fams
+
+
+def leaky_candidate() -> Candidate:
+    return Candidate("X00_leak|L1|8h|n10", "X00_leak", "偷看未來的假候選（驗收用）", "價格", "反轉", "8h",
+                     "leaky_future", 1, 10, "驗收第 4 項專用：故意使用下一根 K 線的報酬，應被三項檢查擋下。",
+                     "下一根報酬最高的做多。", ("永續K線（未來）",))
+
+
+def decision_mask(P, hold):
+    if hold == "8h":
+        return np.ones(P.T, dtype=bool)
+    return (P.b % DAY_MS) == 16 * 3_600_000          # 收盤在 00:00 UTC 的那一根
+
+
+def raw_targets(score, U, trading, n, rows):
+    """每一列決定時：宇宙內、分數有值、當下還在交易的幣排名；前 n 檔各 +0.5/n、後 n 檔各 −0.5/n。
+    可用幣太少時 n 縮成「可用幣數 ÷ 3（取整）」。同分依幣序號（穩定排序）。"""
+    T, C = score.shape
+    W = np.zeros((T, C))
+    for k in np.where(rows)[0]:
+        ok = U[k] & np.isfinite(score[k]) & trading[k]
+        idx = np.where(ok)[0]
+        ne = min(n, len(idx) // 3)
+        if ne < 1:
+            continue
+        order = idx[np.argsort(-score[k, idx], kind="stable")]
+        W[k, order[:ne]] = 0.5 / ne
+        W[k, order[-ne:]] = -0.5 / ne
+    return W
+
+
+def build_targets(P, cand, score, U):
+    """回傳 (targets, decision_rows)。3d / 7d：每天的目標 = 最近 H 天各自決定的目標平均（分批持有）。"""
+    rows = decision_mask(P, cand.hold)
+    cur = np.isfinite(P.f["close"])            # 第 k 根有收盤價（當下還在交易）；不看下一根，避免偷看下架
+    W = raw_targets(score, U, cur, cand.n, rows)
+    H = HOLD_DAYS[cand.hold]
+    if H and H > 1:
+        idx = np.where(rows)[0]
+        acc = np.zeros_like(W)
+        for i, k in enumerate(idx):
+            acc[k] = W[idx[max(0, i - H + 1): i + 1]].sum(axis=0) / H
+        W = acc
+    return W, rows

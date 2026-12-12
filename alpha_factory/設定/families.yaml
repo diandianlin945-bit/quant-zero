@@ -1,0 +1,114 @@
+# 第一批 12 個家族（規格第六節）＋參數格點（事先列出；總變體數寫入帳本）
+# 每個家族都是「橫截面排名、多空名目金額相等」：分數最高的 n 檔做多、最低的 n 檔做空。
+# hold = 持有時間（地圖第三軸）。8h：每 8 小時重排一次；1d：每天 00:00 UTC 重排；
+#        3d / 7d：每天重排三分之一 / 七分之一的部位（分批持有），所以每天都算一次再平衡。
+# 方向一律寫在 direction（研究線 2026-12-11 裁定：每個假設都要明寫交易方向）。
+
+families:
+  - id: F01_short_reversal
+    name: 短期反轉
+    data: 價格
+    mechanism: 反轉
+    fn: short_reversal
+    logic: 短期大漲大跌多半是流動性需求推出來的價格偏離，提供流動性的一方（反向做）賺回這段偏離，賺的是急著成交的人的錢。
+    direction: 過去 L 天跌最多的做多、漲最多的做空。
+    grid: {L_days: [1, 2, 3], hold: [8h, 1d], n: [10, 20]}
+
+  - id: F02_mid_momentum
+    name: 中期動能
+    data: 價格
+    mechanism: 動能
+    fn: momentum
+    logic: 資訊在幣圈擴散慢、追漲資金分批進場，過去 1–4 週強的幣會繼續強，賺的是反應慢的人的錢。
+    direction: 過去 L 天漲最多的做多、跌最多的做空。
+    grid: {L_days: [7, 14, 30], hold: [1d, 7d], n: [10, 20]}
+
+  - id: F03_funding_carry
+    name: 資金費率持有收益
+    data: 資金費率
+    mechanism: 持有收益
+    fn: funding_carry
+    logic: 費率高代表多方擁擠、願意付錢維持槓桿，做空它收費率；費率低（負）的反向，賺的是付費維持槓桿的人的錢。
+    direction: 過去 L 天平均費率最高的做空、最低的做多。
+    grid: {L_days: [1, 3, 7], hold: [1d, 3d], n: [10, 20]}
+
+  - id: F04_oi_surge_flat
+    name: 持倉量暴增且價格不動
+    data: 持倉量
+    mechanism: 擁擠度
+    fn: oi_surge_flat
+    logic: 持倉暴增而價格沒動，代表新進的槓桿部位互相對峙，之後容易被強平洗掉、價格往反方向修正；做空這類幣，賺的是被洗出場的槓桿部位的錢。
+    direction: 持倉量增幅排名減去價格變動幅度排名，分數最高（持倉暴增、價格不動）的做空、最低的做多。
+    grid: {L_days: [1, 3, 7], hold: [1d, 3d], n: [10, 20]}
+
+  - id: F05_volume_shock
+    name: 成交量衝擊
+    data: 成交量
+    mechanism: 事件後漂移
+    fn: volume_shock
+    logic: 量突然放大代表有新資訊進場，價格對資訊反應不足，會沿著放量那天的方向繼續走；賺的是反應慢的人的錢。
+    direction: 量能衝擊 × 當期報酬方向，分數最高（放量上漲）的做多、最低（放量下跌）的做空。
+    grid: {L_days: [1, 3], hold: [1d, 3d], n: [10, 20]}
+
+  - id: F06_premium
+    name: 溢價指數
+    data: 溢價
+    mechanism: 擁擠度
+    fn: premium
+    logic: 永續價格高於現貨代表槓桿多方擠在永續上，溢價會收斂並透過資金費率付出去；做空溢價高的、做多折價的，賺的是付溢價的槓桿多方的錢。
+    direction: 永續相對現貨溢價（L 天平均）最高的做空、最低的做多。
+    grid: {L_days: [1, 3, 7], hold: [1d, 3d], n: [10, 20]}
+
+  - id: F07_taker_imbalance
+    name: 主動買賣量差
+    data: 主動買賣量
+    mechanism: 動能
+    fn: taker_imbalance
+    logic: 主動買入佔比高代表有人願意付價差搶著買（較可能有資訊），價格會繼續往那邊走。狀態：先前單幣檢驗未確認，此處為橫截面新假設，記入帳本。
+    direction: 過去 L 天主動買入佔比最高的做多、最低的做空。
+    grid: {L_days: [1, 3, 7], hold: [1d, 3d], n: [10, 20]}
+
+  - id: F08_low_vol
+    name: 低波動
+    data: 價格
+    mechanism: 流動性補償
+    fn: low_vol
+    logic: 散戶偏好像彩券的高波動幣、把它們買貴；低波動幣因此被低估。做多低波動、做空高波動，賺的是追彩券的人的錢。
+    direction: 過去 L 天波動最低的做多、最高的做空。
+    grid: {L_days: [7, 14, 30], hold: [1d, 7d], n: [10, 20]}
+
+  - id: F09_btc_beta
+    name: 對 BTC 的敏感度
+    data: 價格
+    mechanism: 流動性補償
+    fn: btc_beta
+    logic: 有槓桿限制的資金用高 beta 幣代替加槓桿，把高 beta 幣買貴（押注對抗 beta）；做多低敏感、做空高敏感，賺的是用高 beta 代替槓桿的人的錢。
+    direction: 過去 L 天對 BTC 敏感度最低的做多、最高的做空。
+    grid: {L_days: [30, 60], hold: [1d, 7d], n: [10, 20]}
+
+  - id: F10_near_high
+    name: 距離近期高點的遠近
+    data: 價格
+    mechanism: 動能
+    fn: near_high
+    logic: 交易人以近期高點當參考點，接近高點時不敢追、好消息反應不足；突破後才補漲。做多接近高點的、做空離高點很遠的，賺的是被參考點綁住的人的錢。
+    direction: 收盤價除以過去 L 天最高價，比值最高的做多、最低的做空。
+    grid: {L_days: [30, 60, 90], hold: [1d, 7d], n: [10, 20]}
+
+  - id: F11_illiquidity
+    name: 流動性
+    data: 成交量
+    mechanism: 流動性補償
+    fn: illiquidity
+    logic: 每單位成交額造成的價格變動大（難交易）的幣，持有者要求較高報酬作為補償；做多難交易的、做空好交易的，賺的是流動性補償。
+    direction: 過去 L 天「|報酬| ÷ 成交額」平均最高的做多、最低的做空。
+    grid: {L_days: [7, 30], hold: [1d, 7d], n: [10, 20]}
+
+  - id: F12_session
+    name: 時段效應
+    data: 價格
+    mechanism: 強迫交易的對手盤
+    fn: session_seasonality
+    logic: 各時段（亞洲 00–08、歐洲 08–16、美洲 16–24 UTC）有固定的資金進出（換匯、法人建倉、結算），使同一個幣在同一時段的報酬有持續性；做多「過去在下一個時段表現最好」的幣，賺的是固定時段被迫進出的人的錢。
+    direction: 過去 L 天同一時段平均報酬最高的做多、最低的做空。每 8 小時重排。
+    grid: {L_days: [14, 30, 60], hold: [8h], n: [10, 20]}
