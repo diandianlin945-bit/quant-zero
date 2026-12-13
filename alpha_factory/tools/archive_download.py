@@ -2,14 +2,19 @@ import requests, json, os, sys, datetime as dt, urllib.parse, time
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 B="https://data.binance.vision/"
-R="/home/user/newdata/raw"
-fut=[p.split('/')[-2] for p in json.load(open('/home/user/newdata/data_futures_um_monthly_klines.json'))]
+import os as _os
+W=_os.environ.get("AF_ARCHIVE_DIR","/home/user/newdata")
+R=W+"/raw"
+fut=[p.split('/')[-2] for p in json.load(open(W+'/data_futures_um_monthly_klines.json'))]
 fut=[s for s in fut if s.endswith('USDT')]
-spl=set(p.split('/')[-2] for p in json.load(open('/home/user/newdata/data_spot_monthly_klines.json')))
-oldspot=set(pd.read_parquet('/home/user/quant-zero/alpha_factory/data/spot_d1.parquet',columns=['sym']).sym.unique())
+spl=set(p.split('/')[-2] for p in json.load(open(W+'/data_spot_monthly_klines.json')))
+oldspot=set(pd.read_parquet(str(__import__('pathlib').Path(__file__).resolve().parents[1]/'data/spot_d1.parquet'),columns=['sym']).sym.unique())
 spot=sorted((oldspot|set(fut))&spl)
-months=["2026-09","2026-10","2026-11"]
-days=[(dt.date(2026,9,30)+dt.timedelta(d)).isoformat() for d in range(62)]
+# 用法：python archive_download.py metrics 2026-11 2026-12   （第一個月份 = 銜接檢查用的重疊月，其後 = 要補的新月份）
+months=[a for a in sys.argv[1:] if a[:2]=="20"] or ["2026-09","2026-10","2026-11"]
+_d0=dt.date.fromisoformat(months[1]+"-01")-dt.timedelta(1)          # 重疊月最後一天 + 新月份每一天
+_y,_m=map(int,months[-1].split("-")); _d1=dt.date(_y+(_m==12),_m%12+1,1)
+days=[(_d0+dt.timedelta(d)).isoformat() for d in range((_d1-_d0).days)]
 jobs=[]
 for s in fut:
     q=urllib.parse.quote(s)

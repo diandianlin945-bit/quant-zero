@@ -33,3 +33,13 @@ python run_factory.py output/重播_run1          # 約 6 分鐘（4 核）
 python run_factory.py output/重播_run2
 python -m acceptance.run_acceptance             # 六項驗收
 ```
+
+## 每月新考卷（v2，2026-12 起）
+
+每月初（資金費率月檔發佈後，約 3 號以後）：
+1. `mkdir -p /home/user/newdata && cd /home/user/newdata && python <repo>/alpha_factory/tools/archive_list.py data/futures/um/monthly/klines/ data/spot/monthly/klines/`
+2. `python <repo>/alpha_factory/tools/archive_download.py metrics <上上月> <上月>`（例：1 月初補 12 月 → `2026-11 2026-12`）
+3. 先把 `data/*.parquet` 備份到 `data/_舊資料_至<上上月底>/`，再 `python tools/archive_merge.py <上月>`；`銜接檢查.json` 每項 n_bad 必須是 0，否則停下回報。把 `/home/user/newdata/panels/*` 複製進 `data/`，更新 `data/MANIFEST.json`。
+4. `設定/factory.yaml` 的 `data_end` 改成本月 1 號、`last_selection` 改成上月 1 號（記在 實作說明.md）。
+5. `python run_v2.py output/v2_新考卷_<上月>`，再 `python tools/v2_new_exam.py output/v2_新考卷_<上月>`。
+6. 判定只看 2026-12-01 以後；設計二或三條件 A「通過」才照原規格進影子盤。

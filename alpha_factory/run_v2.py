@@ -31,19 +31,19 @@ def main(out_root, reuse=False):
             res, tab, eng = rp.replay(P, U, S, cands, series, chk, cfg, L, out_dir=out_root / name / f"L{L}", selector=mk())
             tabs[(name, L)] = tab
             j = rp.judge(tab, n, seed)
-            summ[name][L] = {"judge": j, "months": {m["month"]: [len(m.get("selected", [])), m["status"]] for m in res["months"]},
+            summ[name][str(L)] = {"judge": j, "months": {m["month"]: [len(m.get("selected", [])), m["status"]] for m in res["months"]},
                              "fills": res["fills"], "rejected": res["rejected"]}
             if name != "v1原版":
                 d = tab["pool_net"] - tabs[("v1原版", L)]["pool_net"].reindex(tab.index)
                 m, ci = rp.boot_mean_ci(d, n, seed)
-                summ[name][L]["比v1"] = {"mean_daily": m, "ci95": ci, "verdict": rp.verdict3(m, ci)}
+                summ[name][str(L)]["比v1"] = {"mean_daily": m, "ci95": ci, "verdict": rp.verdict3(m, ci)}
             a = j["A_放行組合（資金池模擬）"]
             print(f"{name} L{L} 天數{len(tab)} A年化 {a['mean_daily']*365:+.3f} {[round(x*365,3) for x in a['ci95']]} {a['verdict']}"
                   f"｜B {j['B_放行減對照']['verdict']} {j['B_放行減對照']['mean_daily']*365:+.3f}"
-                  + (f"｜比v1 {summ[name][L]['比v1']['mean_daily']*365:+.3f}" if name != "v1原版" else ""), flush=True)
-        summ[name]["中位年化A"] = float(np.median([summ[name][L]["judge"]["A_放行組合（資金池模擬）"]["mean_daily"] * 365 for L in cfg["selection"]["lookbacks_days"]]))
+                  + (f"｜比v1 {summ[name][str(L)]['比v1']['mean_daily']*365:+.3f}" if name != "v1原版" else ""), flush=True)
+        summ[name]["中位年化A"] = float(np.median([summ[name][str(L)]["judge"]["A_放行組合（資金池模擬）"]["mean_daily"] * 365 for L in cfg["selection"]["lookbacks_days"]]))
         if name != "v1原版":
-            summ[name]["中位年化比v1"] = float(np.median([summ[name][L]["比v1"]["mean_daily"] * 365 for L in cfg["selection"]["lookbacks_days"]]))
+            summ[name]["中位年化比v1"] = float(np.median([summ[name][str(L)]["比v1"]["mean_daily"] * 365 for L in cfg["selection"]["lookbacks_days"]]))
     (out_root / "v2摘要.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1, default=float, sort_keys=True))
     (out_root / "輸出指紋.json").write_text(json.dumps(fingerprint(out_root), indent=1, sort_keys=True))
     print("完成", int(time.time() - t0), "秒")

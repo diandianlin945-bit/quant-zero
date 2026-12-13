@@ -2,8 +2,10 @@
 同時做銜接檢查（2026-09 重疊）。輸出到 /home/user/newdata/panels/。"""
 import os, glob, zipfile, io, json, sys
 import numpy as np, pandas as pd
-R="/home/user/newdata/raw"; OLD="/home/user/quant-zero/alpha_factory/data"; OUT="/home/user/newdata/panels"; os.makedirs(OUT,exist_ok=True)
-CUT=1790812800000  # 2026-10-01 UTC ms
+# 用法：python archive_merge.py 2026-12   （新資料起點月份；舊資料保留到它之前，前 30 天做銜接檢查）
+W=os.environ.get("AF_ARCHIVE_DIR","/home/user/newdata")
+R=W+"/raw"; OLD=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","data"); OUT=W+"/panels"; os.makedirs(OUT,exist_ok=True)
+CUT=int(pd.Timestamp((sys.argv[1] if len(sys.argv)>1 else "2026-10")+"-01",tz="UTC").value//10**6)
 H8=8*3600_000; DAY=86400_000
 def rd(path, names):
     with zipfile.ZipFile(path) as z:
@@ -52,7 +54,6 @@ new=pd.concat([old[old.open_time<CUT],f1d[(f1d.open_time>=CUT)|~f1d.sym.isin(old
 # ---- spot
 s1d=klines("s1d")[["open_time","close","sym"]]
 old=pd.read_parquet(f"{OLD}/spot_d1.parquet"); cmp("spot_d1",old,s1d,["sym","open_time"],["close"],SEP,CUT)
-cmp("spot_d1_oct",old,s1d,["sym","open_time"],["close"],CUT,CUT+31*DAY)
 new=pd.concat([old[old.open_time<CUT],s1d[(s1d.open_time>=CUT)|~s1d.sym.isin(old.sym.unique())][old.columns]],ignore_index=True); new["sym"]=new.sym.astype("string"); new.to_parquet(f"{OUT}/spot_d1.parquet")
 # ---- funding
 parts=[]
@@ -71,7 +72,7 @@ for f in glob.glob(os.path.join(R,"data/futures/um/daily/metrics/*/*.zip")):
     x=pd.DataFrame({"t":t,"oi":pd.to_numeric(d.sum_open_interest_value).astype(float)}); x["b"]=(x.t//H8)*H8
     x=x[x.t-x.b<300_000].sort_values("t").groupby("b").oi.first().reset_index(); x["sym"]=f.split("/")[-2]; parts.append(x)
 oi=pd.concat(parts,ignore_index=True).drop_duplicates(["sym","b"])
-old=pd.read_parquet(f"{OLD}/oi8.parquet"); cmp("oi8",old,oi,["sym","b"],["oi"],CUT-DAY,CUT); cmp("oi8_oct",old,oi,["sym","b"],["oi"],CUT,CUT+34*DAY)
+old=pd.read_parquet(f"{OLD}/oi8.parquet"); cmp("oi8",old,oi,["sym","b"],["oi"],CUT-DAY,CUT)
 new=pd.concat([old[old.b<CUT],oi[(oi.b>=CUT)|~oi.sym.isin(old.sym.unique())][old.columns]],ignore_index=True); new["sym"]=new.sym.astype("string"); new.to_parquet(f"{OUT}/oi8.parquet")
 json.dump(rep,open(f"{OUT}/銜接檢查.json","w"),ensure_ascii=False,indent=1)
 print("MERGE DONE")
