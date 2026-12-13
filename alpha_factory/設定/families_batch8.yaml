@@ -1,0 +1,38 @@
+# 第八批：逐筆大單流向。事前登記 2026-12-13，下載任何逐筆資料之前寫下。
+families:
+- id: M01_large_taker
+  name: 大單主動買賣差
+  data: 逐筆成交（大單）
+  mechanism: 資訊
+  fn: large_taker_imbalance
+  logic: 大單多半來自資金大、資訊多的交易者；他們用市價搶買（願意付價差）代表急著進場，比全部成交的平均更有資訊。
+  direction: 過去 L 天（大單主動買 − 大單主動賣）÷（兩者和），最高的做多、最低的做空。
+  grid:
+    L_days:
+    - 1
+    - 3
+    - 7
+    hold:
+    - 3d
+    - 1d_buf
+    n:
+    - 10
+    - 20
+- id: M02_large_vs_all
+  name: 大單比散單積極
+  data: 逐筆成交（大單）
+  mechanism: 資訊
+  fn: large_minus_all_taker
+  logic: 大單買得比整體成交更積極，代表大資金和散戶站在不同邊；跟著大資金那一邊。
+  direction: 大單主動買賣比例 − 全部成交主動買賣比例（過去 L 天），最高的做多、最低的做空。
+  grid:
+    L_days:
+    - 1
+    - 3
+    - 7
+    hold:
+    - 3d
+    - 1d_buf
+    n:
+    - 10
+    - 20
