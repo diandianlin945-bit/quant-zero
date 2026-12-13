@@ -17,7 +17,12 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "taker_imbalance": ["永續K線（主動買入額）"], "low_vol": ["永續K線"], "btc_beta": ["永續K線"],
           "near_high": ["永續K線"], "illiquidity": ["永續K線（成交額）"], "session_seasonality": ["永續K線"],
           "leaky_future": ["永續K線（未來）"],
-          "listing_age": ["永續日K線（上架日）"], "funding_extreme": ["資金費率"]}
+          "listing_age": ["永續日K線（上架日）"], "funding_extreme": ["資金費率"],
+          "book_imbalance_1": ["掛單簿深度"], "book_imbalance_5": ["掛單簿深度"],
+          "spot_share_change": ["現貨日K線（成交額）", "永續K線（成交額）"],
+          "spot_taker_imbalance": ["現貨日K線（主動買入額）"],
+          "spot_perp_taker_gap": ["現貨日K線（主動買入額）", "永續K線（主動買入額）"],
+          "composite_price": ["8 個價量家族"], "composite_nonprice": ["10 個非價量家族"], "composite_all": ["18 個家族"]}
 
 
 @dataclass(frozen=True)

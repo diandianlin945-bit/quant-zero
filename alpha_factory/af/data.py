@@ -107,6 +107,20 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
     sp = sp.assign(b=sp.open_time.astype("int64") + DAY_MS - BAR_MS)       # 該日最後一根 8 小時 K 線
     sp = sp[(sp.b >= t0) & (sp.b < t1)]
     P.f["spot"] = _wide(sp, "close", bi, si, T, C)
+    # 第三批（2026-12-13 事前登記）：掛單簿深度、現貨成交額。檔案不存在時不載入（舊設定不受影響）。
+    if (d / "book8.parquet").exists():
+        bk = pd.read_parquet(d / "book8.parquet")
+        bk = bk[(bk.b >= t0) & (bk.b < t1)]
+        for c in ("imb1", "imb5"):
+            P.f[c] = _wide(bk, c, bi, si, T, C)
+        P.f["nsnap"] = _wide(bk, "nsnap", bi, si, T, C, fill=0.0)
+    if (d / "spot_qv_d1.parquet").exists():
+        sq = pd.read_parquet(d / "spot_qv_d1.parquet")
+        sq = sq.assign(b=sq.open_time.astype("int64") + DAY_MS - BAR_MS)    # 與現貨收盤價同一規則：放在該日最後一根
+        sq = sq[(sq.b >= t0) & (sq.b < t1)]
+        P.f["spot_qv"] = _wide(sq, "quote_volume", bi, si, T, C)
+        if "taker_buy_quote" in sq.columns:                               # 第四批：現貨主動買入額
+            P.f["spot_tbq"] = _wide(sq, "taker_buy_quote", bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)

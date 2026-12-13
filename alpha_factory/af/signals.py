@@ -174,3 +174,144 @@ def funding_extreme(P, L_days):
 FUNCS = {f.__name__: f for f in (short_reversal, momentum, funding_carry, oi_surge_flat, volume_shock, premium,
                                  taker_imbalance, low_vol, btc_beta, near_high, illiquidity, session_seasonality,
                                  listing_age, funding_extreme, leaky_future)}
+
+
+# ---------------- 第三批（事前登記 2026-12-13，設定/families_batch3.yaml） ----------------
+def _book_imbalance(P, L_days, col):
+    """過去 L 天（L×3 根 8 小時 K 線）每 30 秒快照的掛單失衡平均（依快照數加權 = 所有快照的平均）。
+    imb = (買單名目 − 賣單名目) ÷ (兩者和)，買單/賣單 = 現價下方/上方 p% 內的累計掛單名目。
+    每根 K 線的值只用該根開盤到收盤前的快照；少於 L×3−1 根有資料時為空值。"""
+    n = L_days * BARS_PER_DAY
+    w = P.f["nsnap"]
+    x = P.f[col]
+    ok = np.isfinite(x) & (w > 0)
+    num = _df(np.where(ok, x * w, 0.0)).rolling(n, min_periods=1).sum().values
+    den = _df(np.where(ok, w, 0.0)).rolling(n, min_periods=1).sum().values
+    cnt = _df(ok.astype(float)).rolling(n, min_periods=1).sum().values
+    with np.errstate(all="ignore"):
+        out = num / den
+    out = np.where((cnt >= max(1, n - 1)) & (den > 0), out, np.nan)
+    return np.where(np.isfinite(P.f["close"]), out, np.nan)
+
+
+def book_imbalance_1(P, L_days):
+    return _book_imbalance(P, L_days, "imb1")
+
+
+def book_imbalance_5(P, L_days):
+    return _book_imbalance(P, L_days, "imb5")
+
+
+def spot_share_change(P, L_days):
+    """現貨成交額 ÷（現貨＋合約成交額）的日值，過去 L 天平均 − 過去 30 天平均；上升最多的做多。
+    日值只放在每天最後一根 8 小時 K 線（開盤 16:00，與現貨收盤價同一規則）；合約成交額 = 同一天 3 根的合計。
+    沒有現貨市場的幣是空值（不參與）。L 天平均要 ≥ L 個日值、30 天平均要 ≥ 27 個日值。"""
+    fq = _df(P.f["qv"]).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum().values
+    sq = P.f["spot_qv"]
+    is_day = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    with np.errstate(all="ignore"):
+        sh = sq / (sq + fq)
+    sh = np.where(is_day & np.isfinite(sh) & (sq + fq > 0), sh, np.nan)
+    d = _df(sh)
+    def m(days, minc):
+        mm = d.rolling(days * BARS_PER_DAY, min_periods=1).mean()
+        cc = d.notna().rolling(days * BARS_PER_DAY, min_periods=1).sum()
+        return mm.where(cc >= minc)
+    out = (m(L_days, L_days) - m(30, 27)).values
+    return np.where(is_day & np.isfinite(P.f["close"]), out, np.nan)
+
+
+FUNCS.update({f.__name__: f for f in (book_imbalance_1, book_imbalance_5, spot_share_change)})
+
+
+# ---------------- 第四批（事前登記 2026-12-13，設定/families_batch4.yaml） ----------------
+def _daily_rows(P):
+    return ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+
+
+def _spot_taker_share(P, L_days):
+    """過去 L 個日值的（現貨主動買入額合計 ÷ 現貨成交額合計）；日值放在每天最後一根，要有 L 個日值。"""
+    isd = _daily_rows(P)
+    sq = np.where(isd & np.isfinite(P.f["spot_qv"]) & (P.f["spot_qv"] > 0), P.f["spot_qv"], np.nan)
+    st = np.where(np.isfinite(sq), P.f["spot_tbq"], np.nan)
+    n = L_days * BARS_PER_DAY
+    num = _df(st).rolling(n, min_periods=1).sum()
+    den = _df(sq).rolling(n, min_periods=1).sum()
+    cnt = _df(sq).notna().rolling(n, min_periods=1).sum()
+    with np.errstate(all="ignore"):
+        out = (num / den).where((cnt >= L_days) & (den > 0)).values
+    return np.where(isd & np.isfinite(P.f["close"]), out, np.nan), isd
+
+
+def spot_taker_imbalance(P, L_days):
+    s, _ = _spot_taker_share(P, L_days)
+    return s - 0.5
+
+
+def spot_perp_taker_gap(P, L_days):
+    """現貨主動買入佔比 − 合約主動買入佔比，同一批日子：合約端用與現貨日值同樣的那幾天（每天 3 根合計）。"""
+    s, isd = _spot_taker_share(P, L_days)
+    tb = _df(P.f["tbq"]).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum().values
+    qv = _df(P.f["qv"]).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum().values
+    has = isd & np.isfinite(P.f["spot_qv"]) & (P.f["spot_qv"] > 0) & np.isfinite(tb) & np.isfinite(qv) & (qv > 0)
+    n = L_days * BARS_PER_DAY
+    num = _df(np.where(has, tb, np.nan)).rolling(n, min_periods=1).sum()
+    den = _df(np.where(has, qv, np.nan)).rolling(n, min_periods=1).sum()
+    cnt = _df(np.where(has, 1.0, np.nan)).rolling(n, min_periods=1).count()
+    with np.errstate(all="ignore"):
+        f = (num / den).where((cnt >= L_days) & (den > 0)).values
+    return s - f
+
+
+FUNCS.update({f.__name__: f for f in (spot_taker_imbalance, spot_perp_taker_gap)})
+
+
+# ---------------- 第五批（事前登記 2026-12-13，事前登記_第五批_合成.md） ----------------
+COMPOSITE_GROUPS = {
+    "price": [("short_reversal", 2), ("momentum", 14), ("volume_shock", 3), ("low_vol", 14), ("btc_beta", 60),
+              ("near_high", 60), ("illiquidity", 30), ("listing_age", 0)],
+    "nonprice": [("funding_carry", 3), ("oi_surge_flat", 3), ("premium", 3), ("taker_imbalance", 3), ("funding_extreme", 30),
+                 ("book_imbalance_1", 3), ("book_imbalance_5", 3), ("spot_share_change", 7), ("spot_taker_imbalance", 3),
+                 ("spot_perp_taker_gap", 3)],
+}
+COMPOSITE_GROUPS["all"] = COMPOSITE_GROUPS["price"] + COMPOSITE_GROUPS["nonprice"]
+
+
+def _composite(P, members):
+    """每天 00:00 UTC（開盤 16:00 那根收盤）：各家族分數在當月交易宇宙內轉成 0～1 排名，等權平均；可用家族數 < 一半的幣為空值。
+    交易宇宙用與工廠相同的規則、只用當時可得的日 K 線（截斷後重算結果相同）。"""
+    import yaml
+    from af.data import ROOT, month_starts, fmt, BAR_MS
+    from af.universe import monthly_universe
+    cfg = yaml.safe_load((ROOT / "設定" / "factory.yaml").read_text())
+    months = month_starts("2021-07-01", fmt(P.b[-1] + BAR_MS, "%Y-%m-%d"))
+    U, _, _ = monthly_universe(P, months, cfg["universe"], cfg["costs"]["slippage_tiers"])
+    rows = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    acc = np.zeros(P.f["close"].shape)
+    cnt = np.zeros(P.f["close"].shape)
+    for fn, L in members:
+        s = FUNCS[fn](P, L)
+        s = np.where(U & rows & np.isfinite(s), s, np.nan)
+        r = _df(s).rank(axis=1, pct=True).values
+        ok = np.isfinite(r)
+        acc += np.where(ok, r, 0.0)
+        cnt += ok
+    need = int(np.ceil(len(members) / 2))
+    with np.errstate(all="ignore"):
+        out = acc / cnt
+    return np.where((cnt >= need) & rows & np.isfinite(P.f["close"]), out, np.nan)
+
+
+def composite_price(P, L_days=0):
+    return _composite(P, COMPOSITE_GROUPS["price"])
+
+
+def composite_nonprice(P, L_days=0):
+    return _composite(P, COMPOSITE_GROUPS["nonprice"])
+
+
+def composite_all(P, L_days=0):
+    return _composite(P, COMPOSITE_GROUPS["all"])
+
+
+FUNCS.update({f.__name__: f for f in (composite_price, composite_nonprice, composite_all)})

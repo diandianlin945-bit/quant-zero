@@ -1,0 +1,26 @@
+# 第五批：多維度合成分數。事前登記 2026-12-13（見 事前登記_第五批_合成.md），在第三批掛單結果出來之前寫下。
+families:
+  - id: K01_composite_price
+    name: 合成｜只價量
+    data: 價格
+    mechanism: 多訊號合成
+    fn: composite_price
+    logic: 8 個價量家族（方向照各自事前登記）在宇宙內的排名等權平均；多個弱訊號合成後雜訊互相抵銷、換手較低。作為對照組。
+    direction: 合成排名最高的做多、最低的做空。
+    grid: {L_days: [0], hold: [3d, 7d], n: [10, 20]}
+  - id: K02_composite_nonprice
+    name: 合成｜只非價量
+    data: 多維度
+    mechanism: 多訊號合成
+    fn: composite_nonprice
+    logic: 10 個價量以外的家族（資金費、持倉、溢價、主動買賣、掛單簿、現貨成交）排名等權平均；檢驗非價量維度合起來有沒有資訊。
+    direction: 合成排名最高的做多、最低的做空。
+    grid: {L_days: [0], hold: [3d, 7d], n: [10, 20]}
+  - id: K03_composite_all
+    name: 合成｜全部
+    data: 多維度
+    mechanism: 多訊號合成
+    fn: composite_all
+    logic: 18 個家族排名等權平均；與「只價量」相減，直接回答「加入價量以外的維度有沒有幫助」。
+    direction: 合成排名最高的做多、最低的做空。
+    grid: {L_days: [0], hold: [3d, 7d], n: [10, 20]}
