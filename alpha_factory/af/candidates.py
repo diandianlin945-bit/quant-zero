@@ -11,7 +11,7 @@ import yaml
 
 from af.data import DAY_MS, BAR_MS, ROOT
 
-HOLD_DAYS = {"8h": None, "1d": 1, "3d": 3, "7d": 7}
+HOLD_DAYS = {"8h": None, "1d": 1, "3d": 3, "7d": 7, "1d_buf": 1}   # 1d_buf：第六批緩衝帶（前 n 買進、掉出前 2n 才賣）
 INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding_carry": ["資金費率"],
           "oi_surge_flat": ["持倉量", "永續K線"], "volume_shock": ["永續K線（成交額）"], "premium": ["永續K線", "現貨K線"],
           "taker_imbalance": ["永續K線（主動買入額）"], "low_vol": ["永續K線"], "btc_beta": ["永續K線"],
@@ -127,6 +127,8 @@ def build_targets(P, cand, score, U):
     """回傳 (targets, decision_rows)。3d / 7d：每天的目標 = 最近 H 天各自決定的目標平均（分批持有）。"""
     rows = decision_mask(P, cand.hold)
     cur = np.isfinite(P.f["close"])            # 第 k 根有收盤價（當下還在交易）；不看下一根，避免偷看下架
+    if cand.hold == "1d_buf":
+        return buffered_targets(score, U, cur, cand.n, rows), rows
     W = raw_targets(score, U, cur, cand.n, rows)
     H = HOLD_DAYS[cand.hold]
     if H and H > 1:
@@ -136,3 +138,37 @@ def build_targets(P, cand, score, U):
             acc[k] = W[idx[max(0, i - H + 1): i + 1]].sum(axis=0) / H
         W = acc
     return W, rows
+
+
+def buffered_targets(score, U, trading, n, rows):
+    """第六批緩衝帶：多方上一期持有、這一期排名仍在前 2n 的續抱，空位由排名最前、尚未持有的補滿 n 檔；空方對稱。
+    不在宇宙／沒分數／停止交易的幣出場。可用幣太少時 n 照 raw_targets 縮成「可用幣數 ÷ 3」。"""
+    T, C = score.shape
+    W = np.zeros((T, C))
+    longs, shorts = set(), set()
+    for k in np.where(rows)[0]:
+        ok = U[k] & np.isfinite(score[k]) & trading[k]
+        idx = np.where(ok)[0]
+        ne = min(n, len(idx) // 3)
+        if ne < 1:
+            longs, shorts = set(), set()
+            continue
+        order = idx[np.argsort(-score[k, idx], kind="stable")]
+        top2, bot2 = set(order[:2 * ne].tolist()), set(order[-2 * ne:].tolist())
+        newL = [j for j in order if j in longs and j in top2][:ne]
+        for j in order:
+            if len(newL) >= ne:
+                break
+            if j not in newL:
+                newL.append(j)
+        rev = order[::-1]
+        newS = [j for j in rev if j in shorts and j in bot2 and j not in newL][:ne]
+        for j in rev:
+            if len(newS) >= ne:
+                break
+            if j not in newS and j not in newL:
+                newS.append(j)
+        longs, shorts = set(newL), set(newS)
+        W[k, newL] = 0.5 / ne
+        W[k, newS] = -0.5 / ne
+    return W

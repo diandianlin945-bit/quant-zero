@@ -1,0 +1,321 @@
+# 第六批：換倉緩衝帶。事前登記 2026-12-13（見 事前登記_第六批_緩衝帶.md），在任何第六批結果之前寫下。
+families:
+- id: B_K01
+  name: 緩衝帶｜合成只價量
+  data: 多維度
+  mechanism: 多訊號合成
+  fn: composite_price
+  logic: 第五批合成分數，換倉改用緩衝帶（前 n 買進、掉出前 2n 才賣），降低換手與成本。
+  direction: 合成排名最高的做多、最低的做空；緩衝帶規則見 事前登記_第六批_緩衝帶.md。
+  grid:
+    L_days:
+    - 0
+    hold:
+    - 1d_buf
+    n:
+    - 10
+    - 20
+- id: B_K02
+  name: 緩衝帶｜合成只非價量
+  data: 多維度
+  mechanism: 多訊號合成
+  fn: composite_nonprice
+  logic: 第五批合成分數，換倉改用緩衝帶（前 n 買進、掉出前 2n 才賣），降低換手與成本。
+  direction: 合成排名最高的做多、最低的做空；緩衝帶規則見 事前登記_第六批_緩衝帶.md。
+  grid:
+    L_days:
+    - 0
+    hold:
+    - 1d_buf
+    n:
+    - 10
+    - 20
+- id: B_K03
+  name: 緩衝帶｜合成全部
+  data: 多維度
+  mechanism: 多訊號合成
+  fn: composite_all
+  logic: 第五批合成分數，換倉改用緩衝帶（前 n 買進、掉出前 2n 才賣），降低換手與成本。
+  direction: 合成排名最高的做多、最低的做空；緩衝帶規則見 事前登記_第六批_緩衝帶.md。
+  grid:
+    L_days:
+    - 0
+    hold:
+    - 1d_buf
+    n:
+    - 10
+    - 20
+- id: B_F01_short_reversal
+  name: 緩衝帶｜短期反轉
+  data: 價格
+  mechanism: 反轉
+  fn: short_reversal
+  logic: 短期大漲大跌多半是流動性需求推出來的價格偏離，提供流動性的一方（反向做）賺回這段偏離，賺的是急著成交的人的錢。
+  direction: 過去 L 天跌最多的做多、漲最多的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 2
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F02_mid_momentum
+  name: 緩衝帶｜中期動能
+  data: 價格
+  mechanism: 動能
+  fn: momentum
+  logic: 資訊在幣圈擴散慢、追漲資金分批進場，過去 1–4 週強的幣會繼續強，賺的是反應慢的人的錢。
+  direction: 過去 L 天漲最多的做多、跌最多的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 14
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F05_volume_shock
+  name: 緩衝帶｜成交量衝擊
+  data: 成交量
+  mechanism: 事件後漂移
+  fn: volume_shock
+  logic: 量突然放大代表有新資訊進場，價格對資訊反應不足，會沿著放量那天的方向繼續走；賺的是反應慢的人的錢。
+  direction: 量能衝擊 × 當期報酬方向，分數最高（放量上漲）的做多、最低（放量下跌）的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F08_low_vol
+  name: 緩衝帶｜低波動
+  data: 價格
+  mechanism: 流動性補償
+  fn: low_vol
+  logic: 散戶偏好像彩券的高波動幣、把它們買貴；低波動幣因此被低估。做多低波動、做空高波動，賺的是追彩券的人的錢。
+  direction: 過去 L 天波動最低的做多、最高的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 14
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F09_btc_beta
+  name: 緩衝帶｜對 BTC 的敏感度
+  data: 價格
+  mechanism: 流動性補償
+  fn: btc_beta
+  logic: 有槓桿限制的資金用高 beta 幣代替加槓桿，把高 beta 幣買貴（押注對抗 beta）；做多低敏感、做空高敏感，賺的是用高 beta 代替槓桿的人的錢。
+  direction: 過去 L 天對 BTC 敏感度最低的做多、最高的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 60
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F10_near_high
+  name: 緩衝帶｜距離近期高點的遠近
+  data: 價格
+  mechanism: 動能
+  fn: near_high
+  logic: 交易人以近期高點當參考點，接近高點時不敢追、好消息反應不足；突破後才補漲。做多接近高點的、做空離高點很遠的，賺的是被參考點綁住的人的錢。
+  direction: 收盤價除以過去 L 天最高價，比值最高的做多、最低的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 60
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F11_illiquidity
+  name: 緩衝帶｜流動性
+  data: 成交量
+  mechanism: 流動性補償
+  fn: illiquidity
+  logic: 每單位成交額造成的價格變動大（難交易）的幣，持有者要求較高報酬作為補償；做多難交易的、做空好交易的，賺的是流動性補償。
+  direction: 過去 L 天「|報酬| ÷ 成交額」平均最高的做多、最低的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 30
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_E01_new_listing
+  name: 緩衝帶｜新上架
+  data: 事件公告
+  mechanism: 事件後漂移
+  fn: listing_age
+  logic: 新合約上架時熱度最高、早期持有者與做市商趁流動性出貨、後續還有代幣解鎖賣壓，上架後幾個月傾向跑輸老幣；做空最新上架的、做多上架最久的，賺的是追新幣熱度的人的錢。
+  direction: 宇宙內上架天數最少的做空、最多的做多（宇宙本身要求上架滿 30 天）。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 0
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F03_funding_carry
+  name: 緩衝帶｜資金費率持有收益
+  data: 資金費率
+  mechanism: 持有收益
+  fn: funding_carry
+  logic: 費率高代表多方擁擠、願意付錢維持槓桿，做空它收費率；費率低（負）的反向，賺的是付費維持槓桿的人的錢。
+  direction: 過去 L 天平均費率最高的做空、最低的做多。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F04_oi_surge_flat
+  name: 緩衝帶｜持倉量暴增且價格不動
+  data: 持倉量
+  mechanism: 擁擠度
+  fn: oi_surge_flat
+  logic: 持倉暴增而價格沒動，代表新進的槓桿部位互相對峙，之後容易被強平洗掉、價格往反方向修正；做空這類幣，賺的是被洗出場的槓桿部位的錢。
+  direction: 持倉量增幅排名減去價格變動幅度排名，分數最高（持倉暴增、價格不動）的做空、最低的做多。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F06_premium
+  name: 緩衝帶｜溢價指數
+  data: 溢價
+  mechanism: 擁擠度
+  fn: premium
+  logic: 永續價格高於現貨代表槓桿多方擠在永續上，溢價會收斂並透過資金費率付出去；做空溢價高的、做多折價的，賺的是付溢價的槓桿多方的錢。
+  direction: 永續相對現貨溢價（L 天平均）最高的做空、最低的做多。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_F07_taker_imbalance
+  name: 緩衝帶｜主動買賣量差
+  data: 主動買賣量
+  mechanism: 動能
+  fn: taker_imbalance
+  logic: 主動買入佔比高代表有人願意付價差搶著買（較可能有資訊），價格會繼續往那邊走。狀態：先前單幣檢驗未確認，此處為橫截面新假設，記入帳本。
+  direction: 過去 L 天主動買入佔比最高的做多、最低的做空。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_E02_funding_extreme
+  name: 緩衝帶｜資金費率極端值
+  data: 資金費率
+  mechanism: 擁擠度
+  fn: funding_extreme
+  logic: 單一幣的資金費率突然偏離自己過去的常態，代表某一方槓桿突然擁擠，之後容易被強平或平倉反向修正；做空費率異常偏高的、做多異常偏低的，賺的是突然擠進去的槓桿部位的錢。
+  direction: 最近一根 8 小時的資金費率相對自己過去 L 天的標準分數，最高的做空、最低的做多。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 30
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_G01_book_imbalance_near
+  name: 緩衝帶｜近端掛單失衡
+  data: 掛單簿深度
+  mechanism: 資訊
+  fn: book_imbalance_1
+  logic: 現價上下 1% 內買單掛得比賣單多，代表願意在附近承接的人多、賣壓薄，短期價格較容易往上走；掛單是有成本的承諾（會被成交），比喊單可信。
+  direction: 過去 L 天每 30 秒快照的（1% 內買單名目 − 賣單名目）÷（兩者和）平均，最高的做多、最低的做空。（1d_buf = 緩衝帶；1d
+    = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_G02_book_imbalance_far
+  name: 緩衝帶｜遠端掛單失衡
+  data: 掛單簿深度
+  mechanism: 資訊
+  fn: book_imbalance_5
+  logic: 現價上下 5% 內的掛單反映較大資金願意在哪裡等，比 1% 內更不容易被高頻掛撤單干擾；買方厚的幣下檔有承接、上檔阻力薄。
+  direction: 同上，改用 5% 內。（1d_buf = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_G03_spot_share
+  name: 緩衝帶｜現貨成交佔比變化
+  data: 現貨成交額
+  mechanism: 資金流
+  fn: spot_share_change
+  logic: 一個幣的成交裡現貨佔比上升，代表買氣來自真的拿錢買幣、而不是合約槓桿在炒；現貨帶動的行情較能延續，合約帶動的容易被平倉打回。
+  direction: 現貨成交額 ÷（現貨＋合約成交額），過去 L 天平均減去過去 30 天平均；上升最多的做多、下降最多的做空（沒有現貨市場的幣不參與）。（1d_buf
+    = 緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 7
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_H01_spot_taker
+  name: 緩衝帶｜現貨主動買入佔比
+  data: 現貨主動買賣量
+  mechanism: 資訊
+  fn: spot_taker_imbalance
+  logic: 現貨不能加槓桿也不會被強平，現貨市價買入佔比高代表有人真的拿錢搶著買幣；這種買盤比合約追價更有資訊、更不容易被平倉打回。
+  direction: 過去 L 天現貨主動買入額 ÷ 現貨成交額 − 0.5，最高的做多、最低的做空（沒有現貨市場的幣不參與）。（1d_buf = 緩衝帶；1d
+    = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
+- id: B_H02_spot_perp_taker_gap
+  name: 緩衝帶｜現貨與合約主動買入差
+  data: 現貨主動買賣量
+  mechanism: 資訊
+  fn: spot_perp_taker_gap
+  logic: 同一個幣，現貨買方比合約買方更積極，代表需求來自真實資金；反過來合約買得比現貨積極，多半是槓桿追價，事後容易被平倉打回。
+  direction: 過去 L 天（現貨主動買入佔比 − 合約主動買入佔比），用同一批日子；最高的做多、最低的做空（沒有現貨市場的幣不參與）。（1d_buf =
+    緩衝帶；1d = 沒有緩衝帶的對照，已登記過、不重複計數）
+  grid:
+    L_days:
+    - 3
+    hold:
+    - 1d_buf
+    - 1d
+    n:
+    - 20
