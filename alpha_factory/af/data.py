@@ -128,6 +128,11 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
             x = x.assign(b=(x.day.astype("int64") + 2) * DAY_MS - BAR_MS)
             x = x[(x.b >= t0) & (x.b < t1)]
             P.f[col] = _wide(x, col, bi, si, T, C)
+    if (d / "large8.parquet").exists():                                   # 第八批：逐筆大單（每根 8 小時 K 線內前 1% 的成交）
+        lg = pd.read_parquet(d / "large8.parquet")
+        lg = lg[(lg.b >= t0) & (lg.b < t1)]
+        for c in ("lb", "ls", "ab", "as"):
+            P.f["lg_" + c] = _wide(lg, c, bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)

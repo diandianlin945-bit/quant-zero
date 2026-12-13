@@ -344,3 +344,26 @@ def fees_growth(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (tvl_vs_price, fees_growth)})
+
+
+# ---------------- 第八批（事前登記 2026-12-13，事前登記_第八批_大單流向.md） ----------------
+def _taker_ratio(P, L_days, b, s_):
+    n = L_days * BARS_PER_DAY
+    B = _df(P.f[b]).rolling(n, min_periods=n).sum()
+    S = _df(P.f[s_]).rolling(n, min_periods=n).sum()
+    with np.errstate(all="ignore"):
+        out = ((B - S) / (B + S)).where(B + S > 0).values
+    return np.where(np.isfinite(P.f["close"]), out, np.nan)
+
+
+def large_taker_imbalance(P, L_days):
+    """過去 L 天（L×3 根都要有資料）大單（主動買 − 主動賣）÷（兩者和）。"""
+    return _taker_ratio(P, L_days, "lg_lb", "lg_ls")
+
+
+def large_minus_all_taker(P, L_days):
+    """大單的比例 − 同期全部成交（逐筆資料算的）的同一個比例。"""
+    return _taker_ratio(P, L_days, "lg_lb", "lg_ls") - _taker_ratio(P, L_days, "lg_ab", "lg_as")
+
+
+FUNCS.update({f.__name__: f for f in (large_taker_imbalance, large_minus_all_taker)})
