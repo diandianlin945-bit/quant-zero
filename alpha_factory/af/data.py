@@ -121,6 +121,13 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         P.f["spot_qv"] = _wide(sq, "quote_volume", bi, si, T, C)
         if "taker_buy_quote" in sq.columns:                               # 第四批：現貨主動買入額
             P.f["spot_tbq"] = _wide(sq, "taker_buy_quote", bi, si, T, C)
+    # 第七批：DeFiLlama 每日鎖倉量／手續費。第 day 天的值延後一天才可得 → 放在第 day+1 天開盤 16:00 那根（收盤 = day+2 的 00:00）。
+    for fn_, col in (("tvl_d1.parquet", "tvl"), ("fees_d1.parquet", "fees")):
+        if (d / fn_).exists():
+            x = pd.read_parquet(d / fn_)
+            x = x.assign(b=(x.day.astype("int64") + 2) * DAY_MS - BAR_MS)
+            x = x[(x.b >= t0) & (x.b < t1)]
+            P.f[col] = _wide(x, col, bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)

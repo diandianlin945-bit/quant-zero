@@ -22,7 +22,8 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "spot_share_change": ["現貨日K線（成交額）", "永續K線（成交額）"],
           "spot_taker_imbalance": ["現貨日K線（主動買入額）"],
           "spot_perp_taker_gap": ["現貨日K線（主動買入額）", "永續K線（主動買入額）"],
-          "composite_price": ["8 個價量家族"], "composite_nonprice": ["10 個非價量家族"], "composite_all": ["18 個家族"]}
+          "composite_price": ["8 個價量家族"], "composite_nonprice": ["10 個非價量家族"], "composite_all": ["18 個家族"],
+          "tvl_vs_price": ["DeFiLlama 鎖倉量", "永續K線"], "fees_growth": ["DeFiLlama 協議手續費"]}
 
 
 @dataclass(frozen=True)

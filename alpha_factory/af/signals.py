@@ -315,3 +315,32 @@ def composite_all(P, L_days=0):
 
 
 FUNCS.update({f.__name__: f for f in (composite_price, composite_nonprice, composite_all)})
+
+
+# ---------------- 第七批（事前登記 2026-12-13，事前登記_第七批_鏈上基本面.md） ----------------
+def tvl_vs_price(P, L_days):
+    """每天那一列：ln(TVL_t / TVL_{t−L 天}) − ln(收盤_t / 收盤_{t−L 天})；TVL 已延後一天放置。"""
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    n = L_days * BARS_PER_DAY
+    tv = np.where(isd & (P.f["tvl"] > 0), P.f["tvl"], np.nan)
+    with np.errstate(all="ignore"):
+        dt = np.log(_df(tv) / _df(tv).shift(n)).values
+        dp = np.log(_df(P.f["close"]) / _df(P.f["close"]).shift(n)).values
+    out = dt - dp
+    return np.where(isd & np.isfinite(out) & np.isfinite(P.f["close"]), out, np.nan)
+
+
+def fees_growth(P, L_days):
+    """每天那一列：ln(最近 L 個日值手續費合計 ÷ 前 L 個日值合計)，兩段都要滿 L 個日值且 > 0。"""
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    n = L_days * BARS_PER_DAY
+    fe = np.where(isd & np.isfinite(P.f["fees"]) & (P.f["fees"] >= 0), P.f["fees"], np.nan)
+    d = _df(fe)
+    s1 = d.rolling(n, min_periods=1).sum(); c1 = d.notna().rolling(n, min_periods=1).sum()
+    s0 = s1.shift(n); c0 = c1.shift(n)
+    with np.errstate(all="ignore"):
+        out = np.log(s1 / s0).where((c1 >= L_days) & (c0 >= L_days) & (s1 > 0) & (s0 > 0)).values
+    return np.where(isd & np.isfinite(out) & np.isfinite(P.f["close"]), out, np.nan)
+
+
+FUNCS.update({f.__name__: f for f in (tvl_vs_price, fees_growth)})
