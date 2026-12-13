@@ -106,7 +106,8 @@ def decay_bands(series, cid, day_s, L, pcfg, seed):
 
 
 # ---------------- 重播 ----------------
-def replay(P, U, S, cands, series, chk, cfg, L, out_dir=None, capital=None, seed=None):
+def replay(P, U, S, cands, series, chk, cfg, L, out_dir=None, capital=None, seed=None, selector=None):
+    """selector=None 用 v1 選拔；給了就用它回傳的 (chosen, ev, 權重)（v2，見 af/selectors.py）。"""
     scfg, pcfg, rcfg = cfg["selection"], cfg["pool"], cfg["replay"]
     seed = rcfg["seed"] if seed is None else seed
     capital = capital or cfg["simulator"]["pool_capital"]
@@ -131,14 +132,17 @@ def replay(P, U, S, cands, series, chk, cfg, L, out_dir=None, capital=None, seed
         if s - L * DAY_MS < to_ms("2022-01-01") or s > data_end:
             months_out.append({"month": fmt(s, "%Y-%m"), "status": "沒有資料（回看窗不足）"})
             continue
-        chosen, ev = select(series, cands, day_s, L, chk, scfg, seed + mi)
-        w = pool_weights(series, chosen, day_s, pcfg)
+        if selector is None:
+            chosen, ev = select(series, cands, day_s, L, chk, scfg, seed + mi)
+            w = pool_weights(series, chosen, day_s, pcfg)
+        else:
+            chosen, ev, w = selector(series, cands, day_s, L, chk, scfg, seed + mi)
         bands = {c.cid: decay_bands(series, c.cid, day_s, L, pcfg, seed + mi) for c in chosen}
         has_next = e <= data_end
-        rec = {"month": fmt(s, "%Y-%m"), "n_pass": int(sum(v["ok"] for v in ev.values())),
-               "selected": [{"cid": c.cid, "w": round(w[c.cid], 6), "sharpe_lb": round(ev[c.cid]["sharpe"], 3),
+        rec = {"month": fmt(s, "%Y-%m"), "n_pass": int(sum(bool(v.get("ok")) for v in ev.values())),
+               "selected": [{"cid": c.cid, "w": round(w[c.cid], 6), "sharpe_lb": round(ev[c.cid].get("sharpe", float("nan")), 3),
                              "yellow": bands[c.cid][0], "red": bands[c.cid][1]} for c in chosen],
-               "fail_reasons": pd.Series([v.get("why", "") for v in ev.values() if not v["ok"]]).str.split("、").explode().value_counts().to_dict(),
+               "fail_reasons": pd.Series([v.get("why", "") for v in ev.values() if not v.get("ok")], dtype=object).str.split("、").explode().value_counts().to_dict(),
                "status": "有樣本外結果" if has_next else "只有選拔、沒有下個月資料"}
         months_out.append(rec)
         if not has_next:
