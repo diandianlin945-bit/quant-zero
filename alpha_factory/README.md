@@ -43,3 +43,4 @@ python -m acceptance.run_acceptance             # 六項驗收
 4. `設定/factory.yaml` 的 `data_end` 改成本月 1 號、`last_selection` 改成上月 1 號（記在 實作說明.md）。
 5. `python run_v2.py output/v2_新考卷_<上月>`，再 `python tools/v2_new_exam.py output/v2_新考卷_<上月>`。
 6. 判定只看 2026-12-01 以後；設計二或三條件 A「通過」才照原規格進影子盤。
+7. 第六批追蹤（2026-12-13 起）：`python tools/new_exam_batch6.py`，F07 主動買賣量差＋緩衝帶「通過」才問使用者是否進影子盤（與 v2 同規則）（見 事前登記_第六批_緩衝帶.md、結果報告_新維度_2026-12-13.md）。
