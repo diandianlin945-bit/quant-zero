@@ -1,0 +1,38 @@
+# 第七批：鏈上基本面（DeFiLlama）。事前登記 2026-12-13，下載任何資料之前寫下。
+families:
+- id: J01_tvl_vs_price
+  name: 鎖倉量相對價格
+  data: 鏈上基本面
+  mechanism: 資訊
+  fn: tvl_vs_price
+  logic: 鎖倉量代表真的有資金在用這條鏈或協議；鎖倉量成長快過幣價，代表基本面走在價格前面，價格之後較可能補漲（反之亦然）。
+  direction: 過去 L 天 TVL 對數變化 − 同期價格對數變化，最高的做多、最低的做空。
+  grid:
+    L_days:
+    - 7
+    - 14
+    - 30
+    hold:
+    - 3d
+    - 1d_buf
+    n:
+    - 10
+    - 20
+- id: J02_fees_growth
+  name: 協議收入成長
+  data: 鏈上基本面
+  mechanism: 資訊
+  fn: fees_growth
+  logic: 手續費是使用者真的付錢在用；收入成長的協議，代幣的基本面在改善，市場反應通常落後。
+  direction: 最近 L 天手續費 ÷ 前 L 天手續費取對數，最高的做多、最低的做空。
+  grid:
+    L_days:
+    - 7
+    - 14
+    - 30
+    hold:
+    - 3d
+    - 1d_buf
+    n:
+    - 10
+    - 20
