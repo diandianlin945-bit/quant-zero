@@ -16,7 +16,10 @@ P, U, S, _ = precompute.setup(cfg)
 cands, _ = load_candidates(ROOT / "設定" / "families_batch6.yaml")
 if (ROOT / "data" / "fees_d1.parquet").exists():          # 第七批 J02 協議收入成長（無法判定，只當參考追蹤；需先用 tools/defillama_fetch.py 更新資料）
     cands += [c for c in load_candidates(ROOT / "設定" / "families_batch7.yaml")[0] if c.family == "J02_fees_growth" and c.n == 10]
-track = {"B_F07_taker_imbalance|L3|1d_buf|n20": "正式追蹤", "B_K01|L0|1d_buf|n10": "參考", "B_K01|L0|1d_buf|n20": "參考",
+if (ROOT / "data" / "large8.parquet").exists():         # 第八批 M01 大單主動買賣差（家族通過；需先用 tools/aggtrades_large.py 補當月逐筆資料）
+    cands += [c for c in load_candidates(ROOT / "設定" / "families_batch8.yaml")[0] if c.family == "M01_large_taker" and c.hold == "1d_buf" and c.n == 20]
+track = {"M01_large_taker|L3|1d_buf|n20": "正式追蹤（第八批）", "M01_large_taker|L7|1d_buf|n20": "正式追蹤（第八批）",
+         "B_F07_taker_imbalance|L3|1d_buf|n20": "正式追蹤", "B_K01|L0|1d_buf|n10": "參考", "B_K01|L0|1d_buf|n20": "參考",
          "J02_fees_growth|L7|3d|n10": "參考", "J02_fees_growth|L14|3d|n10": "參考", "J02_fees_growth|L30|3d|n10": "參考"}
 start = to_ms("2026-12-01")
 k0 = int(np.searchsorted(P.b, start - 10 * DAY_MS))     # 提前 10 天開跑讓緩衝帶持倉成形，成績只算 12-01 以後
