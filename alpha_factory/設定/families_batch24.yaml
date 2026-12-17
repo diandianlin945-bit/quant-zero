@@ -1,0 +1,18 @@
+# 第二十四批：事前登記 2026-12-17
+families:
+- id: U01_protocol_volume
+  name: 協議成交量成長
+  data: DeFiLlama DEX 成交量
+  mechanism: 基本面
+  fn: protocol_volume_growth
+  logic: 交易所類協議代幣的收入來自成交量，成交量成長是代幣需求與價值累積的領先指標。
+  direction: 成長最多的做多、衰退最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5

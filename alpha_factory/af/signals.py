@@ -627,3 +627,11 @@ def holders_share_change(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (holders_rev_growth, holders_share_change)})
+
+
+# ---------------- 第二十四批（事前登記 2026-12-17，事前登記_第二十四批_協議成交量.md） ----------------
+def protocol_volume_growth(P, L_days):
+    return _chain_growth(P, L_days, "pv_vol", False)
+
+
+FUNCS["protocol_volume_growth"] = protocol_volume_growth

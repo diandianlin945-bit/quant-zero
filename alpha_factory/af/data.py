@@ -150,6 +150,11 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         ho = ho[(ho.b >= t0) & (ho.b < t1)]
         for c in ("hrev", "fees"):
             P.f["ho_" + c] = _wide(ho.dropna(subset=[c]), c, bi, si, T, C)
+    if (d / "protvol_d1.parquet").exists():                               # 第二十四批：DeFiLlama DEX 協議成交量（延後一天）
+        pv = pd.read_parquet(d / "protvol_d1.parquet")
+        pv = pv.assign(b=(pv.day.astype("int64") + 2) * DAY_MS - BAR_MS)
+        pv = pv[(pv.b >= t0) & (pv.b < t1)]
+        P.f["pv_vol"] = _wide(pv.dropna(subset=["vol"]), "vol", bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)
