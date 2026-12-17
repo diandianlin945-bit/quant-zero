@@ -1,0 +1,66 @@
+# 第十二批：事前登記 2026-12-17（見 事前登記_第十二批_籌碼稀釋與持倉結構.md）。
+families:
+- id: P01_supply_dilution
+  name: 供給稀釋
+  data: CoinGecko 流通量
+  mechanism: 籌碼
+  fn: supply_dilution
+  logic: 代幣解鎖、增發使流通量膨脹，新釋出的籌碼帶來持續賣壓；流通量減少（回購、銷毀）的幣相反。
+  direction: 流通量膨脹最多的做空、最少的做多
+  grid:
+    L_days:
+    - 30
+    - 90
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 10
+- id: P02_oi_backed_trend
+  name: 持倉背書
+  data: 持倉量＋價格
+  mechanism: 擁擠
+  fn: oi_backed_trend
+  logic: 有新部位進場支撐的走勢代表有資訊的資金在推，會延續；持倉減少的走勢只是平倉，會反轉。
+  direction: 過去 L 天報酬 × 持倉變化方向，分數高的做多
+  grid:
+    L_days:
+    - 3
+    - 7
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: P03_attention_spike
+  name: 注意力退潮
+  data: 成交額
+  mechanism: 注意力
+  fn: attention_spike
+  logic: 成交額相對半年基準突然暴增代表短期關注湧入，關注退潮後價格回落。
+  direction: 成交放大最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: P04_funding_vol
+  name: 資金費率波動
+  data: 資金費率
+  mechanism: 擁擠
+  fn: funding_vol
+  logic: 資金費率劇烈擺動代表槓桿部位不穩、頻繁被清算，價格風險溢酬為負。
+  direction: 資金費率波動最大的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20

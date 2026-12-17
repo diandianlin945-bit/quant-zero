@@ -24,7 +24,16 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "spot_perp_taker_gap": ["現貨日K線（主動買入額）", "永續K線（主動買入額）"],
           "composite_price": ["8 個價量家族"], "composite_nonprice": ["10 個非價量家族"], "composite_all": ["18 個家族"],
           "tvl_vs_price": ["DeFiLlama 鎖倉量", "永續K線"], "fees_growth": ["DeFiLlama 協議手續費"],
-          "large_taker_imbalance": ["逐筆成交（大單）"], "large_minus_all_taker": ["逐筆成交（大單、全部）"]}
+          "large_taker_imbalance": ["逐筆成交（大單）"], "large_minus_all_taker": ["逐筆成交（大單、全部）"],
+          "crowded_leverage": ["資金費率", "持倉量"], "churn_ratio": ["永續K線（成交額）", "持倉量"],
+          "trade_size_change": ["永續K線（成交額、筆數）"], "max_lottery": ["永續K線"], "skip_momentum": ["永續K線"],
+          "basis_change": ["永續K線", "現貨K線"], "return_skew": ["永續K線"],
+          "supply_dilution": ["CoinGecko 流通量"], "oi_backed_trend": ["永續K線", "持倉量"],
+          "attention_spike": ["永續K線（成交額）"], "funding_vol": ["資金費率"],
+          "chain_stable_inflow": ["DeFiLlama 鏈上穩定幣"], "chain_dex_growth": ["DeFiLlama 鏈上 DEX 成交"],
+          "chain_fees_growth": ["DeFiLlama 鏈手續費"],
+          "asia_volume_share": ["永續K線（分時段成交額）"], "session_taker_gap": ["永續K線（分時段主動買入額）"],
+          "asia_return_share": ["永續K線（分時段）"], "asia_return_rev": ["永續K線（分時段）"]}
 
 
 @dataclass(frozen=True)

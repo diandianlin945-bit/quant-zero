@@ -367,3 +367,208 @@ def large_minus_all_taker(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (large_taker_imbalance, large_minus_all_taker)})
+
+
+# ---------------- 第十一批（事前登記 2026-12-17，事前登記_第十一批_槓桿與交易結構.md） ----------------
+def _live(P, out):
+    return np.where(np.isfinite(P.f["close"]) & np.isfinite(out), out, np.nan)
+
+
+def crowded_leverage(P, L_days):
+    n = L_days * BARS_PER_DAY
+    f = np.where(np.isfinite(P.f["close"]), P.f["fund"], np.nan)
+    fs = _df(f).rolling(n, min_periods=n).sum().values
+    oi = np.where(P.f["oi"] > 0, P.f["oi"], np.nan)
+    with np.errstate(all="ignore"):
+        doi = np.log(_df(oi) / _df(oi).shift(n)).values
+    both = np.isfinite(fs) & np.isfinite(doi)
+    s = _xs_rank(np.where(both, fs, np.nan)) + _xs_rank(np.where(both, doi, np.nan))
+    return _live(P, -s)
+
+
+def churn_ratio(P, L_days):
+    n = L_days * BARS_PER_DAY
+    qv = _df(P.f["qv"]).rolling(n, min_periods=n - 1).mean().values * BARS_PER_DAY
+    oin = np.where(P.f["oi"] > 0, P.f["oi"] * P.f["close"], np.nan)
+    on = _df(oin).rolling(n, min_periods=n - 1).mean().values
+    with np.errstate(all="ignore"):
+        out = np.log(qv / on)
+    return _live(P, -out)
+
+
+def trade_size_change(P, L_days):
+    n = L_days * BARS_PER_DAY
+    m = 30 * BARS_PER_DAY
+    qv = _df(np.where(P.f["n"] > 0, P.f["qv"], np.nan))
+    nn = _df(np.where(P.f["n"] > 0, P.f["n"], np.nan))
+    r1 = qv.rolling(n, min_periods=n).sum() / nn.rolling(n, min_periods=n).sum()
+    r0 = qv.shift(n).rolling(m, min_periods=int(m * 0.9)).sum() / nn.shift(n).rolling(m, min_periods=int(m * 0.9)).sum()
+    with np.errstate(all="ignore"):
+        out = np.log(r1 / r0).values
+    return _live(P, out)
+
+
+def max_lottery(P, L_days):
+    rd = _df(_r1(P)).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum()
+    n = L_days * BARS_PER_DAY
+    return _live(P, -rd.rolling(n, min_periods=n - 3).max().values)
+
+
+def skip_momentum(P, L_days):
+    c = _df(P.f["close"])
+    return _live(P, (c.shift(7 * BARS_PER_DAY) / c.shift(L_days * BARS_PER_DAY) - 1.0).values)
+
+
+def basis_change(P, L_days):
+    with np.errstate(all="ignore"):
+        prem = P.f["close"] / P.f["spot"] - 1.0       # 只有每天 00:00 那一列有值
+    d = _df(prem)
+    return _live(P, -(d - d.shift(L_days * BARS_PER_DAY)).values)
+
+
+def return_skew(P, L_days):
+    n = L_days * BARS_PER_DAY
+    return _live(P, -_df(_r1(P)).rolling(n, min_periods=n - 3).skew().values)
+
+
+FUNCS.update({f.__name__: f for f in (crowded_leverage, churn_ratio, trade_size_change, max_lottery, skip_momentum,
+                                      basis_change, return_skew)})
+
+
+# ---------------- 第十二批（事前登記 2026-12-17，事前登記_第十二批_籌碼稀釋與持倉結構.md） ----------------
+def supply_dilution(P, L_days):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    su = np.where(isd & (P.f["supply"] > 0), P.f["supply"], np.nan) if "supply" in P.f else np.full(P.f["close"].shape, np.nan)
+    d = _df(su)
+    with np.errstate(all="ignore"):
+        ch = np.log(d / d.shift(BARS_PER_DAY))
+    bad = (ch > np.log(1.5)) | (ch < np.log(2 / 3))                     # 單日 >50% 或 <−33% 視為資料錯誤
+    d = d.where(~bad)
+    with np.errstate(all="ignore"):
+        out = np.log(d / d.shift(L_days * BARS_PER_DAY)).values
+    return _live(P, -out)
+
+
+def oi_backed_trend(P, L_days):
+    n = L_days * BARS_PER_DAY
+    oi = np.where(P.f["oi"] > 0, P.f["oi"], np.nan)
+    with np.errstate(all="ignore"):
+        doi = np.log(_df(oi) / _df(oi).shift(n)).values
+    r = _ret_bars(P, n)
+    out = np.where(np.isfinite(doi), r * np.sign(doi), np.nan)
+    return _live(P, out)
+
+
+def attention_spike(P, L_days):
+    qv = _df(P.f["qv"])
+    a = qv.rolling(L_days * BARS_PER_DAY, min_periods=L_days * BARS_PER_DAY - 1).mean()
+    b = qv.rolling(180 * BARS_PER_DAY, min_periods=162 * BARS_PER_DAY).mean()
+    with np.errstate(all="ignore"):
+        return _live(P, -np.log(a / b).values)
+
+
+def funding_vol(P, L_days):
+    n = L_days * BARS_PER_DAY
+    f = np.where(np.isfinite(P.f["close"]), P.f["fund"], np.nan)
+    return _live(P, -_df(f).rolling(n, min_periods=int(n * 0.9)).std().values)
+
+
+FUNCS.update({f.__name__: f for f in (supply_dilution, oi_backed_trend, attention_spike, funding_vol)})
+
+
+# ---------------- 第十三批（事前登記 2026-12-17，事前登記_第十三批_公鏈資金流.md） ----------------
+def _chain_growth(P, L_days, col, level):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    n = L_days * BARS_PER_DAY
+    x = P.f.get(col)
+    if x is None:
+        return np.full(P.f["close"].shape, np.nan)
+    x = np.where(isd & np.isfinite(x) & (x > 0), x, np.nan)
+    d = _df(x)
+    with np.errstate(all="ignore"):
+        if level:
+            out = np.log(d / d.shift(n)).values
+        else:
+            s1 = d.rolling(n, min_periods=1).sum(); c1 = d.notna().rolling(n, min_periods=1).sum()
+            s0 = s1.shift(n); c0 = c1.shift(n)
+            out = np.log(s1 / s0).where((c1 >= L_days) & (c0 >= L_days)).values
+    return _live(P, np.where(isd, out, np.nan))
+
+
+def chain_stable_inflow(P, L_days):
+    return _chain_growth(P, L_days, "ch_stable", True)
+
+
+def chain_dex_growth(P, L_days):
+    return _chain_growth(P, L_days, "ch_dexvol", False)
+
+
+def chain_fees_growth(P, L_days):
+    return _chain_growth(P, L_days, "ch_fees", False)
+
+
+FUNCS.update({f.__name__: f for f in (chain_stable_inflow, chain_dex_growth, chain_fees_growth)})
+
+
+# ---------------- 第十六批（事前登記 2026-12-17，事前登記_第十六批_交易時段結構.md） ----------------
+def _session_rows(P, hour):
+    return ((P.b % 86_400_000) == hour * 3_600_000)
+
+
+def _per_day(P, x, hour):
+    """把開盤在 hour 點的那根 K 線的值搬到同一天收盤 00:00 的決定列（開盤 16:00 那根）上；其他列為空。"""
+    rows = _session_rows(P, hour)
+    out = np.full(x.shape, np.nan)
+    shift = (16 - hour) // 8
+    idx = np.where(rows)[0]
+    tgt = idx + shift
+    ok = tgt < len(P.b)
+    out[tgt[ok]] = x[idx[ok]]
+    return out
+
+
+def asia_volume_share(P, L_days):
+    qv = P.f["qv"]
+    a = _per_day(P, qv, 0); e = _per_day(P, qv, 8); u = _per_day(P, qv, 16)
+    with np.errstate(all="ignore"):
+        sh = a / (a + e + u)
+    d = _df(np.where(np.isfinite(sh), sh, np.nan))
+    m = lambda days, minc: d.rolling(days * BARS_PER_DAY, min_periods=1).mean().where(d.notna().rolling(days * BARS_PER_DAY, min_periods=1).sum() >= minc)
+    return _live(P, -(m(L_days, L_days) - m(60, 54)).values)
+
+
+def session_taker_gap(P, L_days):
+    n = L_days * BARS_PER_DAY
+    tb, qv = P.f["tbq"], P.f["qv"]
+    roll = lambda x: _df(x).rolling(n, min_periods=1).sum().values
+    cnt = lambda x: _df(np.isfinite(x).astype(float)).rolling(n, min_periods=1).sum().values
+    ta, qa = _per_day(P, tb, 0), _per_day(P, qv, 0)
+    tw = np.nansum([_per_day(P, tb, 8), _per_day(P, tb, 16)], axis=0); qw = np.nansum([_per_day(P, qv, 8), _per_day(P, qv, 16)], axis=0)
+    has = np.isfinite(ta) & np.isfinite(qa) & (qa > 0) & (qw > 0)
+    ta, qa = np.where(has, ta, np.nan), np.where(has, qa, np.nan)
+    tw, qw = np.where(has, tw, np.nan), np.where(has, qw, np.nan)
+    with np.errstate(all="ignore"):
+        out = roll(tw) / roll(qw) - roll(ta) / roll(qa)
+    return _live(P, np.where(cnt(qa) >= L_days, out, np.nan))
+
+
+def asia_return_share(P, L_days):
+    with np.errstate(all="ignore"):
+        r = np.log(P.f["close"] / P.f["open"])
+    a = _per_day(P, r, 0); o = _per_day(P, r, 8) + _per_day(P, r, 16)
+    n = L_days * BARS_PER_DAY
+    da, do = _df(a), _df(o)
+    c = da.notna().rolling(n, min_periods=1).sum()
+    out = (da.rolling(n, min_periods=1).sum() - do.rolling(n, min_periods=1).sum()).where(c >= int(L_days * 0.9)).values
+    return _live(P, -out)
+
+
+FUNCS.update({f.__name__: f for f in (asia_volume_share, session_taker_gap, asia_return_share)})
+
+
+def asia_return_rev(P, L_days):
+    """第十六批補登記 S03R：S03 取負（只以 2022 當正式考試）。"""
+    return -asia_return_share(P, L_days)
+
+
+FUNCS["asia_return_rev"] = asia_return_rev

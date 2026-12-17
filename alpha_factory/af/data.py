@@ -133,6 +133,17 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         lg = lg[(lg.b >= t0) & (lg.b < t1)]
         for c in ("lb", "ls", "ab", "as"):
             P.f["lg_" + c] = _wide(lg, c, bi, si, T, C)
+    if (d / "supply_d1.parquet").exists():                                # 第十二批：CoinGecko 流通量（第 day 天 00:00 的值，延後一天 → 第 day+1 天 00:00 決定）
+        su = pd.read_parquet(d / "supply_d1.parquet")
+        su = su.assign(b=(su.day.astype("int64") + 1) * DAY_MS - BAR_MS)
+        su = su[(su.b >= t0) & (su.b < t1)]
+        P.f["supply"] = _wide(su, "supply", bi, si, T, C)
+    if (d / "chain_d1.parquet").exists():                                 # 第十三批：DeFiLlama 公鏈資料（同第七批：延後一天）
+        ch = pd.read_parquet(d / "chain_d1.parquet")
+        ch = ch.assign(b=(ch.day.astype("int64") + 2) * DAY_MS - BAR_MS)
+        ch = ch[(ch.b >= t0) & (ch.b < t1)]
+        for c in ("stable", "dexvol", "fees"):
+            P.f["ch_" + c] = _wide(ch.dropna(subset=[c]), c, bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)
