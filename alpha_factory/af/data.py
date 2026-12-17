@@ -144,6 +144,12 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         ch = ch[(ch.b >= t0) & (ch.b < t1)]
         for c in ("stable", "dexvol", "fees"):
             P.f["ch_" + c] = _wide(ch.dropna(subset=[c]), c, bi, si, T, C)
+    if (d / "holders_d1.parquet").exists():                               # 第二十二批：DeFiLlama 持有者收入（同第七批：延後一天）
+        ho = pd.read_parquet(d / "holders_d1.parquet")
+        ho = ho.assign(b=(ho.day.astype("int64") + 2) * DAY_MS - BAR_MS)
+        ho = ho[(ho.b >= t0) & (ho.b < t1)]
+        for c in ("hrev", "fees"):
+            P.f["ho_" + c] = _wide(ho.dropna(subset=[c]), c, bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)
