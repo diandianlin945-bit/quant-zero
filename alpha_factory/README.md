@@ -45,4 +45,4 @@ python -m acceptance.run_acceptance             # 六項驗收
 6. 判定只看 2026-12-01 以後；設計二或三條件 A「通過」才照原規格進影子盤。
 7. 第六～八批追蹤（2026-12-13 起；先補當月掛單 tools/bookdepth_download.py、現貨 tools/spot_qv_download.py、DeFiLlama tools/defillama_fetch.py、逐筆大單 tools/aggtrades_large.py，腳本內路徑在 /home/user/ 底下要先建好）：`python tools/new_exam_batch6.py`，F07 主動買賣量差＋緩衝帶「通過」才問使用者是否進影子盤（與 v2 同規則）（見 事前登記_第六批_緩衝帶.md、結果報告_新維度_2026-12-13.md）。
 
-8. （另一串 12-17 加入，只記錄不提案）`python tools/llama_chains.py` 更新 data/chain_d1.parquet，再跑 `python tools/new_exam_tracking.py`（N02 投機換手、R03 鏈手續費成長）；累積滿 3 個月且「通過」才向使用者提。
+8. （另一串 12-17 加入，只記錄不提案）`python tools/llama_chains.py` 更新 data/chain_d1.parquet，再跑 `python tools/new_exam_tracking.py`（N02 投機換手、R03 鏈手續費成長、P01 代幣供給稀釋；P01 先跑 `python tools/coingecko_supply.py 設定/coingecko_代號清單_2026-12.json`，約 80 分鐘、要背景執行）；累積滿 3 個月且「通過」才向使用者提。
