@@ -1,0 +1,34 @@
+# 第二十一批：事前登記 2026-12-17
+families:
+- id: Q01_oi_to_mcap
+  name: 槓桿對市值
+  data: CoinGecko 流通量＋合約
+  mechanism: 擁擠
+  fn: oi_to_mcap
+  logic: 合約持倉相對市值越大代表槓桿越擠，去槓桿時賣壓越大。
+  direction: 最高的做空、最低的做多
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 10
+- id: Q02_vol_to_mcap
+  name: 合約成交對市值
+  data: CoinGecko 流通量＋合約
+  mechanism: 擁擠
+  fn: perpvol_to_mcap
+  logic: 合約成交額相對市值越大代表短線投機越熱，熱度退去後價格回落。
+  direction: 最高的做空、最低的做多
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 10

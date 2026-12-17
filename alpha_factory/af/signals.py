@@ -572,3 +572,35 @@ def asia_return_rev(P, L_days):
 
 
 FUNCS["asia_return_rev"] = asia_return_rev
+
+
+# ---------------- 第二十一批（事前登記 2026-12-17，事前登記_第二十一批_槓桿對市值.md） ----------------
+def _mcap(P):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    su = np.where(isd & (P.f.get("supply", np.full(P.f["close"].shape, np.nan)) > 0), P.f.get("supply"), np.nan)
+    su = _df(su).ffill(limit=2).values                     # 只在每天那一列有值；同一天其他列不用
+    return su * P.f["close"]
+
+
+def oi_to_mcap(P, L_days):
+    n = L_days * BARS_PER_DAY
+    with np.errstate(all="ignore"):
+        x = np.where(P.f["oi"] > 0, P.f["oi"] * P.f["close"], np.nan) / _mcap(P)
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    x = np.where(isd, x, np.nan)
+    d = _df(x); out = d.rolling(n, min_periods=1).mean().where(d.notna().rolling(n, min_periods=1).sum() >= L_days).values
+    return _live(P, np.where(isd, -out, np.nan))
+
+
+def perpvol_to_mcap(P, L_days):
+    n = L_days * BARS_PER_DAY
+    qd = _df(P.f["qv"]).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum().values
+    with np.errstate(all="ignore"):
+        x = qd / _mcap(P)
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    x = np.where(isd, x, np.nan)
+    d = _df(x); out = d.rolling(n, min_periods=1).mean().where(d.notna().rolling(n, min_periods=1).sum() >= L_days).values
+    return _live(P, np.where(isd, -out, np.nan))
+
+
+FUNCS.update({f.__name__: f for f in (oi_to_mcap, perpvol_to_mcap)})
