@@ -1,0 +1,18 @@
+# 第十六批補登記 S03R（見 結果報告_第十六批_交易時段.md）
+families:
+- id: S03R_asia_return_rev
+  name: 亞洲時段漲多做多（S03 反向，補登記）
+  data: 合約K線（分時段）
+  mechanism: 參與者結構
+  fn: asia_return_rev
+  logic: 亞洲時段的買盤是領先的需求（亞洲是幣圈主要成交地），漲幅集中在亞洲時段的幣之後續強。
+  direction: 亞洲時段相對漲最多的做多
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20

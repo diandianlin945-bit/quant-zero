@@ -564,3 +564,11 @@ def asia_return_share(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (asia_volume_share, session_taker_gap, asia_return_share)})
+
+
+def asia_return_rev(P, L_days):
+    """第十六批補登記 S03R：S03 取負（只以 2022 當正式考試）。"""
+    return -asia_return_share(P, L_days)
+
+
+FUNCS["asia_return_rev"] = asia_return_rev
