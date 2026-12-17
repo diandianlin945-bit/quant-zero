@@ -7,3 +7,6 @@ data/**/*.parquet
 data_dec/
 data_shadow/
 影子盤/事件型/_快取/
+影子盤/事件型/
+output/*/候選逐日/
+output/*/保留考/*.parquet
