@@ -1,0 +1,33 @@
+# 第二十二批：事前登記 2026-12-17
+families:
+- id: T01_holders_rev
+  name: 持有者收入成長
+  data: DeFiLlama 持有者收入
+  mechanism: 基本面
+  fn: holders_rev_growth
+  logic: 分給持幣者的收入（回購、銷毀、分紅）成長代表代幣的現金流變大，價值被低估的部分會補漲。
+  direction: 成長最多的做多、衰退最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5
+- id: T02_holders_share
+  name: 持有者收入佔手續費比例變化
+  data: DeFiLlama 持有者收入
+  mechanism: 基本面
+  fn: holders_share_change
+  logic: 協議把更大比例的手續費拿去回購或分紅，代表對持幣者更友善、買盤增加。
+  direction: 比例上升最多的做多
+  grid:
+    L_days:
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5

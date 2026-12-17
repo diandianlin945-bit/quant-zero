@@ -572,3 +572,58 @@ def asia_return_rev(P, L_days):
 
 
 FUNCS["asia_return_rev"] = asia_return_rev
+
+
+# ---------------- 第二十一批（事前登記 2026-12-17，事前登記_第二十一批_槓桿對市值.md） ----------------
+def _mcap(P):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    su = np.where(isd & (P.f.get("supply", np.full(P.f["close"].shape, np.nan)) > 0), P.f.get("supply"), np.nan)
+    su = _df(su).ffill(limit=2).values                     # 只在每天那一列有值；同一天其他列不用
+    return su * P.f["close"]
+
+
+def oi_to_mcap(P, L_days):
+    n = L_days * BARS_PER_DAY
+    with np.errstate(all="ignore"):
+        x = np.where(P.f["oi"] > 0, P.f["oi"] * P.f["close"], np.nan) / _mcap(P)
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    x = np.where(isd, x, np.nan)
+    d = _df(x); out = d.rolling(n, min_periods=1).mean().where(d.notna().rolling(n, min_periods=1).sum() >= L_days).values
+    return _live(P, np.where(isd, -out, np.nan))
+
+
+def perpvol_to_mcap(P, L_days):
+    n = L_days * BARS_PER_DAY
+    qd = _df(P.f["qv"]).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum().values
+    with np.errstate(all="ignore"):
+        x = qd / _mcap(P)
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    x = np.where(isd, x, np.nan)
+    d = _df(x); out = d.rolling(n, min_periods=1).mean().where(d.notna().rolling(n, min_periods=1).sum() >= L_days).values
+    return _live(P, np.where(isd, -out, np.nan))
+
+
+FUNCS.update({f.__name__: f for f in (oi_to_mcap, perpvol_to_mcap)})
+
+
+# ---------------- 第二十二批（事前登記 2026-12-17，事前登記_第二十二批_持有者收入.md） ----------------
+def holders_rev_growth(P, L_days):
+    return _chain_growth(P, L_days, "ho_hrev", False)
+
+
+def holders_share_change(P, L_days):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    n = L_days * BARS_PER_DAY
+    if "ho_hrev" not in P.f:
+        return np.full(P.f["close"].shape, np.nan)
+    h = _df(np.where(isd & np.isfinite(P.f["ho_hrev"]), P.f["ho_hrev"], np.nan))
+    f = _df(np.where(isd & np.isfinite(P.f["ho_fees"]) & (P.f["ho_fees"] > 0), P.f["ho_fees"], np.nan))
+    h1, f1 = h.rolling(n, min_periods=1).sum(), f.rolling(n, min_periods=1).sum()
+    c1 = (h.notna() & f.notna()).rolling(n, min_periods=1).sum()
+    with np.errstate(all="ignore"):
+        r1 = (h1 / f1).where((c1 >= L_days) & (f1 > 0))
+        out = (r1 - r1.shift(n)).values
+    return _live(P, np.where(isd, out, np.nan))
+
+
+FUNCS.update({f.__name__: f for f in (holders_rev_growth, holders_share_change)})
