@@ -142,7 +142,7 @@ def build_targets(P, cand, score, U):
     return W, rows
 
 
-def buffered_targets(score, U, trading, n, rows):
+def buffered_targets(score, U, trading, n, rows, width=2.0):
     """第六批緩衝帶：多方上一期持有、這一期排名仍在前 2n 的續抱，空位由排名最前、尚未持有的補滿 n 檔；空方對稱。
     不在宇宙／沒分數／停止交易的幣出場。可用幣太少時 n 照 raw_targets 縮成「可用幣數 ÷ 3」。"""
     T, C = score.shape
@@ -156,7 +156,8 @@ def buffered_targets(score, U, trading, n, rows):
             longs, shorts = set(), set()
             continue
         order = idx[np.argsort(-score[k, idx], kind="stable")]
-        top2, bot2 = set(order[:2 * ne].tolist()), set(order[-2 * ne:].tolist())
+        kk = int(round(width * ne))
+        top2, bot2 = set(order[:kk].tolist()), set(order[-kk:].tolist())
         newL = [j for j in order if j in longs and j in top2][:ne]
         for j in order:
             if len(newL) >= ne:
