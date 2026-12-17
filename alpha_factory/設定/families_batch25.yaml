@@ -1,0 +1,34 @@
+# 第二十五批：事前登記 2026-12-17
+families:
+- id: X01_utilization
+  name: 使用率上升
+  data: DeFiLlama 借貸
+  mechanism: 基本面
+  fn: utilization_change
+  logic: 借款需求相對存款上升代表利息收入變多、協議代幣價值累積較快。
+  direction: 上升最多的做多、下降最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5
+- id: X02_borrow_growth
+  name: 借款成長
+  data: DeFiLlama 借貸
+  mechanism: 基本面
+  fn: borrow_growth
+  logic: 借款餘額成長代表協議使用度與利息收入上升。
+  direction: 上升最多的做多、下降最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5

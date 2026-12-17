@@ -635,3 +635,21 @@ def protocol_volume_growth(P, L_days):
 
 
 FUNCS["protocol_volume_growth"] = protocol_volume_growth
+
+
+# ---------------- 第二十五批（事前登記 2026-12-17，事前登記_第二十五批_借款需求.md） ----------------
+def borrow_growth(P, L_days):
+    return _chain_growth(P, L_days, "bo_borrowed", True)
+
+
+def utilization_change(P, L_days):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    if "bo_borrowed" not in P.f:
+        return np.full(P.f["close"].shape, np.nan)
+    with np.errstate(all="ignore"):
+        u = np.where(isd & (P.f["bo_tvl"] > 0), P.f["bo_borrowed"] / P.f["bo_tvl"], np.nan)
+    d = _df(u)
+    return _live(P, np.where(isd, (d - d.shift(L_days * BARS_PER_DAY)).values, np.nan))
+
+
+FUNCS.update({f.__name__: f for f in (borrow_growth, utilization_change)})

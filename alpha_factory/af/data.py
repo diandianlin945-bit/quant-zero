@@ -155,6 +155,12 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         pv = pv.assign(b=(pv.day.astype("int64") + 2) * DAY_MS - BAR_MS)
         pv = pv[(pv.b >= t0) & (pv.b < t1)]
         P.f["pv_vol"] = _wide(pv.dropna(subset=["vol"]), "vol", bi, si, T, C)
+    if (d / "borrow_d1.parquet").exists():                                # 第二十五批：DeFiLlama 借款與鎖倉（延後一天）
+        bo = pd.read_parquet(d / "borrow_d1.parquet")
+        bo = bo.assign(b=(bo.day.astype("int64") + 2) * DAY_MS - BAR_MS)
+        bo = bo[(bo.b >= t0) & (bo.b < t1)]
+        for c in ("borrowed", "tvl"):
+            P.f["bo_" + c] = _wide(bo.dropna(subset=[c]), c, bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)

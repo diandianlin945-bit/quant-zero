@@ -36,7 +36,8 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "asia_return_share": ["永續K線（分時段）"], "asia_return_rev": ["永續K線（分時段）"],
           "oi_to_mcap": ["持倉量", "CoinGecko 流通量"], "perpvol_to_mcap": ["永續K線（成交額）", "CoinGecko 流通量"],
           "holders_rev_growth": ["DeFiLlama 持有者收入"], "holders_share_change": ["DeFiLlama 持有者收入", "DeFiLlama 手續費"],
-          "protocol_volume_growth": ["DeFiLlama DEX 成交量"]}
+          "protocol_volume_growth": ["DeFiLlama DEX 成交量"],
+          "utilization_change": ["DeFiLlama 借款", "DeFiLlama 鎖倉"], "borrow_growth": ["DeFiLlama 借款"]}
 
 
 @dataclass(frozen=True)
