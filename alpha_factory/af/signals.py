@@ -433,3 +433,44 @@ def return_skew(P, L_days):
 
 FUNCS.update({f.__name__: f for f in (crowded_leverage, churn_ratio, trade_size_change, max_lottery, skip_momentum,
                                       basis_change, return_skew)})
+
+
+# ---------------- 第十二批（事前登記 2026-12-17，事前登記_第十二批_籌碼稀釋與持倉結構.md） ----------------
+def supply_dilution(P, L_days):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    su = np.where(isd & (P.f["supply"] > 0), P.f["supply"], np.nan) if "supply" in P.f else np.full(P.f["close"].shape, np.nan)
+    d = _df(su)
+    with np.errstate(all="ignore"):
+        ch = np.log(d / d.shift(BARS_PER_DAY))
+    bad = (ch > np.log(1.5)) | (ch < np.log(2 / 3))                     # 單日 >50% 或 <−33% 視為資料錯誤
+    d = d.where(~bad)
+    with np.errstate(all="ignore"):
+        out = np.log(d / d.shift(L_days * BARS_PER_DAY)).values
+    return _live(P, -out)
+
+
+def oi_backed_trend(P, L_days):
+    n = L_days * BARS_PER_DAY
+    oi = np.where(P.f["oi"] > 0, P.f["oi"], np.nan)
+    with np.errstate(all="ignore"):
+        doi = np.log(_df(oi) / _df(oi).shift(n)).values
+    r = _ret_bars(P, n)
+    out = np.where(np.isfinite(doi), r * np.sign(doi), np.nan)
+    return _live(P, out)
+
+
+def attention_spike(P, L_days):
+    qv = _df(P.f["qv"])
+    a = qv.rolling(L_days * BARS_PER_DAY, min_periods=L_days * BARS_PER_DAY - 1).mean()
+    b = qv.rolling(180 * BARS_PER_DAY, min_periods=162 * BARS_PER_DAY).mean()
+    with np.errstate(all="ignore"):
+        return _live(P, -np.log(a / b).values)
+
+
+def funding_vol(P, L_days):
+    n = L_days * BARS_PER_DAY
+    f = np.where(np.isfinite(P.f["close"]), P.f["fund"], np.nan)
+    return _live(P, -_df(f).rolling(n, min_periods=int(n * 0.9)).std().values)
+
+
+FUNCS.update({f.__name__: f for f in (supply_dilution, oi_backed_trend, attention_spike, funding_vol)})

@@ -1,0 +1,50 @@
+# 第十二批 P02～P04（P01 另跑短期判法）
+families:
+- id: P02_oi_backed_trend
+  name: 持倉背書
+  data: 持倉量＋價格
+  mechanism: 擁擠
+  fn: oi_backed_trend
+  logic: 有新部位進場支撐的走勢代表有資訊的資金在推，會延續；持倉減少的走勢只是平倉，會反轉。
+  direction: 過去 L 天報酬 × 持倉變化方向，分數高的做多
+  grid:
+    L_days:
+    - 3
+    - 7
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: P03_attention_spike
+  name: 注意力退潮
+  data: 成交額
+  mechanism: 注意力
+  fn: attention_spike
+  logic: 成交額相對半年基準突然暴增代表短期關注湧入，關注退潮後價格回落。
+  direction: 成交放大最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: P04_funding_vol
+  name: 資金費率波動
+  data: 資金費率
+  mechanism: 擁擠
+  fn: funding_vol
+  logic: 資金費率劇烈擺動代表槓桿部位不穩、頻繁被清算，價格風險溢酬為負。
+  direction: 資金費率波動最大的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20

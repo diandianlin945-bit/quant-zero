@@ -27,7 +27,9 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "large_taker_imbalance": ["逐筆成交（大單）"], "large_minus_all_taker": ["逐筆成交（大單、全部）"],
           "crowded_leverage": ["資金費率", "持倉量"], "churn_ratio": ["永續K線（成交額）", "持倉量"],
           "trade_size_change": ["永續K線（成交額、筆數）"], "max_lottery": ["永續K線"], "skip_momentum": ["永續K線"],
-          "basis_change": ["永續K線", "現貨K線"], "return_skew": ["永續K線"]}
+          "basis_change": ["永續K線", "現貨K線"], "return_skew": ["永續K線"],
+          "supply_dilution": ["CoinGecko 流通量"], "oi_backed_trend": ["永續K線", "持倉量"],
+          "attention_spike": ["永續K線（成交額）"], "funding_vol": ["資金費率"]}
 
 
 @dataclass(frozen=True)
