@@ -18,6 +18,8 @@ P, U, S, _ = precompute.setup(cfg)
 fams = {"N02_churn": "families_batch11.yaml", "R03_chain_fees": "families_batch13.yaml"}
 if (ROOT / "data" / "supply_d1.parquet").exists():      # 第十二批 B P01 供給稀釋：需先 python tools/coingecko_supply.py 幣安代號清單.json（約 80 分鐘）
     fams["P01_supply_dilution"] = "families_batch12.yaml"
+if (ROOT / "data" / "holders_d1.parquet").exists():      # 第二十二批 T01/T02 持有者收入：需先 python tools/llama_holders.py（約 5 分鐘）
+    fams["T01_holders_rev"] = "families_batch22.yaml"; fams["T02_holders_share"] = "families_batch22.yaml"
 start = to_ms("2026-12-01"); k0 = int(np.searchsorted(P.b, start - 10 * DAY_MS))
 out = {}
 for fid, fn in fams.items():
