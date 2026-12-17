@@ -508,3 +508,59 @@ def chain_fees_growth(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (chain_stable_inflow, chain_dex_growth, chain_fees_growth)})
+
+
+# ---------------- 第十六批（事前登記 2026-12-17，事前登記_第十六批_交易時段結構.md） ----------------
+def _session_rows(P, hour):
+    return ((P.b % 86_400_000) == hour * 3_600_000)
+
+
+def _per_day(P, x, hour):
+    """把開盤在 hour 點的那根 K 線的值搬到同一天收盤 00:00 的決定列（開盤 16:00 那根）上；其他列為空。"""
+    rows = _session_rows(P, hour)
+    out = np.full(x.shape, np.nan)
+    shift = (16 - hour) // 8
+    idx = np.where(rows)[0]
+    tgt = idx + shift
+    ok = tgt < len(P.b)
+    out[tgt[ok]] = x[idx[ok]]
+    return out
+
+
+def asia_volume_share(P, L_days):
+    qv = P.f["qv"]
+    a = _per_day(P, qv, 0); e = _per_day(P, qv, 8); u = _per_day(P, qv, 16)
+    with np.errstate(all="ignore"):
+        sh = a / (a + e + u)
+    d = _df(np.where(np.isfinite(sh), sh, np.nan))
+    m = lambda days, minc: d.rolling(days * BARS_PER_DAY, min_periods=1).mean().where(d.notna().rolling(days * BARS_PER_DAY, min_periods=1).sum() >= minc)
+    return _live(P, -(m(L_days, L_days) - m(60, 54)).values)
+
+
+def session_taker_gap(P, L_days):
+    n = L_days * BARS_PER_DAY
+    tb, qv = P.f["tbq"], P.f["qv"]
+    roll = lambda x: _df(x).rolling(n, min_periods=1).sum().values
+    cnt = lambda x: _df(np.isfinite(x).astype(float)).rolling(n, min_periods=1).sum().values
+    ta, qa = _per_day(P, tb, 0), _per_day(P, qv, 0)
+    tw = np.nansum([_per_day(P, tb, 8), _per_day(P, tb, 16)], axis=0); qw = np.nansum([_per_day(P, qv, 8), _per_day(P, qv, 16)], axis=0)
+    has = np.isfinite(ta) & np.isfinite(qa) & (qa > 0) & (qw > 0)
+    ta, qa = np.where(has, ta, np.nan), np.where(has, qa, np.nan)
+    tw, qw = np.where(has, tw, np.nan), np.where(has, qw, np.nan)
+    with np.errstate(all="ignore"):
+        out = roll(tw) / roll(qw) - roll(ta) / roll(qa)
+    return _live(P, np.where(cnt(qa) >= L_days, out, np.nan))
+
+
+def asia_return_share(P, L_days):
+    with np.errstate(all="ignore"):
+        r = np.log(P.f["close"] / P.f["open"])
+    a = _per_day(P, r, 0); o = _per_day(P, r, 8) + _per_day(P, r, 16)
+    n = L_days * BARS_PER_DAY
+    da, do = _df(a), _df(o)
+    c = da.notna().rolling(n, min_periods=1).sum()
+    out = (da.rolling(n, min_periods=1).sum() - do.rolling(n, min_periods=1).sum()).where(c >= int(L_days * 0.9)).values
+    return _live(P, -out)
+
+
+FUNCS.update({f.__name__: f for f in (asia_volume_share, session_taker_gap, asia_return_share)})

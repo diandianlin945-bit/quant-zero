@@ -31,7 +31,9 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "supply_dilution": ["CoinGecko 流通量"], "oi_backed_trend": ["永續K線", "持倉量"],
           "attention_spike": ["永續K線（成交額）"], "funding_vol": ["資金費率"],
           "chain_stable_inflow": ["DeFiLlama 鏈上穩定幣"], "chain_dex_growth": ["DeFiLlama 鏈上 DEX 成交"],
-          "chain_fees_growth": ["DeFiLlama 鏈手續費"]}
+          "chain_fees_growth": ["DeFiLlama 鏈手續費"],
+          "asia_volume_share": ["永續K線（分時段成交額）"], "session_taker_gap": ["永續K線（分時段主動買入額）"],
+          "asia_return_share": ["永續K線（分時段）"]}
 
 
 @dataclass(frozen=True)

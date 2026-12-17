@@ -1,0 +1,50 @@
+# 第十六批：事前登記 2026-12-17（見 事前登記_第十六批_交易時段結構.md）
+families:
+- id: S01_asia_share
+  name: 亞洲成交佔比上升
+  data: 合約K線（分時段）
+  mechanism: 參與者結構
+  fn: asia_volume_share
+  logic: 亞洲時段（散戶比重較高）成交佔比突然上升代表散戶湧入追價，之後回吐。
+  direction: 上升最多的做空、下降最多的做多
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: S02_session_taker_gap
+  name: 歐美比亞洲更積極買
+  data: 合約K線（分時段）
+  mechanism: 參與者結構
+  fn: session_taker_gap
+  logic: 歐美時段機構比重較高，若歐美時段主動買入比亞洲時段更積極，代表資訊較好的資金在買。
+  direction: 最高的做多、最低的做空
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: S03_asia_return
+  name: 亞洲時段報酬
+  data: 合約K線（分時段）
+  mechanism: 參與者結構
+  fn: asia_return_share
+  logic: 漲幅集中在亞洲時段代表散戶推升，歐美時段資金不認同，之後回落。
+  direction: 亞洲時段相對漲最多的做空
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
