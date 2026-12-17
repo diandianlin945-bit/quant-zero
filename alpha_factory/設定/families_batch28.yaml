@@ -1,0 +1,18 @@
+# 第二十八批：事前登記 2026-12-17
+families:
+- id: Z01_residual_reversal
+  name: 殘差反轉
+  data: 價格
+  mechanism: 反轉
+  fn: residual_reversal
+  logic: 扣掉跟比特幣同漲同跌的部分後，個別幣短期的超漲超跌多半是流動性需求推出來的，之後回吐。
+  direction: 扣大盤後漲最多的做空、跌最多的做多
+  grid:
+    L_days:
+    - 3
+    - 7
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20

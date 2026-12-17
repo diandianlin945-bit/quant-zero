@@ -653,3 +653,17 @@ def utilization_change(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (borrow_growth, utilization_change)})
+
+
+# ---------------- 第二十八批（事前登記 2026-12-17，事前登記_第二十八批_殘差反轉.md） ----------------
+def residual_reversal(P, L_days):
+    beta = -btc_beta(P, 60)                                   # btc_beta 回傳的是 −beta
+    beta = _df(beta).ffill(limit=2).values
+    j = P.syms.index("BTCUSDT")
+    n = L_days * BARS_PER_DAY
+    r = _ret_bars(P, n)
+    rb = r[:, j][:, None]
+    return _live(P, -(r - beta * rb))
+
+
+FUNCS["residual_reversal"] = residual_reversal
