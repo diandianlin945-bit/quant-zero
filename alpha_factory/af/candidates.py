@@ -29,7 +29,9 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "trade_size_change": ["永續K線（成交額、筆數）"], "max_lottery": ["永續K線"], "skip_momentum": ["永續K線"],
           "basis_change": ["永續K線", "現貨K線"], "return_skew": ["永續K線"],
           "supply_dilution": ["CoinGecko 流通量"], "oi_backed_trend": ["永續K線", "持倉量"],
-          "attention_spike": ["永續K線（成交額）"], "funding_vol": ["資金費率"]}
+          "attention_spike": ["永續K線（成交額）"], "funding_vol": ["資金費率"],
+          "chain_stable_inflow": ["DeFiLlama 鏈上穩定幣"], "chain_dex_growth": ["DeFiLlama 鏈上 DEX 成交"],
+          "chain_fees_growth": ["DeFiLlama 鏈手續費"]}
 
 
 @dataclass(frozen=True)

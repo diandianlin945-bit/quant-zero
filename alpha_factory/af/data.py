@@ -138,6 +138,12 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         su = su.assign(b=(su.day.astype("int64") + 1) * DAY_MS - BAR_MS)
         su = su[(su.b >= t0) & (su.b < t1)]
         P.f["supply"] = _wide(su, "supply", bi, si, T, C)
+    if (d / "chain_d1.parquet").exists():                                 # 第十三批：DeFiLlama 公鏈資料（同第七批：延後一天）
+        ch = pd.read_parquet(d / "chain_d1.parquet")
+        ch = ch.assign(b=(ch.day.astype("int64") + 2) * DAY_MS - BAR_MS)
+        ch = ch[(ch.b >= t0) & (ch.b < t1)]
+        for c in ("stable", "dexvol", "fees"):
+            P.f["ch_" + c] = _wide(ch.dropna(subset=[c]), c, bi, si, T, C)
     d1 = pd.read_parquet(d / "d1.parquet")
     d1 = d1[d1.sym.isin(syms)].assign(day=lambda x: x.open_time.astype("int64") // DAY_MS)
     first = d1.groupby("sym").day.min().reindex(syms)

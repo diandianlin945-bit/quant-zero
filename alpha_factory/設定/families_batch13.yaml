@@ -1,0 +1,50 @@
+# 第十三批：事前登記 2026-12-17（見 事前登記_第十三批_公鏈資金流.md）
+families:
+- id: R01_chain_stable
+  name: 穩定幣流入
+  data: DeFiLlama 公鏈
+  mechanism: 基本面
+  fn: chain_stable_inflow
+  logic: 鏈上穩定幣增加代表新資金搬進這條鏈準備使用，帶動對鏈原生代幣的需求。
+  direction: 流入最多的做多、流出最多的做空
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5
+- id: R02_chain_dex
+  name: DEX 成交成長
+  data: DeFiLlama 公鏈
+  mechanism: 基本面
+  fn: chain_dex_growth
+  logic: 鏈上交易需求成長代表這條鏈的使用度上升，原生代幣被拿來付費與質押的需求增加。
+  direction: 成長最多的做多、衰退最多的做空
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5
+- id: R03_chain_fees
+  name: 鏈手續費成長
+  data: DeFiLlama 公鏈
+  mechanism: 基本面
+  fn: chain_fees_growth
+  logic: 手續費是區塊空間需求的直接量測，需求成長的鏈其原生代幣價值累積較多。
+  direction: 成長最多的做多、衰退最多的做空
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 5

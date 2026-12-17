@@ -474,3 +474,37 @@ def funding_vol(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (supply_dilution, oi_backed_trend, attention_spike, funding_vol)})
+
+
+# ---------------- 第十三批（事前登記 2026-12-17，事前登記_第十三批_公鏈資金流.md） ----------------
+def _chain_growth(P, L_days, col, level):
+    isd = ((P.b % 86_400_000) == 16 * 3_600_000)[:, None]
+    n = L_days * BARS_PER_DAY
+    x = P.f.get(col)
+    if x is None:
+        return np.full(P.f["close"].shape, np.nan)
+    x = np.where(isd & np.isfinite(x) & (x > 0), x, np.nan)
+    d = _df(x)
+    with np.errstate(all="ignore"):
+        if level:
+            out = np.log(d / d.shift(n)).values
+        else:
+            s1 = d.rolling(n, min_periods=1).sum(); c1 = d.notna().rolling(n, min_periods=1).sum()
+            s0 = s1.shift(n); c0 = c1.shift(n)
+            out = np.log(s1 / s0).where((c1 >= L_days) & (c0 >= L_days)).values
+    return _live(P, np.where(isd, out, np.nan))
+
+
+def chain_stable_inflow(P, L_days):
+    return _chain_growth(P, L_days, "ch_stable", True)
+
+
+def chain_dex_growth(P, L_days):
+    return _chain_growth(P, L_days, "ch_dexvol", False)
+
+
+def chain_fees_growth(P, L_days):
+    return _chain_growth(P, L_days, "ch_fees", False)
+
+
+FUNCS.update({f.__name__: f for f in (chain_stable_inflow, chain_dex_growth, chain_fees_growth)})
