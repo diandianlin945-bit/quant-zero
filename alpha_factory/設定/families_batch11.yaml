@@ -1,0 +1,114 @@
+# 第十一批：事前登記 2026-12-17（見 事前登記_第十一批_槓桿與交易結構.md），在任何第十一批結果之前寫下。
+families:
+- id: N01_crowded_leverage
+  name: 槓桿擁擠
+  data: 持倉量＋資金費率
+  mechanism: 擁擠
+  fn: crowded_leverage
+  logic: 資金費率高又持倉暴增代表多方用槓桿擠在同一邊，付出的資金費與之後的去槓桿平倉會拖累價格；反之空方擠的幣有軋空空間。
+  direction: 擁擠分數最高的做空、最低的做多
+  grid:
+    L_days:
+    - 3
+    - 7
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: N02_churn
+  name: 投機換手
+  data: 持倉量＋成交額
+  mechanism: 注意力
+  fn: churn_ratio
+  logic: 成交額相對持倉名目特別高代表短線投機客在來回炒，注意力退潮後價格回落。
+  direction: 換手最高的做空、最低的做多
+  grid:
+    L_days:
+    - 7
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: N03_trade_size
+  name: 平均單筆金額變化
+  data: 成交筆數＋成交額
+  mechanism: 參與者結構
+  fn: trade_size_change
+  logic: 平均單筆金額變大代表大資金進場、變小代表散戶湧入；大資金資訊較好、散戶追高後回吐。
+  direction: 單筆變大的做多、變小的做空
+  grid:
+    L_days:
+    - 3
+    - 7
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: N04_max_lottery
+  name: 彩票效應
+  data: 價格
+  mechanism: 行為偏誤
+  fn: max_lottery
+  logic: 散戶偏好近期出現暴漲的彩票型幣、把它們買貴，之後報酬偏低。
+  direction: 最大 24 小時報酬最高的做空、最低的做多
+  grid:
+    L_days:
+    - 14
+    - 30
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: N05_slow_momentum
+  name: 慢速動能
+  data: 價格
+  mechanism: 動能
+  fn: skip_momentum
+  logic: 資訊慢慢擴散造成中長期趨勢延續；跳過最近 7 天避開短期反轉。
+  direction: 最高的做多、最低的做空
+  grid:
+    L_days:
+    - 60
+    - 120
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: N06_basis_change
+  name: 基差變化
+  data: 合約＋現貨收盤
+  mechanism: 擁擠
+  fn: basis_change
+  logic: 合約相對現貨溢價快速升高代表槓桿多方追買，之後溢價收斂伴隨價格回落。
+  direction: 基差上升最多的做空、下降最多的做多
+  grid:
+    L_days:
+    - 3
+    - 7
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20
+- id: N07_skew
+  name: 報酬偏態
+  data: 價格
+  mechanism: 行為偏誤
+  fn: return_skew
+  logic: 正偏態（偶爾暴漲）的幣被偏好彩票的散戶買貴，之後報酬偏低。
+  direction: 偏態最高的做空、最低的做多
+  grid:
+    L_days:
+    - 30
+    - 60
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20

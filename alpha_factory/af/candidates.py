@@ -24,7 +24,10 @@ INPUTS = {"short_reversal": ["永續K線"], "momentum": ["永續K線"], "funding
           "spot_perp_taker_gap": ["現貨日K線（主動買入額）", "永續K線（主動買入額）"],
           "composite_price": ["8 個價量家族"], "composite_nonprice": ["10 個非價量家族"], "composite_all": ["18 個家族"],
           "tvl_vs_price": ["DeFiLlama 鎖倉量", "永續K線"], "fees_growth": ["DeFiLlama 協議手續費"],
-          "large_taker_imbalance": ["逐筆成交（大單）"], "large_minus_all_taker": ["逐筆成交（大單、全部）"]}
+          "large_taker_imbalance": ["逐筆成交（大單）"], "large_minus_all_taker": ["逐筆成交（大單、全部）"],
+          "crowded_leverage": ["資金費率", "持倉量"], "churn_ratio": ["永續K線（成交額）", "持倉量"],
+          "trade_size_change": ["永續K線（成交額、筆數）"], "max_lottery": ["永續K線"], "skip_momentum": ["永續K線"],
+          "basis_change": ["永續K線", "現貨K線"], "return_skew": ["永續K線"]}
 
 
 @dataclass(frozen=True)

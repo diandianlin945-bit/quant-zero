@@ -367,3 +367,69 @@ def large_minus_all_taker(P, L_days):
 
 
 FUNCS.update({f.__name__: f for f in (large_taker_imbalance, large_minus_all_taker)})
+
+
+# ---------------- 第十一批（事前登記 2026-12-17，事前登記_第十一批_槓桿與交易結構.md） ----------------
+def _live(P, out):
+    return np.where(np.isfinite(P.f["close"]) & np.isfinite(out), out, np.nan)
+
+
+def crowded_leverage(P, L_days):
+    n = L_days * BARS_PER_DAY
+    f = np.where(np.isfinite(P.f["close"]), P.f["fund"], np.nan)
+    fs = _df(f).rolling(n, min_periods=n).sum().values
+    oi = np.where(P.f["oi"] > 0, P.f["oi"], np.nan)
+    with np.errstate(all="ignore"):
+        doi = np.log(_df(oi) / _df(oi).shift(n)).values
+    both = np.isfinite(fs) & np.isfinite(doi)
+    s = _xs_rank(np.where(both, fs, np.nan)) + _xs_rank(np.where(both, doi, np.nan))
+    return _live(P, -s)
+
+
+def churn_ratio(P, L_days):
+    n = L_days * BARS_PER_DAY
+    qv = _df(P.f["qv"]).rolling(n, min_periods=n - 1).mean().values * BARS_PER_DAY
+    oin = np.where(P.f["oi"] > 0, P.f["oi"] * P.f["close"], np.nan)
+    on = _df(oin).rolling(n, min_periods=n - 1).mean().values
+    with np.errstate(all="ignore"):
+        out = np.log(qv / on)
+    return _live(P, -out)
+
+
+def trade_size_change(P, L_days):
+    n = L_days * BARS_PER_DAY
+    m = 30 * BARS_PER_DAY
+    qv = _df(np.where(P.f["n"] > 0, P.f["qv"], np.nan))
+    nn = _df(np.where(P.f["n"] > 0, P.f["n"], np.nan))
+    r1 = qv.rolling(n, min_periods=n).sum() / nn.rolling(n, min_periods=n).sum()
+    r0 = qv.shift(n).rolling(m, min_periods=int(m * 0.9)).sum() / nn.shift(n).rolling(m, min_periods=int(m * 0.9)).sum()
+    with np.errstate(all="ignore"):
+        out = np.log(r1 / r0).values
+    return _live(P, out)
+
+
+def max_lottery(P, L_days):
+    rd = _df(_r1(P)).rolling(BARS_PER_DAY, min_periods=BARS_PER_DAY).sum()
+    n = L_days * BARS_PER_DAY
+    return _live(P, -rd.rolling(n, min_periods=n - 3).max().values)
+
+
+def skip_momentum(P, L_days):
+    c = _df(P.f["close"])
+    return _live(P, (c.shift(7 * BARS_PER_DAY) / c.shift(L_days * BARS_PER_DAY) - 1.0).values)
+
+
+def basis_change(P, L_days):
+    with np.errstate(all="ignore"):
+        prem = P.f["close"] / P.f["spot"] - 1.0       # 只有每天 00:00 那一列有值
+    d = _df(prem)
+    return _live(P, -(d - d.shift(L_days * BARS_PER_DAY)).values)
+
+
+def return_skew(P, L_days):
+    n = L_days * BARS_PER_DAY
+    return _live(P, -_df(_r1(P)).rolling(n, min_periods=n - 3).skew().values)
+
+
+FUNCS.update({f.__name__: f for f in (crowded_leverage, churn_ratio, trade_size_change, max_lottery, skip_momentum,
+                                      basis_change, return_skew)})
