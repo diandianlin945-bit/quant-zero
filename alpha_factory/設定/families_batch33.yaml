@@ -1,0 +1,18 @@
+# 第三十三批：事前登記 2026-12-24
+families:
+- id: L01_liquidity_improvement
+  name: 流動性改善
+  data: 價格
+  mechanism: 流動性
+  fn: liquidity_improvement
+  logic: 一個幣變得更好交易（同樣成交額推動的價格變小），代表有新的做市與資金進場，之後幾週通常表現較好；變難交易的代表資金撤離。
+  direction: 流動性改善最多的做多、惡化最多的做空
+  grid:
+    L_days:
+    - 30
+    - 60
+    hold:
+    - 1d_buf
+    - 7d
+    n:
+    - 20

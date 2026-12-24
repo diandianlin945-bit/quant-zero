@@ -667,3 +667,17 @@ def residual_reversal(P, L_days):
 
 
 FUNCS["residual_reversal"] = residual_reversal
+
+
+def liquidity_improvement(P, L_days):
+    """近 L 天的 Amihud 非流動性 ÷ 再往前 3L 天的；變得更好交易（比值下降）的做多。"""
+    n = L_days * BARS_PER_DAY
+    with np.errstate(all="ignore"):
+        ill = np.abs(_r1(P)) / P.f["qv"]
+    ill = np.where(np.isfinite(ill), ill, np.nan)
+    rec = _df(ill).rolling(n, min_periods=n - 1).mean()
+    old = _df(ill).shift(n).rolling(3 * n, min_periods=3 * n - 3).mean()
+    with np.errstate(all="ignore"):
+        out = np.log(rec / old).values
+    return _live(P, -out)
+FUNCS["liquidity_improvement"] = liquidity_improvement
