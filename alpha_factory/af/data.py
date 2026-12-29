@@ -128,6 +128,12 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
             x = x.assign(b=(x.day.astype("int64") + 2) * DAY_MS - BAR_MS)
             x = x[(x.b >= t0) & (x.b < t1)]
             P.f[col] = _wide(x, col, bi, si, T, C)
+    if (d / "liq_d1.parquet").exists():                                   # 第二十九批：Coinalyze 每日強制平倉量（幣數量；多單 ll、空單 ls）；當日值隔日 00:00 才可得 → 放在該日最後一根
+        lq = pd.read_parquet(d / "liq_d1.parquet")
+        lq = lq.assign(b=lq.day.astype("int64") * DAY_MS + DAY_MS - BAR_MS)
+        lq = lq[(lq.b >= t0) & (lq.b < t1)]
+        for c in ("ll", "ls"):
+            P.f["liq_" + c] = _wide(lq, c, bi, si, T, C)
     if (d / "large8.parquet").exists():                                   # 第八批：逐筆大單（每根 8 小時 K 線內前 1% 的成交）
         lg = pd.read_parquet(d / "large8.parquet")
         lg = lg[(lg.b >= t0) & (lg.b < t1)]
