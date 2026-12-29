@@ -134,6 +134,12 @@ def load(cfg: dict, syms: list | None = None) -> Panel:
         lq = lq[(lq.b >= t0) & (lq.b < t1)]
         for c in ("ll", "ls"):
             P.f["liq_" + c] = _wide(lq, c, bi, si, T, C)
+    if (d / "xex_d1.parquet").exists():                                   # 第三十四批：三家交易所每日 OI（美元）與資金費率（oi_a/oi_b/oi_o、fr_a/fr_b/fr_o）
+        xx = pd.read_parquet(d / "xex_d1.parquet")
+        xx = xx.assign(b=xx.day.astype("int64") * DAY_MS + DAY_MS - BAR_MS)
+        xx = xx[(xx.b >= t0) & (xx.b < t1)]
+        for c in ("oi_a", "oi_b", "oi_o", "fr_a", "fr_b", "fr_o"):
+            P.f["x_" + c] = _wide(xx.dropna(subset=[c]), c, bi, si, T, C)
     if (d / "large8.parquet").exists():                                   # 第八批：逐筆大單（每根 8 小時 K 線內前 1% 的成交）
         lg = pd.read_parquet(d / "large8.parquet")
         lg = lg[(lg.b >= t0) & (lg.b < t1)]
